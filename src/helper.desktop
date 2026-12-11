@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Helper
+GenericName=Helper
+Comment=Fè travay chak jou fasil (wifi, rezo, fon ekran, mizajou...)
+Comment[fr]=Simplifier les tâches de tous les jours (wifi, réseau, fond d'écran, mises à jour...)
+Comment[en]=Make everyday tasks easy (wifi, network, wallpaper, updates...)
+Exec=helper --gui
+Icon=preferences-system
+Terminal=false
+Categories=System;Settings;Utility;
+Keywords=wifi;network;reseau;rezo;update;wallpaper;
