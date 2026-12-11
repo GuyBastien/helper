@@ -29,6 +29,7 @@ done
 install -Dm644 src/helper.py      pake/usr/lib/helper/helper.py
 install -Dm644 src/fenet.py       pake/usr/lib/helper/fenet.py
 install -Dm644 src/helper.desktop pake/usr/share/applications/helper.desktop
+install -Dm644 src/helper.svg     pake/usr/share/icons/hicolor/scalable/apps/helper.svg
 install -Dm644 src/helper.bash    pake/usr/share/bash-completion/completions/helper
 install -Dm644 src/copyright      pake/usr/share/doc/helper/copyright
 install -Dm644 depo/helper.gpg    pake/usr/share/keyrings/helper.gpg

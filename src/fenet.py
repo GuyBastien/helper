@@ -3,8 +3,12 @@
 """Fenèt grafik helper (GTK 3).
 Aksyon yo se menm ak sa ki nan helper.py ; se sèlman fason pou poze kesyon yo ki chanje."""
 
+import getpass
+import glob
 import locale
 import os
+import re
+import shutil
 import shlex
 import sys
 import threading
@@ -227,6 +231,12 @@ CSS = b"""
 .tile { padding: 14px 8px; border-radius: 12px; }
 .tile label { font-size: 10.5pt; }
 .status { padding: 6px 12px; }
+.side row { padding: 2px 6px; }
+.side label { font-size: 10.5pt; }
+.card { background-color: alpha(@theme_fg_color, 0.06); border-radius: 14px; padding: 14px 16px; }
+.card-title { font-weight: bold; }
+.card-value { font-size: 16pt; font-weight: bold; }
+.hello { font-size: 17pt; font-weight: bold; }
 """
 
 
@@ -235,7 +245,12 @@ class App:
         self.busy = False
         self.window = Gtk.Window()
         self.window.set_default_size(860, 580)
-        self.window.set_icon_name("preferences-system")
+        dev_icon = os.path.join(os.path.dirname(os.path.realpath(__file__)), "helper.svg")
+        if Gtk.IconTheme.get_default().has_icon("helper"):
+            self.window.set_icon_name("helper")
+        elif os.path.exists(dev_icon):
+            self.window.set_icon_from_file(dev_icon)
+        self.cards = {}
         self.window.connect("destroy", Gtk.main_quit)
         prov = Gtk.CssProvider()
         prov.load_from_data(CSS)
@@ -250,6 +265,7 @@ class App:
         self.lang.connect("changed", self.on_lang)
         self.hb.pack_end(self.lang)
         self.build()
+        GLib.timeout_add_seconds(20, self.refresh_home)
 
     def build(self, page=None):
         child = self.window.get_child()
@@ -270,9 +286,18 @@ class App:
 
         body = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
-        side = Gtk.StackSidebar(stack=self.stack)
-        side.set_size_request(210, -1)
-        body.pack_start(side, False, False, 0)
+        side = Gtk.ListBox()
+        side.get_style_context().add_class("side")
+        side.add(self.side_row("home", T("Home"), "go-home"))
+        for g in h.GROUPS:
+            side.add(self.side_row(g, T(h.GROUP_LABELS[g]), GROUP_ICONS[g]))
+        side.connect("row-selected", lambda _, r: r and self.stack.set_visible_child_name(r.page))
+        side_sw = Gtk.ScrolledWindow()
+        side_sw.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        side_sw.set_size_request(230, -1)
+        side_sw.add(side)
+        body.pack_start(side_sw, False, False, 0)
+        self.stack.add_named(self.build_home(), "home")
         body.pack_start(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL), False, False, 0)
         body.pack_start(self.stack, True, True, 0)
 
@@ -303,8 +328,7 @@ class App:
             sw = Gtk.ScrolledWindow()
             sw.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
             sw.add(fb)
-            self.stack.add_titled(sw, g, T(h.GROUP_LABELS[g]))
-            self.stack.child_set_property(sw, "icon-name", GROUP_ICONS[g])
+            self.stack.add_named(sw, g)
         root.pack_start(body, True, True, 0)
 
         st = Gtk.Box(spacing=8)
@@ -319,9 +343,166 @@ class App:
 
         self.window.add(root)
         self.window.show_all()
-        if page:
-            self.stack.set_visible_child_name(page)
+        for r in side.get_children():
+            if r.page == (page or "home"):
+                side.select_row(r)
         self.search.grab_focus()
+        self.refresh_home()
+
+    def side_row(self, name, label, ico):
+        row = Gtk.ListBoxRow()
+        b = Gtk.Box(spacing=12)
+        b.set_border_width(9)
+        img = icon(ico, Gtk.IconSize.LARGE_TOOLBAR)
+        img.set_pixel_size(24)
+        b.pack_start(img, False, False, 0)
+        b.pack_start(Gtk.Label(label=label, xalign=0), True, True, 0)
+        row.add(b)
+        row.page = name
+        return row
+
+    # ---------------------------------------------------------------- Paj akèy
+
+    def card(self, ico, title, bar=False):
+        c = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        c.get_style_context().add_class("card")
+        top = Gtk.Box(spacing=8)
+        img = icon(ico, Gtk.IconSize.DND)
+        img.set_pixel_size(28)
+        top.pack_start(img, False, False, 0)
+        t = Gtk.Label(label=title, xalign=0)
+        t.get_style_context().add_class("card-title")
+        top.pack_start(t, True, True, 0)
+        c.pack_start(top, False, False, 0)
+        val = Gtk.Label(label="…", xalign=0)
+        val.get_style_context().add_class("card-value")
+        val.set_ellipsize(3)
+        c.pack_start(val, False, False, 0)
+        lvl = None
+        if bar:
+            lvl = Gtk.LevelBar(min_value=0, max_value=100)
+            if bar == "usage":  # koulè net pou espas itilize (pa vèt/wouj)
+                for o in ("low", "high", "full"):
+                    lvl.remove_offset_value(o)
+            c.pack_start(lvl, False, False, 2)
+        sub = Gtk.Label(label="", xalign=0)
+        sub.get_style_context().add_class("dim-label")
+        sub.set_ellipsize(3)
+        c.pack_start(sub, False, False, 0)
+        return c, (val, sub, lvl)
+
+    def build_home(self):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        box.set_border_width(18)
+        top = Gtk.Box(spacing=12)
+        img = Gtk.Image()
+        dev_icon = os.path.join(os.path.dirname(os.path.realpath(__file__)), "helper.svg")
+        if Gtk.IconTheme.get_default().has_icon("helper"):
+            img = Gtk.Image.new_from_icon_name("helper", Gtk.IconSize.DIALOG)
+        elif os.path.exists(dev_icon):
+            from gi.repository import GdkPixbuf
+            img = Gtk.Image.new_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_size(dev_icon, 48, 48))
+        top.pack_start(img, False, False, 0)
+        hello = Gtk.Label(label=T("Hello {user}!", user=getpass.getuser()), xalign=0)
+        hello.get_style_context().add_class("hello")
+        top.pack_start(hello, True, True, 0)
+        rb = Gtk.Button.new_from_icon_name("view-refresh", Gtk.IconSize.BUTTON)
+        rb.set_tooltip_text(T("Refresh"))
+        rb.connect("clicked", lambda _: self.refresh_home())
+        top.pack_end(rb, False, False, 0)
+        box.pack_start(top, False, False, 0)
+
+        fb = Gtk.FlowBox(homogeneous=True, selection_mode=Gtk.SelectionMode.NONE)
+        fb.set_min_children_per_line(2)
+        fb.set_max_children_per_line(3)
+        fb.set_row_spacing(12)
+        fb.set_column_spacing(12)
+        fb.set_valign(Gtk.Align.START)
+        self.cards = {}
+        for key, ico, title, bar in (
+                ("net", "network-wireless", T("Network"), False),
+                ("internet", "applications-internet", T("Internet"), False),
+                ("battery", "battery", T("Battery"), "battery"),
+                ("disk", "drive-harddisk", T("Disk"), "usage"),
+                ("ram", "media-flash", T("Memory"), "usage"),
+                ("pc", "computer", T("Computer"), False)):
+            c, parts = self.card(ico, title, bar)
+            self.cards[key] = parts
+            fb.add(c)
+        box.pack_start(fb, False, False, 0)
+        sw = Gtk.ScrolledWindow()
+        sw.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        sw.add(box)
+        return sw
+
+    def refresh_home(self):
+        def work():
+            try:
+                d = self.collect()
+            except Exception:
+                traceback.print_exc()
+                return
+            GLib.idle_add(self.apply_home, d)
+        threading.Thread(target=work, daemon=True).start()
+        return True  # pou GLib.timeout_add kontinye
+
+    def collect(self):
+        d = {"con": None, "sig": "", "ip": " ".join(h.local_ips())}
+        for l in h.out(["nmcli", "-t", "-f", "NAME,TYPE", "con", "show", "--active"]).splitlines():
+            p = h.nm_split(l)
+            if len(p) > 1 and re.search("wireless|ethernet|gsm", p[1]):
+                d["con"] = p
+                break
+        for l in h.out(["nmcli", "-t", "-f", "IN-USE,SIGNAL", "dev", "wifi"]).splitlines():
+            if l.startswith("*"):
+                d["sig"] = h.nm_split(l)[1]
+        d["internet"] = h.ok(["ping", "-c1", "-W2", "1.1.1.1"])
+        d["gw"] = h.gateway()
+        bat = sorted(glob.glob("/sys/class/power_supply/BAT*"))
+        if bat:
+            d["bat"] = (h.read(bat[0] + "/capacity", "0"), h.read(bat[0] + "/status", ""))
+        du = shutil.disk_usage("/")
+        d["disk"] = (du.used / 1e9, du.total / 1e9, du.free / 1e9)
+        mem = dict(re.findall(r"^(\w+):\s+(\d+)", h.read("/proc/meminfo", ""), re.M))
+        tot, av = int(mem.get("MemTotal", 1)) / 1048576, int(mem.get("MemAvailable", 0)) / 1048576
+        d["ram"] = (tot - av, tot)
+        d["up"] = float(h.read("/proc/uptime", "0").split()[0])
+        return d
+
+    def apply_home(self, d):
+        if not self.cards:
+            return False
+        def setc(key, val, sub="", lvl=None):
+            v, s_, b = self.cards[key]
+            v.set_text(val)
+            s_.set_text(sub)
+            if b is not None and lvl is not None:
+                b.set_value(max(0, min(100, lvl)))
+
+        con = d["con"]
+        if not con:
+            setc("net", T("Not connected"), d["ip"])
+        elif "wireless" in con[1]:
+            setc("net", con[0], T("Wi-Fi, signal {s}%", s=d["sig"] or "?") + (f" · {d['ip']}" if d["ip"] else ""))
+        else:
+            setc("net", T("Cable (Ethernet)"), d["ip"])
+        setc("internet", T("Connected") if d["internet"] else T("No connection"),
+             T("Gateway: {gw}", gw=d["gw"]) if d["gw"] else "")
+        if "bat" in d:
+            pct, st = d["bat"]
+            st = {"Charging": T("Charging"), "Discharging": T("On battery"), "Full": T("Full"),
+                  "Not charging": T("Plugged in, not charging")}.get(st, st)
+            setc("battery", f"{pct}%", st, int(pct) if pct.isdigit() else 0)
+        else:
+            setc("battery", T("No battery"), "", 0)
+        used, tot, free = d["disk"]
+        setc("disk", T("{free} GB free", free=f"{free:.0f}"),
+             T("{used} GB used of {tot} GB", used=f"{used:.0f}", tot=f"{tot:.0f}"), used * 100 / tot)
+        used, tot = d["ram"]
+        setc("ram", T("{used} GiB used", used=f"{used:.1f}"), T("of {tot} GiB", tot=f"{tot:.1f}"), used * 100 / tot)
+        up = d["up"]
+        setc("pc", os.uname().nodename, T("Up for: {h} h {m} min", h=int(up // 3600), m=int(up % 3600 // 60)))
+        return False
 
     def set_status(self, text, spin=None):
         self.status.set_text(text)

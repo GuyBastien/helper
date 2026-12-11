@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: helper 0.4.1\n"
+"Project-Id-Version: helper 0.4.2\n"
 "Report-Msgid-Bugs-To: https://github.com/GuyBastien/helper/issues\n"
-"POT-Creation-Date: 2026-12-11 01:08-0500\n"
+"POT-Creation-Date: 2026-12-11 01:39-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,19 +26,19 @@ msgstr ""
 msgid "Don't run this command with sudo. Just type: helper ..."
 msgstr ""
 
-#: src/helper.py:182 src/fenet.py:99 src/fenet.py:124 src/fenet.py:203
+#: src/helper.py:182 src/fenet.py:103 src/fenet.py:128 src/fenet.py:207
 msgid "OK"
 msgstr ""
 
-#: src/helper.py:182 src/fenet.py:123 src/fenet.py:164 src/fenet.py:202
+#: src/helper.py:182 src/fenet.py:127 src/fenet.py:168 src/fenet.py:206
 msgid "Back"
 msgstr ""
 
-#: src/helper.py:183 src/helper.py:222 src/fenet.py:151
+#: src/helper.py:183 src/helper.py:222 src/fenet.py:155
 msgid "Yes"
 msgstr ""
 
-#: src/helper.py:183 src/helper.py:222 src/fenet.py:150
+#: src/helper.py:183 src/helper.py:222 src/fenet.py:154
 msgid "No"
 msgstr ""
 
@@ -46,7 +46,7 @@ msgstr ""
 msgid "Choice:"
 msgstr ""
 
-#: src/helper.py:260 src/fenet.py:346
+#: src/helper.py:260 src/fenet.py:522
 msgid "Press Enter to continue..."
 msgstr ""
 
@@ -178,7 +178,7 @@ msgstr ""
 msgid "Computer information"
 msgstr ""
 
-#: src/helper.py:308
+#: src/helper.py:308 src/fenet.py:421
 msgid "Battery"
 msgstr ""
 
@@ -275,7 +275,7 @@ msgstr ""
 msgid "Local IP: {ip}"
 msgstr ""
 
-#: src/helper.py:407
+#: src/helper.py:407 src/fenet.py:485
 #, python-brace-format
 msgid "Gateway: {gw}"
 msgstr ""
@@ -485,7 +485,7 @@ msgstr ""
 
 #: src/helper.py:594 src/helper.py:661 src/helper.py:722 src/helper.py:756
 #: src/helper.py:766 src/helper.py:957 src/helper.py:1021 src/helper.py:1111
-#: src/fenet.py:350
+#: src/fenet.py:526
 msgid "That didn't work."
 msgstr ""
 
@@ -780,7 +780,7 @@ msgstr ""
 msgid "Battery: {v}"
 msgstr ""
 
-#: src/helper.py:1070
+#: src/helper.py:1070 src/fenet.py:499
 #, python-brace-format
 msgid "Up for: {h} h {m} min"
 msgstr ""
@@ -971,7 +971,7 @@ msgstr ""
 msgid "Quit"
 msgstr ""
 
-#: src/helper.py:1312 src/fenet.py:369
+#: src/helper.py:1312 src/fenet.py:545
 #, python-brace-format
 msgid "I don't understand: \"{q}\""
 msgstr ""
@@ -980,26 +980,120 @@ msgstr ""
 msgid "Type \"helper help\" to see what I can do."
 msgstr ""
 
-#: src/fenet.py:259
+#: src/fenet.py:275
 msgid "Everyday tasks made easy"
 msgstr ""
 
-#: src/fenet.py:263
+#: src/fenet.py:279
 msgid "Type what you want to do... (e.g. connect wifi, firefox, volume 50)"
 msgstr ""
 
-#: src/fenet.py:313 src/fenet.py:380
+#: src/fenet.py:291
+msgid "Home"
+msgstr ""
+
+#: src/fenet.py:337 src/fenet.py:556
 msgid "Ready."
 msgstr ""
 
-#: src/fenet.py:355
+#: src/fenet.py:402
+#, python-brace-format
+msgid "Hello {user}!"
+msgstr ""
+
+#: src/fenet.py:406
+msgid "Refresh"
+msgstr ""
+
+#: src/fenet.py:419
+msgid "Network"
+msgstr ""
+
+#: src/fenet.py:420
+msgid "Internet"
+msgstr ""
+
+#: src/fenet.py:422
+msgid "Disk"
+msgstr ""
+
+#: src/fenet.py:423
+msgid "Memory"
+msgstr ""
+
+#: src/fenet.py:424
+msgid "Computer"
+msgstr ""
+
+#: src/fenet.py:479
+msgid "Not connected"
+msgstr ""
+
+#: src/fenet.py:481
+#, python-brace-format
+msgid "Wi-Fi, signal {s}%"
+msgstr ""
+
+#: src/fenet.py:483
+msgid "Cable (Ethernet)"
+msgstr ""
+
+#: src/fenet.py:484
+msgid "Connected"
+msgstr ""
+
+#: src/fenet.py:484
+msgid "No connection"
+msgstr ""
+
+#: src/fenet.py:488
+msgid "Charging"
+msgstr ""
+
+#: src/fenet.py:488
+msgid "On battery"
+msgstr ""
+
+#: src/fenet.py:488
+msgid "Full"
+msgstr ""
+
+#: src/fenet.py:489
+msgid "Plugged in, not charging"
+msgstr ""
+
+#: src/fenet.py:492
+msgid "No battery"
+msgstr ""
+
+#: src/fenet.py:494
+#, python-brace-format
+msgid "{free} GB free"
+msgstr ""
+
+#: src/fenet.py:495
+#, python-brace-format
+msgid "{used} GB used of {tot} GB"
+msgstr ""
+
+#: src/fenet.py:497
+#, python-brace-format
+msgid "{used} GiB used"
+msgstr ""
+
+#: src/fenet.py:497
+#, python-brace-format
+msgid "of {tot} GiB"
+msgstr ""
+
+#: src/fenet.py:531
 msgid "This runs in a terminal."
 msgstr ""
 
-#: src/fenet.py:363
+#: src/fenet.py:539
 msgid "Please wait, working..."
 msgstr ""
 
-#: src/fenet.py:373
+#: src/fenet.py:549
 msgid "An error occurred:"
 msgstr ""

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: helper 0.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/GuyBastien/helper/issues\n"
-"POT-Creation-Date: 2026-12-11 01:08-0500\n"
+"POT-Creation-Date: 2026-12-11 01:39-0500\n"
 "PO-Revision-Date: 2026-12-11 00:00-0500\n"
 "Last-Translator: GuyBastien <guybastien@users.noreply.github.com>\n"
 "Language-Team: Haitian Creole\n"
@@ -25,19 +25,19 @@ msgstr "Kòmand « {cmd} » pa enstale (pake : {pkg}). Ou vle enstale l ?"
 msgid "Don't run this command with sudo. Just type: helper ..."
 msgstr "Pa lanse kòmand sa a ak sudo. Tape l tou senp : helper ..."
 
-#: src/helper.py:182 src/fenet.py:99 src/fenet.py:124 src/fenet.py:203
+#: src/helper.py:182 src/fenet.py:103 src/fenet.py:128 src/fenet.py:207
 msgid "OK"
 msgstr "Dakò"
 
-#: src/helper.py:182 src/fenet.py:123 src/fenet.py:164 src/fenet.py:202
+#: src/helper.py:182 src/fenet.py:127 src/fenet.py:168 src/fenet.py:206
 msgid "Back"
 msgstr "Retounen"
 
-#: src/helper.py:183 src/helper.py:222 src/fenet.py:151
+#: src/helper.py:183 src/helper.py:222 src/fenet.py:155
 msgid "Yes"
 msgstr "Wi"
 
-#: src/helper.py:183 src/helper.py:222 src/fenet.py:150
+#: src/helper.py:183 src/helper.py:222 src/fenet.py:154
 msgid "No"
 msgstr "Non"
 
@@ -45,7 +45,7 @@ msgstr "Non"
 msgid "Choice:"
 msgstr "Chwa :"
 
-#: src/helper.py:260 src/fenet.py:346
+#: src/helper.py:260 src/fenet.py:522
 msgid "Press Enter to continue..."
 msgstr "Peze Antre pou kontinye..."
 
@@ -177,7 +177,7 @@ msgstr "Libere espas sou disk"
 msgid "Computer information"
 msgstr "Enfòmasyon sou machin nan"
 
-#: src/helper.py:308
+#: src/helper.py:308 src/fenet.py:421
 msgid "Battery"
 msgstr "Batri"
 
@@ -274,10 +274,10 @@ msgstr "Aparèy yo :"
 msgid "Local IP: {ip}"
 msgstr "IP lokal : {ip}"
 
-#: src/helper.py:407
+#: src/helper.py:407 src/fenet.py:485
 #, python-brace-format
 msgid "Gateway: {gw}"
-msgstr "Pòtay (gateway) : {gw}"
+msgstr "Pòtay : {gw}"
 
 #: src/helper.py:408
 #, python-brace-format
@@ -490,7 +490,7 @@ msgstr "Fon ekran an chanje."
 
 #: src/helper.py:594 src/helper.py:661 src/helper.py:722 src/helper.py:756
 #: src/helper.py:766 src/helper.py:957 src/helper.py:1021 src/helper.py:1111
-#: src/fenet.py:350
+#: src/fenet.py:526
 msgid "That didn't work."
 msgstr "Sa pa mache."
 
@@ -790,7 +790,7 @@ msgstr "Disk : {used} Go itilize sou {tot} Go ({free} Go lib)"
 msgid "Battery: {v}"
 msgstr "Batri : {v}"
 
-#: src/helper.py:1070
+#: src/helper.py:1070 src/fenet.py:499
 #, python-brace-format
 msgid "Up for: {h} h {m} min"
 msgstr "Limen depi : {h} è {m} min"
@@ -990,7 +990,7 @@ msgstr "Bonjou {user} ! Kisa ou vle fè ?"
 msgid "Quit"
 msgstr "Soti"
 
-#: src/helper.py:1312 src/fenet.py:369
+#: src/helper.py:1312 src/fenet.py:545
 #, python-brace-format
 msgid "I don't understand: \"{q}\""
 msgstr "M pa konprann : « {q} »"
@@ -999,26 +999,120 @@ msgstr "M pa konprann : « {q} »"
 msgid "Type \"helper help\" to see what I can do."
 msgstr "Tape « helper ede » pou wè sa m konn fè."
 
-#: src/fenet.py:259
+#: src/fenet.py:275
 msgid "Everyday tasks made easy"
 msgstr "Fè travay chak jou fasil"
 
-#: src/fenet.py:263
+#: src/fenet.py:279
 msgid "Type what you want to do... (e.g. connect wifi, firefox, volume 50)"
 msgstr "Ekri sa ou vle fè... (egzanp : konekte wifi, firefox, volim 50)"
 
-#: src/fenet.py:313 src/fenet.py:380
+#: src/fenet.py:291
+msgid "Home"
+msgstr "Akèy"
+
+#: src/fenet.py:337 src/fenet.py:556
 msgid "Ready."
 msgstr "Pare."
 
-#: src/fenet.py:355
+#: src/fenet.py:402
+#, python-brace-format
+msgid "Hello {user}!"
+msgstr "Bonjou {user} !"
+
+#: src/fenet.py:406
+msgid "Refresh"
+msgstr "Rafrechi"
+
+#: src/fenet.py:419
+msgid "Network"
+msgstr "Rezo"
+
+#: src/fenet.py:420
+msgid "Internet"
+msgstr "Entènèt"
+
+#: src/fenet.py:422
+msgid "Disk"
+msgstr "Disk"
+
+#: src/fenet.py:423
+msgid "Memory"
+msgstr "Memwa"
+
+#: src/fenet.py:424
+msgid "Computer"
+msgstr "Machin"
+
+#: src/fenet.py:479
+msgid "Not connected"
+msgstr "Pa konekte"
+
+#: src/fenet.py:481
+#, python-brace-format
+msgid "Wi-Fi, signal {s}%"
+msgstr "Wifi, siyal {s}%"
+
+#: src/fenet.py:483
+msgid "Cable (Ethernet)"
+msgstr "Kab (Ethernet)"
+
+#: src/fenet.py:484
+msgid "Connected"
+msgstr "Konekte"
+
+#: src/fenet.py:484
+msgid "No connection"
+msgstr "Pa gen koneksyon"
+
+#: src/fenet.py:488
+msgid "Charging"
+msgstr "Ap chaje"
+
+#: src/fenet.py:488
+msgid "On battery"
+msgstr "Sou batri"
+
+#: src/fenet.py:488
+msgid "Full"
+msgstr "Plen"
+
+#: src/fenet.py:489
+msgid "Plugged in, not charging"
+msgstr "Ploge, men li pa chaje"
+
+#: src/fenet.py:492
+msgid "No battery"
+msgstr "Pa gen batri"
+
+#: src/fenet.py:494
+#, python-brace-format
+msgid "{free} GB free"
+msgstr "{free} Go lib"
+
+#: src/fenet.py:495
+#, python-brace-format
+msgid "{used} GB used of {tot} GB"
+msgstr "{used} Go itilize sou {tot} Go"
+
+#: src/fenet.py:497
+#, python-brace-format
+msgid "{used} GiB used"
+msgstr "{used} Gio itilize"
+
+#: src/fenet.py:497
+#, python-brace-format
+msgid "of {tot} GiB"
+msgstr "sou {tot} Gio"
+
+#: src/fenet.py:531
 msgid "This runs in a terminal."
 msgstr "Sa ap fèt nan yon tèminal."
 
-#: src/fenet.py:363
+#: src/fenet.py:539
 msgid "Please wait, working..."
 msgstr "Tann yon ti moman, m ap travay..."
 
-#: src/fenet.py:373
+#: src/fenet.py:549
 msgid "An error occurred:"
 msgstr "Gen yon erè :"

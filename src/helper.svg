@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="fon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3C8DE0"/>
+      <stop offset="1" stop-color="#1F3A5F"/>
+    </linearGradient>
+    <linearGradient id="kle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCE8F5"/>
+    </linearGradient>
+    <mask id="dan">
+      <rect width="128" height="128" fill="#fff"/>
+      <!-- bouch kle a -->
+      <rect x="55" y="4" width="18" height="30" rx="3" transform="rotate(45 64 64)" fill="#000"/>
+    </mask>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#fon)"/>
+  <rect x="6" y="6" width="116" height="58" rx="26" fill="#fff" opacity="0.08"/>
+  <!-- kle a molèt -->
+  <g mask="url(#dan)" fill="url(#kle)">
+    <g transform="rotate(45 64 64)">
+      <circle cx="64" cy="34" r="22"/>
+      <rect x="54" y="40" width="20" height="72" rx="10"/>
+    </g>
+  </g>
+  <!-- etensèl -->
+  <path d="M30 20 L34 31 L45 35 L34 39 L30 50 L26 39 L15 35 L26 31 Z" fill="#FFD166"/>
+  <circle cx="100" cy="100" r="6" fill="#FFD166"/>
+</svg>
