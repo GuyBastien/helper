@@ -28,15 +28,24 @@ Bureaux pris en charge : KDE Plasma, GNOME, Cinnamon, MATE, XFCE, LXQt.
 ## Installation
 
 ```sh
-echo "deb [trusted=yes] https://guybastien.github.io/helper/depo/ ./" | sudo tee /etc/apt/sources.list.d/helper.list
+sudo wget -qO /usr/share/keyrings/helper.gpg https://guybastien.github.io/helper/depo/helper.gpg
+echo "deb [signed-by=/usr/share/keyrings/helper.gpg] https://guybastien.github.io/helper/depo/ ./" | sudo tee /etc/apt/sources.list.d/helper.list
 sudo apt update
 sudo apt install helper
 ```
 
-Ou avec le fichier `.deb` :
+Le dépôt est signé avec GPG. Empreinte de la clé :
+
+```
+C654 A4DC 7D5F 29EA BD6D  AD14 6240 D00D 74B9 3336
+```
+
+Vérifier la clé téléchargée : `gpg --show-keys /usr/share/keyrings/helper.gpg`
+
+Ou directement avec le fichier `.deb` :
 
 ```sh
-sudo apt install ./helper_0.4.0_all.deb
+sudo apt install ./helper_0.4.1_all.deb
 ```
 
 ## Développement

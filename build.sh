@@ -4,6 +4,8 @@
 set -e
 cd "$(dirname "$0")"
 V=$(awk '/^Version:/{print $2}' pake/DEBIAN/control)
+# Clé GPG qui signe le dépôt APT (clé publique : depo/helper.gpg)
+CLE=C654A4DC7D5F29EABD6DAD146240D00D74B93336
 
 if [ "$1" = pot ]; then
     xgettext --language=Python --keyword=T --keyword=N_ --from-code=UTF-8 \
@@ -29,6 +31,7 @@ install -Dm644 src/fenet.py       pake/usr/lib/helper/fenet.py
 install -Dm644 src/helper.desktop pake/usr/share/applications/helper.desktop
 install -Dm644 src/helper.bash    pake/usr/share/bash-completion/completions/helper
 install -Dm644 src/copyright      pake/usr/share/doc/helper/copyright
+install -Dm644 depo/helper.gpg    pake/usr/share/keyrings/helper.gpg
 chmod 755 pake/usr/lib/helper/helper.py
 sed -i "s/^VERSION = .*/VERSION = \"$V\"/" pake/usr/lib/helper/helper.py
 mkdir -p pake/usr/bin
@@ -38,5 +41,8 @@ dpkg-deb --root-owner-group --build pake "depo/helper_${V}_all.deb"
 cd depo
 dpkg-scanpackages --multiversion . /dev/null 2>/dev/null > Packages
 gzip -kf Packages
-apt-ftparchive release . > Release
+apt-ftparchive -o APT::FTPArchive::Release::Origin=helper -o APT::FTPArchive::Release::Label=helper release . > Release
+rm -f InRelease Release.gpg
+gpg --batch --yes --local-user "$CLE" --clearsign -o InRelease Release
+gpg --batch --yes --local-user "$CLE" --armor --detach-sign -o Release.gpg Release
 echo "Paquet prêt : depo/helper_${V}_all.deb"
