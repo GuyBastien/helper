@@ -3,6 +3,7 @@
 """Fenèt grafik helper (GTK 3).
 Aksyon yo se menm ak sa ki nan helper.py ; se sèlman fason pou poze kesyon yo ki chanje."""
 
+import locale
 import os
 import shlex
 import sys
@@ -390,6 +391,13 @@ class App:
 def start(module):
     global h
     h = module
+    # Deklare domèn gettext « helper » nan nivo C tou, pou GTK (GtkBuilder, Glade) jwenn tradiksyon yo
+    try:
+        locale.setlocale(locale.LC_ALL, "")
+        locale.bindtextdomain("helper", h.LOCALEDIR or "/usr/share/locale")
+        locale.textdomain("helper")
+    except (locale.Error, AttributeError):
+        pass
     app = App()
     h.ui = GtkUI(app)
     Gtk.main()

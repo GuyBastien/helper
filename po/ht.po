@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: helper 0.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/GuyBastien/helper/issues\n"
-"POT-Creation-Date: 2026-12-11 00:48-0500\n"
+"POT-Creation-Date: 2026-12-11 01:08-0500\n"
 "PO-Revision-Date: 2026-12-11 00:00-0500\n"
 "Last-Translator: GuyBastien <guybastien@users.noreply.github.com>\n"
 "Language-Team: Haitian Creole\n"
@@ -25,19 +25,19 @@ msgstr "Kòmand « {cmd} » pa enstale (pake : {pkg}). Ou vle enstale l ?"
 msgid "Don't run this command with sudo. Just type: helper ..."
 msgstr "Pa lanse kòmand sa a ak sudo. Tape l tou senp : helper ..."
 
-#: src/helper.py:182 src/fenet.py:98 src/fenet.py:123 src/fenet.py:202
+#: src/helper.py:182 src/fenet.py:99 src/fenet.py:124 src/fenet.py:203
 msgid "OK"
 msgstr "Dakò"
 
-#: src/helper.py:182 src/fenet.py:122 src/fenet.py:163 src/fenet.py:201
+#: src/helper.py:182 src/fenet.py:123 src/fenet.py:164 src/fenet.py:202
 msgid "Back"
 msgstr "Retounen"
 
-#: src/helper.py:183 src/helper.py:222 src/fenet.py:150
+#: src/helper.py:183 src/helper.py:222 src/fenet.py:151
 msgid "Yes"
 msgstr "Wi"
 
-#: src/helper.py:183 src/helper.py:222 src/fenet.py:149
+#: src/helper.py:183 src/helper.py:222 src/fenet.py:150
 msgid "No"
 msgstr "Non"
 
@@ -45,7 +45,7 @@ msgstr "Non"
 msgid "Choice:"
 msgstr "Chwa :"
 
-#: src/helper.py:260 src/fenet.py:345
+#: src/helper.py:260 src/fenet.py:346
 msgid "Press Enter to continue..."
 msgstr "Peze Antre pou kontinye..."
 
@@ -490,7 +490,7 @@ msgstr "Fon ekran an chanje."
 
 #: src/helper.py:594 src/helper.py:661 src/helper.py:722 src/helper.py:756
 #: src/helper.py:766 src/helper.py:957 src/helper.py:1021 src/helper.py:1111
-#: src/fenet.py:349
+#: src/fenet.py:350
 msgid "That didn't work."
 msgstr "Sa pa mache."
 
@@ -990,35 +990,35 @@ msgstr "Bonjou {user} ! Kisa ou vle fè ?"
 msgid "Quit"
 msgstr "Soti"
 
-#: src/helper.py:1310 src/fenet.py:368
+#: src/helper.py:1312 src/fenet.py:369
 #, python-brace-format
 msgid "I don't understand: \"{q}\""
 msgstr "M pa konprann : « {q} »"
 
-#: src/helper.py:1311
+#: src/helper.py:1313
 msgid "Type \"helper help\" to see what I can do."
 msgstr "Tape « helper ede » pou wè sa m konn fè."
 
-#: src/fenet.py:258
+#: src/fenet.py:259
 msgid "Everyday tasks made easy"
 msgstr "Fè travay chak jou fasil"
 
-#: src/fenet.py:262
+#: src/fenet.py:263
 msgid "Type what you want to do... (e.g. connect wifi, firefox, volume 50)"
 msgstr "Ekri sa ou vle fè... (egzanp : konekte wifi, firefox, volim 50)"
 
-#: src/fenet.py:312 src/fenet.py:379
+#: src/fenet.py:313 src/fenet.py:380
 msgid "Ready."
 msgstr "Pare."
 
-#: src/fenet.py:354
+#: src/fenet.py:355
 msgid "This runs in a terminal."
 msgstr "Sa ap fèt nan yon tèminal."
 
-#: src/fenet.py:362
+#: src/fenet.py:363
 msgid "Please wait, working..."
 msgstr "Tann yon ti moman, m ap travay..."
 
-#: src/fenet.py:372
+#: src/fenet.py:373
 msgid "An error occurred:"
 msgstr "Gen yon erè :"

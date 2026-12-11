@@ -45,7 +45,7 @@ Vérifier la clé téléchargée : `gpg --show-keys /usr/share/keyrings/helper.g
 Ou directement avec le fichier `.deb` :
 
 ```sh
-sudo apt install ./helper_0.4.1_all.deb
+sudo apt install ./helper_0.4.2_all.deb
 ```
 
 ## Développement

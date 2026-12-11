@@ -1295,6 +1295,8 @@ def main():
     args = sys.argv[1:]
     gui_ok = bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
     if args[:1] in (["--gui"], ["gui"], ["fenet"], ["fenetre"], ["window"]) or (not args and not ui.tui and gui_ok):
+        # GTK li pwòp tèks li yo (bouton estanda...) ak gettext tou : fè l swiv lang helper la
+        os.environ["LANGUAGE"] = LANG
         import fenet
         return fenet.start(sys.modules[__name__])
     if not args:
