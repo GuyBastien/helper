@@ -1,3 +1,4 @@
 pake/usr/
 __pycache__/
 .claude/
+locale/

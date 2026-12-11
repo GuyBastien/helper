@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 GuyBastien
 """Fenèt grafik helper (GTK 3).
 Aksyon yo se menm ak sa ki nan helper.py ; se sèlman fason pou poze kesyon yo ki chanje."""
 
@@ -30,23 +32,10 @@ ICONS = {
 GROUP_ICONS = {"net": "network-wireless", "screen": "video-display", "apps": "applications-other",
                "files": "folder", "system": "preferences-system"}
 
-GUI_TXT = {
-    "search": ("Ekri sa ou vle fè... (egzanp : konekte wifi, firefox, volim 50)",
-               "Écrivez ce que vous voulez faire... (ex. connecter wifi, firefox, volume 50)",
-               "Type what you want to do... (e.g. connect wifi, firefox, volume 50)"),
-    "ready": ("Pare.", "Prêt.", "Ready."),
-    "busy": ("Tann yon ti moman, m ap travay...", "Un instant, je travaille...", "Please wait, working..."),
-    "error": ("Gen yon erè :", "Une erreur est survenue :", "An error occurred:"),
-    "in_terminal": ("Sa ap fèt nan yon tèminal.", "Cela se fait dans un terminal.", "This runs in a terminal."),
-    "subtitle": ("Fè travay chak jou fasil", "Les tâches de tous les jours, en simple", "Everyday tasks made easy"),
-}
 
 
-def T(key, **kw):
-    if key in GUI_TXT:
-        s = GUI_TXT[key][h.LANGS.index(h.LANG)]
-        return s.format(**kw) if kw else s
-    return h.T(key, **kw)
+def T(msgid, **kw):
+    return h.T(msgid, **kw)
 
 
 def icon(name, size):
@@ -106,7 +95,7 @@ class GtkUI:
 
     def _msg(self, text):
         d, area = self._dialog()
-        d.add_button(T("ok"), Gtk.ResponseType.OK)
+        d.add_button(T('OK'), Gtk.ResponseType.OK)
         mono = "  " in text
         lbl = self._label(text, mono)
         if text.count("\n") > 14 or len(text) > 1200:
@@ -130,8 +119,8 @@ class GtkUI:
 
     def _entry(self, q, default, secret):
         d, area = self._dialog()
-        d.add_button(T("back"), Gtk.ResponseType.CANCEL)
-        d.add_button(T("ok"), Gtk.ResponseType.OK)
+        d.add_button(T('Back'), Gtk.ResponseType.CANCEL)
+        d.add_button(T('OK'), Gtk.ResponseType.OK)
         d.set_default_response(Gtk.ResponseType.OK)
         area.pack_start(self._label(q), False, False, 0)
         e = Gtk.Entry()
@@ -157,8 +146,8 @@ class GtkUI:
 
     def _yesno(self, q):
         d, area = self._dialog()
-        d.add_button(T("no"), Gtk.ResponseType.NO)
-        d.add_button(T("yes"), Gtk.ResponseType.YES)
+        d.add_button(T('No'), Gtk.ResponseType.NO)
+        d.add_button(T('Yes'), Gtk.ResponseType.YES)
         area.pack_start(self._label(q), False, False, 0)
         d.show_all()
         r = d.run()
@@ -171,7 +160,7 @@ class GtkUI:
 
     def _menu(self, q, items):
         d, area = self._dialog()
-        d.add_button(T("back"), Gtk.ResponseType.CANCEL)
+        d.add_button(T('Back'), Gtk.ResponseType.CANCEL)
         area.pack_start(self._label(q), False, False, 0)
         lb = Gtk.ListBox()
         lb.set_selection_mode(Gtk.SelectionMode.NONE)
@@ -209,8 +198,8 @@ class GtkUI:
 
     def _number(self, q, default, lo, hi):
         d, area = self._dialog()
-        d.add_button(T("back"), Gtk.ResponseType.CANCEL)
-        d.add_button(T("ok"), Gtk.ResponseType.OK)
+        d.add_button(T('Back'), Gtk.ResponseType.CANCEL)
+        d.add_button(T('OK'), Gtk.ResponseType.OK)
         area.pack_start(self._label(q), False, False, 0)
         sc = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, lo, hi, 1)
         sc.set_value(default)
@@ -266,11 +255,11 @@ class App:
         if child:
             self.window.remove(child)
         self.hb.set_title("Helper")
-        self.hb.set_subtitle(T("subtitle"))
+        self.hb.set_subtitle(T('Everyday tasks made easy'))
 
         root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self.search = Gtk.SearchEntry()
-        self.search.set_placeholder_text(T("search"))
+        self.search.set_placeholder_text(T('Type what you want to do... (e.g. connect wifi, firefox, volume 50)'))
         self.search.set_margin_top(10)
         self.search.set_margin_bottom(10)
         self.search.set_margin_start(14)
@@ -302,7 +291,7 @@ class App:
                 b.set_relief(Gtk.ReliefStyle.NONE)
                 v = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
                 v.pack_start(icon(ICONS.get(aid, "system-run"), Gtk.IconSize.DIALOG), False, False, 0)
-                l = Gtk.Label(label=T("act_" + aid), justify=Gtk.Justification.CENTER)
+                l = Gtk.Label(label=T(h.LABELS[aid]), justify=Gtk.Justification.CENTER)
                 l.set_line_wrap(True)
                 l.set_max_width_chars(16)
                 v.pack_start(l, False, False, 0)
@@ -313,14 +302,14 @@ class App:
             sw = Gtk.ScrolledWindow()
             sw.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
             sw.add(fb)
-            self.stack.add_titled(sw, g, T("grp_" + g))
+            self.stack.add_titled(sw, g, T(h.GROUP_LABELS[g]))
             self.stack.child_set_property(sw, "icon-name", GROUP_ICONS[g])
         root.pack_start(body, True, True, 0)
 
         st = Gtk.Box(spacing=8)
         st.get_style_context().add_class("status")
         self.spinner = Gtk.Spinner()
-        self.status = Gtk.Label(label=T("ready"), xalign=0)
+        self.status = Gtk.Label(label=T('Ready.'), xalign=0)
         self.status.set_ellipsize(3)
         st.pack_start(self.spinner, False, False, 0)
         st.pack_start(self.status, True, True, 0)
@@ -353,16 +342,16 @@ class App:
     def in_terminal(self, args):
         script = os.path.realpath(h.__file__)
         cmd = " ".join(shlex.quote(x) for x in [sys.executable, script, *args])
-        cmd += f"; echo; read -r -p {shlex.quote(h.T('press_enter'))} _"
+        cmd += f"; echo; read -r -p {shlex.quote(h.T('Press Enter to continue...'))} _"
         term = next((t for t in ("x-terminal-emulator", "konsole", "gnome-terminal", "xfce4-terminal", "xterm")
                      if h.has(t)), None)
         if not term:
-            return h.ui.msg(T("failed"))
+            return h.ui.msg(T("That didn't work."))
         env = dict(os.environ, HELPER_LANG=h.LANG)
         argv = [term, "--", "sh", "-c", cmd] if term == "gnome-terminal" else [term, "-e", "sh", "-c", cmd]
         import subprocess
         subprocess.Popen(argv, env=env, start_new_session=True)
-        self.set_status(T("in_terminal"), False)
+        self.set_status(T('This runs in a terminal.'), False)
 
     def run_action(self, aid, args, free=False):
         if self.busy:
@@ -370,24 +359,24 @@ class App:
         if aid and h.ACTIONS[aid]["term"]:
             return self.in_terminal(args if free else [h.ACTIONS[aid]["names"][0], *args])
         self.busy = True
-        self.set_status(T("act_" + aid) if aid else T("busy"), True)
+        self.set_status(T(h.LABELS[aid]) if aid else T('Please wait, working...'), True)
 
         def work():
             try:
                 if free:
                     if not h.dispatch(args):
-                        h.ui.msg(h.T("unknown", q=" ".join(args)))
+                        h.ui.msg(h.T('I don\'t understand: "{q}"', q=" ".join(args)))
                 else:
                     h.ACTIONS[aid]["fn"](args)
             except Exception:
-                h.ui.msg(T("error") + "\n\n" + traceback.format_exc(limit=3))
+                h.ui.msg(T('An error occurred:') + "\n\n" + traceback.format_exc(limit=3))
             finally:
                 GLib.idle_add(self.done)
         threading.Thread(target=work, daemon=True).start()
 
     def done(self):
         self.busy = False
-        self.set_status(T("ready"), False)
+        self.set_status(T('Ready.'), False)
         return False
 
     def on_search(self, entry):

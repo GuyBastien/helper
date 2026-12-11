@@ -36,12 +36,26 @@ sudo apt install helper
 Ou avec le fichier `.deb` :
 
 ```sh
-sudo apt install ./helper_0.3.0_all.deb
+sudo apt install ./helper_0.4.0_all.deb
 ```
 
 ## Développement
 
 - `src/helper.py` : le programme
 - `src/fenet.py` : la fenêtre graphique (GTK 3)
-- `src/tradiksyon.py` : tous les textes (créole, français, anglais)
-- `./build.sh` : crée le `.deb` et l'index APT dans `depo/`
+- `po/` : traductions au format gettext (`helper.pot` = modèle, `ht.po` = créole, `fr.po` = français). Les textes de base sont en anglais dans le code.
+- `./build.sh` : compile les traductions (`.mo`), crée le `.deb` et l'index APT dans `depo/`
+- `./build.sh pot` : après une modification des textes dans le code, régénère `helper.pot` et met à jour les `.po`
+
+## Ajouter une langue
+
+```sh
+msginit -l es -i po/helper.pot -o po/es.po   # puis traduire po/es.po
+echo "ht fr es" > po/LINGUAS
+./build.sh
+```
+
+## Licence
+
+helper est un logiciel libre publié sous la licence **GNU GPL version 3 ou ultérieure** (GPL-3.0-or-later).
+Voir le fichier [LICENSE](LICENSE).

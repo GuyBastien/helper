@@ -1,15 +1,15 @@
 Package: helper
-Version: 0.3.0
+Version: 0.4.0
 Architecture: all
 Maintainer: GuyBastien <guybastien@users.noreply.github.com>
 Depends: python3 (>= 3.7), network-manager, whiptail, sudo
 Recommends: python3-gi, gir1.2-gtk-3.0, udisks2, bluez, libgtk-3-bin
 Suggests: brightnessctl, lm-sensors, ufw, flatpak, feh, scrot
-Filename: ./helper_0.3.0_all.deb
-Size: 26728
-MD5sum: d265c0dd78b6e8540402c07d45557312
-SHA1: 8229dec4cf3bc0d4a2215ae4bea618e6849ceb94
-SHA256: 9119316a4689104c95aabc81721b05cea76a1dd759d8a730fbb36eec136f6c94
+Filename: ./helper_0.4.0_all.deb
+Size: 28712
+MD5sum: f3c1c16402f9a46e104d82c20c71922b
+SHA1: d798f35f07d8a3872b7ce23f49bb767d6b9c42cb
+SHA256: ab75eb77bfb56fb1134f984aa1af8b2c2709c0be2396de4582f1206821753dc9
 Section: utils
 Priority: optional
 Description: Zouti pou fè travay chak jou fasil sou Debian

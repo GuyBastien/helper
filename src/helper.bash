@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 GuyBastien
 # Otokonpletman pou helper
 _helper() {
     local kom

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 GuyBastien
 """helper : yon zouti pou fè travay chak jou fasil sou Debian.
 Kreyòl / Français / English."""
 
@@ -14,7 +16,7 @@ import time
 import unicodedata
 import urllib.request
 
-from tradiksyon import TXT
+import gettext
 
 VERSION = "0.2.0"
 LANGS = ("ht", "fr", "en")
@@ -27,10 +29,24 @@ CONF = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.
 # Lang
 # ======================================================================
 
-def T(key, **kw):
-    v = TXT.get(key)
-    s = v[LANGS.index(LANG)] if v else key
+_ROOT = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..")
+# Nan depo devlopman an (gen po/), itilize locale/ ki build.sh fè ; sinon /usr/share/locale
+LOCALEDIR = os.path.join(_ROOT, "locale") if os.path.isdir(os.path.join(_ROOT, "po")) else None
+_TR = {}
+
+
+def T(msgid, **kw):
+    """Tradui yon tèks ak gettext (domèn « helper »). Tèks sous yo an anglè."""
+    tr = _TR.get(LANG)
+    if tr is None:
+        tr = _TR[LANG] = gettext.translation("helper", LOCALEDIR, languages=[LANG], fallback=True)
+    s = tr.gettext(msgid)
     return s.format(**kw) if kw else s
+
+
+def N_(msgid):
+    """Make tèks pou xgettext san tradui l touswit."""
+    return msgid
 
 
 def load_conf():
@@ -99,7 +115,7 @@ def launch(cmd):
 def need(cmd, pkg):
     if has(cmd):
         return True
-    if ui.yesno(T("missing_cmd", cmd=cmd, pkg=pkg)):
+    if ui.yesno(T('Command "{cmd}" is not installed (package: {pkg}). Install it?', cmd=cmd, pkg=pkg)):
         ok(["apt", "install", "-y", pkg], root=True, capture=False)
     return has(cmd)
 
@@ -115,7 +131,7 @@ def is_de(*names):
 
 def not_root():
     if os.geteuid() == 0:
-        ui.msg(T("no_sudo"))
+        ui.msg(T("Don't run this command with sudo. Just type: helper ..."))
         return False
     return True
 
@@ -163,8 +179,8 @@ class UI:
 
     def _wt(self, *args):
         r = subprocess.run(["whiptail", "--title", "Helper",
-                            "--ok-button", T("ok"), "--cancel-button", T("back"),
-                            "--yes-button", T("yes"), "--no-button", T("no"), *args],
+                            "--ok-button", T('OK'), "--cancel-button", T('Back'),
+                            "--yes-button", T('Yes'), "--no-button", T('No'), *args],
                            stderr=subprocess.PIPE, text=True)
         return r.returncode, r.stderr
 
@@ -203,7 +219,7 @@ class UI:
         if self.tui:
             return self._wt("--yesno", q, "10", "76")[0] == 0
         try:
-            r = input(f"{q} [{T('yes')[0].lower()}/{T('no')[0].lower()}] ").strip().lower()
+            r = input(f"{q} [{T('Yes')[0].lower()}/{T('No')[0].lower()}] ").strip().lower()
         except (EOFError, KeyboardInterrupt):
             print()
             return False
@@ -224,7 +240,7 @@ class UI:
         for i, (_, l) in enumerate(items, 1):
             print(f"  {i:2d}) {l}")
         try:
-            r = input(T("choice") + " ").strip()
+            r = input(T('Choice:') + " ").strip()
         except (EOFError, KeyboardInterrupt):
             print()
             return None
@@ -241,7 +257,7 @@ class UI:
     def pause(self):
         if sys.stdin.isatty():
             try:
-                input(T("press_enter"))
+                input(T('Press Enter to continue...'))
             except (EOFError, KeyboardInterrupt):
                 print()
 
@@ -254,6 +270,52 @@ ui = None
 
 ACTIONS = {}   # id -> dict(fn, group, names, kw, term)
 GROUPS = ["net", "screen", "apps", "files", "system"]
+GROUP_LABELS = {
+    "net": N_('Network and Internet'),
+    "screen": N_('Screen, sound and keyboard'),
+    "apps": N_('Programs'),
+    "files": N_('Files and disks'),
+    "system": N_('System'),
+}
+LABELS = {
+    "wifi": N_('Connect to a wifi'),
+    "network": N_('Configure the network (IP, DNS...)'),
+    "bluetooth": N_('Bluetooth'),
+    "hotspot": N_('Share the connection (hotspot)'),
+    "wifipass": N_('Show saved wifi passwords'),
+    "publicip": N_('Show my IP address'),
+    "speed": N_('Internet speed test'),
+    "wallpaper": N_('Change the wallpaper'),
+    "volume": N_('Sound volume'),
+    "brightness": N_('Screen brightness'),
+    "screenshot": N_('Take a screenshot'),
+    "sleep": N_('Sleep mode'),
+    "theme": N_('Dark / light mode'),
+    "keyboard": N_('Keyboard layout'),
+    "lock": N_('Lock the screen'),
+    "update": N_('Update the system'),
+    "install": N_('Install a program'),
+    "remove": N_('Remove a program'),
+    "search": N_('Search for a program'),
+    "open": N_('Open an app, a file or a website'),
+    "kill": N_('Close a frozen program'),
+    "startup": N_('Startup applications'),
+    "usb": N_('USB drives (view / eject)'),
+    "bigfiles": N_('Biggest files'),
+    "backup": N_('Make a backup'),
+    "clean": N_('Free disk space'),
+    "system": N_('Computer information'),
+    "battery": N_('Battery'),
+    "temp": N_('Temperature'),
+    "time": N_('Time and date'),
+    "users": N_('Users and passwords'),
+    "firewall": N_('Firewall'),
+    "ssh": N_('SSH (remote access)'),
+    "errors": N_('Show system errors'),
+    "poweroff": N_('Shut down'),
+    "reboot": N_('Restart'),
+    "language": N_('Lang / Langue / Language'),
+}
 
 
 def action(aid, group, names, kw, term=False):
@@ -271,7 +333,7 @@ def a_wifi(args):
     if not need("nmcli", "network-manager"):
         return
     run(["nmcli", "radio", "wifi", "on"])
-    ui.status(T("scanning_wifi"))
+    ui.status(T('Scanning for wifi networks...'))
     nets = {}
     for line in out(["nmcli", "-t", "-f", "SSID,SECURITY,SIGNAL", "dev", "wifi",
                      "list", "--rescan", "yes"]).splitlines():
@@ -284,25 +346,25 @@ def a_wifi(args):
     ssid = " ".join(args)
     if not ssid:
         if not nets:
-            ui.msg(T("no_wifi"))
+            ui.msg(T('No wifi found. Check that wifi is turned on.'))
             return
-        items = [(s, f"{v[1]:3d}%  {s}  [{v[0] or T('open_net')}]")
+        items = [(s, f"{v[1]:3d}%  {s}  [{v[0] or T('open')}]")
                  for s, v in sorted(nets.items(), key=lambda x: -x[1][1])]
-        items.append(("__hidden__", T("hidden_net")))
-        ssid = ui.menu(T("choose_wifi"), items)
+        items.append(("__hidden__", T('Hidden network (type the name)')))
+        ssid = ui.menu(T('Choose the wifi:'), items)
         if not ssid:
             return
         if ssid == "__hidden__":
-            ssid = ui.ask(T("ask_ssid"))
+            ssid = ui.ask(T('Wifi network name:'))
             if not ssid:
                 return
     sec = nets.get(ssid, ("WPA2", 0))[0]
 
     if "802.1X" in sec:
-        user = ui.ask(T("ask_username", ssid=ssid))
+        user = ui.ask(T('Username for {ssid}:', ssid=ssid))
         if not user:
             return
-        pw = ui.password(T("ask_password_for", user=user))
+        pw = ui.password(T('Password for {user}:', user=user))
         if pw is None:
             return
         ifname = next((nm_split(l)[0] for l in out(["nmcli", "-t", "-f", "DEVICE,TYPE", "dev"]).splitlines()
@@ -316,14 +378,14 @@ def a_wifi(args):
     elif sec in ("", "--"):
         r = run(["nmcli", "dev", "wifi", "connect", ssid])
     else:
-        pw = ui.password(T("ask_wifi_password", ssid=ssid))
+        pw = ui.password(T('Password for wifi {ssid}:', ssid=ssid))
         if pw is None:
             return
         r = run(["nmcli", "dev", "wifi", "connect", ssid, "password", pw])
     if r.returncode == 0:
-        ui.msg(T("wifi_ok", ssid=ssid))
+        ui.msg(T('Connected to {ssid}.', ssid=ssid))
     else:
-        ui.msg(T("wifi_fail") + "\n" + (r.stderr or r.stdout).strip())
+        ui.msg(T('Connection failed:') + "\n" + (r.stderr or r.stdout).strip())
 
 
 def active_con():
@@ -335,16 +397,16 @@ def active_con():
 
 
 def net_status():
-    lines = [T("devices")]
+    lines = [T('Devices:')]
     for l in out(["nmcli", "-t", "-f", "DEVICE,TYPE,STATE,CONNECTION", "dev"]).splitlines():
         p = nm_split(l)
         if p[0] != "lo" and p[1] in ("wifi", "ethernet", "gsm", "bt"):
             lines.append(f"  {p[0]:<12} {p[1]:<9} {p[2]:<14} {p[3]}")
     dns = sorted(set(re.findall(r"IP4\.DNS\[\d+\]:\s+(\S+)", out(["nmcli", "dev", "show"]))))
-    lines += ["", T("local_ip", ip=" ".join(local_ips()) or "-"),
-              T("gateway_is", gw=gateway() or "-"),
-              T("dns_is", dns=" ".join(dns) or "-"), ""]
-    lines.append(T("internet_yes") if ok(["ping", "-c1", "-W2", "1.1.1.1"]) else T("internet_no"))
+    lines += ["", T('Local IP: {ip}', ip=" ".join(local_ips()) or "-"),
+              T('Gateway: {gw}', gw=gateway() or "-"),
+              T('DNS: {dns}', dns=" ".join(dns) or "-"), ""]
+    lines.append(T('Internet: yes, it works.') if ok(["ping", "-c1", "-W2", "1.1.1.1"]) else T('Internet: no connection.'))
     ui.msg("\n".join(lines))
 
 
@@ -353,9 +415,9 @@ def net_status():
 def a_network(args):
     if not need("nmcli", "network-manager"):
         return
-    a = args[0] if args else ui.menu(T("net_q"), [
-        ("status", T("net_status")), ("static", T("net_static")), ("dhcp", T("net_dhcp")),
-        ("dns", T("net_dns")), ("restart", T("net_restart"))])
+    a = args[0] if args else ui.menu(T('What do you want to do with the network?'), [
+        ("status", T('Show network status')), ("static", T('Set a static IP')), ("dhcp", T('Back to automatic IP (DHCP)')),
+        ("dns", T('Change DNS')), ("restart", T('Restart the network'))])
     if not a:
         return
     if a in ("status", "eta", "etat"):
@@ -364,49 +426,49 @@ def a_network(args):
         run(["nmcli", "networking", "off"])
         time.sleep(2)
         run(["nmcli", "networking", "on"])
-        return ui.msg(T("net_restarted"))
+        return ui.msg(T('Network restarted.'))
     con = active_con()
     if not con:
-        return ui.msg(T("no_active_con"))
+        return ui.msg(T('No active connection.'))
     if a in ("static", "ipfiks", "fixe"):
-        ip = ui.ask(T("ask_ip"))
+        ip = ui.ask(T('New IP address (e.g. 192.168.1.50/24):'))
         if not ip:
             return
         if "/" not in ip:
             ip += "/24"
-        gw = ui.ask(T("ask_gw"), gateway())
-        dns = ui.ask(T("ask_dns"), "1.1.1.1 8.8.8.8")
+        gw = ui.ask(T('Gateway:'), gateway())
+        dns = ui.ask(T('DNS (separated by spaces):'), "1.1.1.1 8.8.8.8")
         if gw is None or dns is None:
             return
         if ok(["nmcli", "con", "mod", con, "ipv4.method", "manual", "ipv4.addresses", ip,
                "ipv4.gateway", gw, "ipv4.dns", dns], root=True) and ok(["nmcli", "con", "up", con], root=True):
-            ui.msg(T("static_ok", ip=ip, con=con))
+            ui.msg(T('Static IP {ip} set on "{con}".', ip=ip, con=con))
     elif a == "dhcp":
         if ok(["nmcli", "con", "mod", con, "ipv4.method", "auto", "ipv4.addresses", "",
                "ipv4.gateway", "", "ipv4.dns", ""], root=True) and ok(["nmcli", "con", "up", con], root=True):
-            ui.msg(T("dhcp_ok", con=con))
+            ui.msg(T('"{con}" is back to automatic IP.', con=con))
     elif a == "dns":
-        dns = ui.ask(T("ask_dns"), "1.1.1.1 8.8.8.8")
+        dns = ui.ask(T('DNS (separated by spaces):'), "1.1.1.1 8.8.8.8")
         if dns and ok(["nmcli", "con", "mod", con, "ipv4.dns", dns, "ipv4.ignore-auto-dns", "yes"], root=True) \
                 and ok(["nmcli", "con", "up", con], root=True):
-            ui.msg(T("dns_ok", dns=dns))
+            ui.msg(T('DNS changed: {dns}', dns=dns))
 
 
 @action("bluetooth", "net", ["bluetooth", "bt"], ["bluetooth", "ecouteur", "headphone", "kask", "speaker", "enceinte"])
 def a_bluetooth(args):
     if not need("bluetoothctl", "bluez"):
         return
-    a = args[0] if args else ui.menu(T("bt_q"), [
-        ("on", T("bt_on")), ("off", T("bt_off")), ("connect", T("bt_connect")), ("disconnect", T("bt_disconnect"))])
+    a = args[0] if args else ui.menu(T('Bluetooth:'), [
+        ("on", T('Turn bluetooth on')), ("off", T('Turn bluetooth off')), ("connect", T('Find and connect a device')), ("disconnect", T('Disconnect devices'))])
     if a in ("on", "limen", "allumer"):
         run(["rfkill", "unblock", "bluetooth"])
-        ok(["bluetoothctl", "power", "on"]) and ui.msg(T("bt_is_on"))
+        ok(["bluetoothctl", "power", "on"]) and ui.msg(T('Bluetooth is on.'))
     elif a in ("off", "etenn", "eteindre"):
-        ok(["bluetoothctl", "power", "off"]) and ui.msg(T("bt_is_off"))
+        ok(["bluetoothctl", "power", "off"]) and ui.msg(T('Bluetooth is off.'))
     elif a in ("connect", "konekte", "connecter"):
         run(["rfkill", "unblock", "bluetooth"])
         run(["bluetoothctl", "power", "on"])
-        ui.status(T("bt_scanning"))
+        ui.status(T('Scanning for devices for 10 seconds...'))
         run(["bluetoothctl", "--timeout", "10", "scan", "on"])
         items = []
         for l in out(["bluetoothctl", "devices"]).splitlines():
@@ -414,16 +476,16 @@ def a_bluetooth(args):
             if len(p) >= 2:
                 items.append((p[1], p[2] if len(p) > 2 else p[1]))
         if not items:
-            return ui.msg(T("bt_none"))
-        mac = ui.menu(T("bt_choose"), items)
+            return ui.msg(T('No device found.'))
+        mac = ui.menu(T('Choose the device:'), items)
         if not mac:
             return
         run(["bluetoothctl", "pair", mac])
         run(["bluetoothctl", "trust", mac])
-        ui.msg(T("bt_ok") if ok(["bluetoothctl", "connect", mac]) else T("bt_fail"))
+        ui.msg(T('Device connected.') if ok(["bluetoothctl", "connect", mac]) else T('Failed. Put the device in pairing mode.'))
     elif a in ("disconnect", "dekonekte", "deconnecter"):
         run(["bluetoothctl", "disconnect"])
-        ui.msg(T("bt_disconnected"))
+        ui.msg(T('Devices disconnected.'))
 
 
 @action("hotspot", "net", ["pataje", "partage", "hotspot"],
@@ -433,19 +495,19 @@ def a_hotspot(args):
         return
     if args and args[0] in ("off", "etenn", "arreter", "stop"):
         run(["nmcli", "con", "down", "Hotspot"])
-        return ui.msg(T("hotspot_off"))
-    name = ui.ask(T("ask_hotspot_name"), os.uname().nodename + "-wifi")
+        return ui.msg(T('Hotspot stopped.'))
+    name = ui.ask(T('Name of the wifi to create:'), os.uname().nodename + "-wifi")
     if not name:
         return
-    pw = ui.password(T("ask_hotspot_pw"))
+    pw = ui.password(T('Password (at least 8 characters):'))
     if pw is None:
         return
     if len(pw) < 8:
-        return ui.msg(T("pw_short"))
+        return ui.msg(T('Password too short.'))
     if ok(["nmcli", "dev", "wifi", "hotspot", "ssid", name, "password", pw]):
-        ui.msg(T("hotspot_on", name=name))
+        ui.msg(T('Hotspot is on. Wifi: {name}\nTo stop it: helper hotspot off', name=name))
     else:
-        ui.msg(T("hotspot_fail"))
+        ui.msg(T("Could not start the hotspot. Some wifi cards can't do it."))
 
 
 @action("wifipass", "net", ["modpaswifi", "mdpwifi", "wifipass"],
@@ -456,12 +518,12 @@ def a_wifipass(args):
     items = [(p[0], p[0]) for p in (nm_split(l) for l in out(["nmcli", "-t", "-f", "NAME,TYPE", "con", "show"]).splitlines())
              if len(p) > 1 and p[1] == "802-11-wireless"]
     if not items:
-        return ui.msg(T("no_saved_wifi"))
-    k = " ".join(args) or ui.menu(T("choose_saved_wifi"), items)
+        return ui.msg(T('No saved wifi.'))
+    k = " ".join(args) or ui.menu(T('Which wifi?'), items)
     if not k:
         return
     pw = out(["nmcli", "-s", "-g", "802-11-wireless-security.psk", "con", "show", k], root=True).strip()
-    ui.msg(T("wifi_pw_is", ssid=k, pw=pw or T("none_found")))
+    ui.msg(T('Wifi: {ssid}\nPassword: {pw}', ssid=k, pw=pw or T('not found')))
 
 
 @action("publicip", "net", ["ippiblik", "ippublique", "publicip", "ip"],
@@ -470,23 +532,23 @@ def a_publicip(args):
     try:
         pub = fetch("https://ifconfig.me/ip").decode().strip()
     except Exception:
-        pub = T("none_found")
-    ui.msg(T("local_ip", ip=" ".join(local_ips()) or "-") + "\n" + T("public_ip", ip=pub))
+        pub = T('not found')
+    ui.msg(T('Local IP: {ip}', ip=" ".join(local_ips()) or "-") + "\n" + T('Public IP: {ip}', ip=pub))
 
 
 @action("speed", "net", ["vites", "vitesse", "speed", "speedtest"],
         ["vites", "vitesse", "speed", "speedtest", "debit", "rapid", "lent", "slow", "internet lent", "slow internet"])
 def a_speed(args):
-    ui.status(T("speed_testing"))
+    ui.status(T('Testing speed (25 MB)...'))
     size = 25_000_000
     try:
         t0 = time.time()
         n = len(fetch(f"https://speed.cloudflare.com/__down?bytes={size}", timeout=90))
         dt = time.time() - t0
     except Exception:
-        return ui.msg(T("speed_fail"))
+        return ui.msg(T('The test failed. Check your Internet.'))
     m = re.search(r"= [\d.]+/([\d.]+)/", out(["ping", "-c3", "-q", "1.1.1.1"]))
-    ui.msg(T("speed_result", mbps=f"{n * 8 / dt / 1e6:.1f}", ping=f"{float(m.group(1)):.0f}" if m else "?"))
+    ui.msg(T('Download speed: {mbps} Mbit/s\nPing: {ping} ms', mbps=f"{n * 8 / dt / 1e6:.1f}", ping=f"{float(m.group(1)):.0f}" if m else "?"))
 
 
 # ---------------------------------------------------------------- Ekran ak son
@@ -498,7 +560,7 @@ def pick_image():
                     "image/png image/jpeg image/webp image/bmp"]).strip()
     if gui and has("zenity"):
         return out(["zenity", "--file-selection", "--file-filter=*.png *.jpg *.jpeg *.webp *.bmp"]).strip()
-    return ui.ask(T("ask_image_path")) or ""
+    return ui.ask(T('Image path (e.g. ~/Pictures/bg.jpg):')) or ""
 
 
 @action("wallpaper", "screen", ["fon", "fond", "wallpaper"],
@@ -511,7 +573,7 @@ def a_wallpaper(args):
         return
     img = os.path.realpath(os.path.expanduser(img))
     if not os.path.isfile(img):
-        return ui.msg(T("file_missing", f=img))
+        return ui.msg(T('This file or folder does not exist: {f}', f=img))
     uri = "file://" + img
     if is_de("kde", "plasma"):
         r = ok(["plasma-apply-wallpaperimage", img])
@@ -529,7 +591,7 @@ def a_wallpaper(args):
         r = ok(["pcmanfm-qt", "--set-wallpaper", img])
     else:
         r = need("feh", "feh") and ok(["feh", "--bg-scale", img])
-    ui.msg(T("wallpaper_ok") if r else T("failed"))
+    ui.msg(T('Wallpaper changed.') if r else T("That didn't work."))
 
 
 def ask_number(q, default, lo, hi, args):
@@ -538,7 +600,7 @@ def ask_number(q, default, lo, hi, args):
         return None
     v = str(v).rstrip("%")
     if not v.isdigit() or not lo <= int(v) <= hi:
-        ui.msg(T("bad_number", lo=lo, hi=hi))
+        ui.msg(T('Enter a number between {lo} and {hi}.', lo=lo, hi=hi))
         return None
     return int(v)
 
@@ -552,7 +614,7 @@ def a_volume(args):
         else:
             run(["pactl", "set-sink-mute", "@DEFAULT_SINK@", "toggle"])
         return
-    v = ask_number(T("ask_volume"), 50, 0, 150, args)
+    v = ask_number(T('Volume (0 to 100):'), 50, 0, 150, args)
     if v is None:
         return
     if has("wpctl"):
@@ -561,13 +623,13 @@ def a_volume(args):
         ok(["pactl", "set-sink-volume", "@DEFAULT_SINK@", f"{v}%"])
     else:
         ok(["amixer", "-q", "set", "Master", f"{v}%"])
-    ui.status(T("volume_set", v=v))
+    ui.status(T('Volume: {v}%', v=v))
 
 
 @action("brightness", "screen", ["limye", "luminosite", "brightness"],
         ["limye", "luminosite", "brightness", "klere", "eclairage"])
 def a_brightness(args):
-    v = ask_number(T("ask_brightness"), 70, 5, 100, args)
+    v = ask_number(T('Brightness (5 to 100):'), 70, 5, 100, args)
     if v is None:
         return
     if has("brightnessctl"):
@@ -575,10 +637,10 @@ def a_brightness(args):
     else:
         d = sorted(glob.glob("/sys/class/backlight/*"))
         if not d:
-            return ui.msg(T("no_backlight"))
+            return ui.msg(T('No brightness control found.'))
         mx = int(open(d[0] + "/max_brightness").read())
         run(["tee", d[0] + "/brightness"], root=True, inp=str(mx * v // 100))
-    ui.status(T("brightness_set", v=v))
+    ui.status(T('Brightness: {v}%', v=v))
 
 
 @action("screenshot", "screen", ["foto", "capture", "screenshot"],
@@ -594,9 +656,9 @@ def a_screenshot(args):
             run(cmd)
             break
     else:
-        return ui.msg(T("missing_cmd", cmd="scrot", pkg="scrot"))
+        return ui.msg(T('Command "{cmd}" is not installed (package: {pkg}). Install it?', cmd="scrot", pkg="scrot"))
     time.sleep(1)
-    ui.msg(T("screenshot_ok", f=f) if os.path.exists(f) else T("failed"))
+    ui.msg(T('Screenshot saved:\n{f}', f=f) if os.path.exists(f) else T("That didn't work."))
 
 
 @action("sleep", "screen", ["veye", "veille", "sleep"],
@@ -604,7 +666,7 @@ def a_screenshot(args):
 def a_sleep(args):
     if not not_root():
         return
-    m = ask_number(T("ask_sleep"), 10, 0, 600, args)
+    m = ask_number(T('Sleep after how many idle minutes? (0 = never)'), 10, 0, 600, args)
     if m is None:
         return
     s = m * 60
@@ -629,8 +691,8 @@ def a_sleep(args):
             run(["xfconf-query", "-c", "xfce4-power-manager", "-p", "/xfce4-power-manager/" + k,
                  "-n", "-t", "int", "-s", str(m)])
     else:
-        return ui.msg(T("de_unsupported", de=desktop() or "?"))
-    ui.msg(T("sleep_never") if m == 0 else T("sleep_set", m=m))
+        return ui.msg(T('This desktop ({de}) is not supported yet.', de=desktop() or "?"))
+    ui.msg(T('Sleep disabled.') if m == 0 else T('The computer will sleep after {m} idle minutes.', m=m))
 
 
 @action("theme", "screen", ["tem", "theme", "dark", "nwa"],
@@ -638,7 +700,7 @@ def a_sleep(args):
 def a_theme(args):
     if not not_root():
         return
-    a = args[0] if args else ui.menu(T("theme_q"), [("dark", T("theme_dark")), ("light", T("theme_light"))])
+    a = args[0] if args else ui.menu(T('Which mode?'), [("dark", T('Dark')), ("light", T('Light'))])
     if not a:
         return
     dark = a in ("dark", "nwa", "sombre")
@@ -656,8 +718,8 @@ def a_theme(args):
         r = ok(["xfconf-query", "-c", "xsettings", "-p", "/Net/ThemeName", "-s",
                 "Adwaita-dark" if dark else "Adwaita"])
     else:
-        return ui.msg(T("de_unsupported", de=desktop() or "?"))
-    ui.msg(T("theme_ok") if r else T("failed"))
+        return ui.msg(T('This desktop ({de}) is not supported yet.', de=desktop() or "?"))
+    ui.msg(T('Theme changed.') if r else T("That didn't work."))
 
 
 @action("keyboard", "screen", ["klavye", "clavier", "keyboard"],
@@ -665,12 +727,12 @@ def a_theme(args):
 def a_keyboard(args):
     if not not_root():
         return
-    lay = args[0] if args else ui.menu(T("kb_q"), [
+    lay = args[0] if args else ui.menu(T('Which keyboard?'), [
         ("fr", "Français AZERTY (fr)"), ("us", "English QWERTY (us)"),
         ("ca", "Français Canada (ca)"), ("be", "Belgique (be)"), ("ch", "Suisse (ch)"),
-        ("es", "Español (es)"), ("other", T("kb_other"))])
+        ("es", "Español (es)"), ("other", T('Other (type the code)'))])
     if lay == "other":
-        lay = ui.ask(T("kb_ask"))
+        lay = ui.ask(T('Keyboard code (e.g. de, it, pt):'))
     if not lay:
         return
     if is_de("kde", "plasma"):
@@ -684,14 +746,14 @@ def a_keyboard(args):
         run(["gsettings", "set", "org.gnome.libgnomekbd.keyboard", "layouts", f"['{lay}']"])
     if has("setxkbmap") and os.environ.get("DISPLAY"):
         run(["setxkbmap", lay])
-    ui.msg(T("kb_ok", lay=lay))
+    ui.msg(T('Keyboard: {lay}', lay=lay))
 
 
 @action("lock", "screen", ["bloke", "verrouiller", "lock"],
         ["bloke ekran", "verrouiller", "lock", "fèmen ekran"])
 def a_lock(args):
     if not (ok(["loginctl", "lock-session"]) or ok(["xdg-screensaver", "lock"])):
-        ui.msg(T("failed"))
+        ui.msg(T("That didn't work."))
 
 
 # ---------------------------------------------------------------- Pwogram
@@ -701,12 +763,12 @@ def a_lock(args):
 def a_update(args):
     ui.status("== apt update ==")
     if not ok(["apt", "update"], root=True, capture=False):
-        return ui.msg(T("failed"))
+        return ui.msg(T("That didn't work."))
     n = len([l for l in out(["apt", "list", "--upgradable"]).splitlines() if "/" in l])
     if n == 0:
-        return ui.msg(T("up_to_date"))
-    if ui.yesno(T("upgrade_q", n=n)):
-        ok(["apt", "full-upgrade", "-y"], root=True, capture=False) and ui.msg(T("upgrade_done"))
+        return ui.msg(T('Everything is already up to date.'))
+    if ui.yesno(T('{n} packages can be upgraded. Do it now?', n=n)):
+        ok(["apt", "full-upgrade", "-y"], root=True, capture=False) and ui.msg(T('Upgrade finished.'))
     if has("flatpak") and out(["flatpak", "list", "--app"]).strip():
         ok(["flatpak", "update", "-y"], capture=False)
 
@@ -714,7 +776,7 @@ def a_update(args):
 @action("install", "apps", ["enstale", "installer", "install"],
         ["enstale", "installer", "install", "telechaje", "telecharger", "download"], term=True)
 def a_install(args):
-    pkgs = args or (ui.ask(T("ask_install")) or "").split()
+    pkgs = args or (ui.ask(T('Which program do you want to install?')) or "").split()
     if not pkgs:
         return
     apt_ok = [p for p in pkgs if run(["apt-cache", "show", p]).returncode == 0 and out(["apt-cache", "show", p]).strip()]
@@ -723,38 +785,38 @@ def a_install(args):
         ok(["apt", "install", "-y", *apt_ok], root=True, capture=False)
     for p in rest:
         if has("flatpak"):
-            ui.status(T("try_flatpak", p=p))
+            ui.status(T('"{p}" is not in apt, searching Flatpak...', p=p))
             res = out(["flatpak", "search", "--columns=application,name", p]).splitlines()
             items = [(l.split("\t")[0], " - ".join(reversed(l.split("\t")))) for l in res if "\t" in l][:15]
             if items:
-                app = ui.menu(T("choose_flatpak", p=p), items)
+                app = ui.menu(T('Flatpak results for "{p}":', p=p), items)
                 if app:
                     ok(["flatpak", "install", "-y", "flathub", app], capture=False)
                 continue
         found = out(["apt-cache", "search", "--names-only", p]).splitlines()[:15]
         if found:
-            name = ui.menu(T("pkg_not_found_choose", p=p), [(l.split(" - ")[0], l[:70]) for l in found])
+            name = ui.menu(T('"{p}" doesn\'t exist as is. Maybe one of these:', p=p), [(l.split(" - ")[0], l[:70]) for l in found])
             if name:
                 ok(["apt", "install", "-y", name], root=True, capture=False)
         else:
-            ui.msg(T("pkg_not_found", p=p))
+            ui.msg(T('Program "{p}" not found.', p=p))
 
 
 @action("remove", "apps", ["retire", "supprimer", "desinstaller", "remove", "uninstall"],
         ["retire", "supprimer", "desinstaller", "remove", "uninstall", "efase"], term=True)
 def a_remove(args):
-    pkgs = args or (ui.ask(T("ask_remove")) or "").split()
-    if pkgs and ui.yesno(T("remove_q", p=" ".join(pkgs))):
+    pkgs = args or (ui.ask(T('Which program do you want to remove?')) or "").split()
+    if pkgs and ui.yesno(T('Really remove: {p}?', p=" ".join(pkgs))):
         ok(["apt", "remove", "-y", *pkgs], root=True, capture=False)
 
 
 @action("search", "apps", ["chache", "chercher", "search"],
         ["chache", "chercher", "search", "trouver", "find"], term=True)
 def a_search(args):
-    q = " ".join(args) or ui.ask(T("ask_search"))
+    q = " ".join(args) or ui.ask(T('What are you looking for?'))
     if q:
         res = out(["apt-cache", "search", q]).splitlines()[:40]
-        ui.msg("\n".join(res) or T("pkg_not_found", p=q))
+        ui.msg("\n".join(res) or T('Program "{p}" not found.', p=q))
 
 
 def desktop_files():
@@ -805,7 +867,7 @@ def open_desktop(f):
 def a_open(args, quiet=False):
     if not not_root():
         return False
-    q = " ".join(args) or ui.ask(T("ask_open"))
+    q = " ".join(args) or ui.ask(T('Which app, file or website? (e.g. firefox, calculator)'))
     if not q:
         return False
     if os.path.exists(os.path.expanduser(q)):
@@ -820,7 +882,7 @@ def a_open(args, quiet=False):
             launch(q.split())
             return True
         if not quiet:
-            ui.msg(T("app_not_found", q=q))
+            ui.msg(T('No app "{q}" found.', q=q))
         return False
     f = apps[0][0]
     if len(apps) > 1:
@@ -830,11 +892,11 @@ def a_open(args, quiet=False):
                 seen.add(n)
                 items.append((p, n))
         if len(items) > 1:
-            f = ui.menu(T("choose_app"), items[:20])
+            f = ui.menu(T('Several apps found:'), items[:20])
             if not f:
                 return True
     open_desktop(f)
-    ui.status(T("opening", app=dict(apps).get(f, q)))
+    ui.status(T('Opening {app}...', app=dict(apps).get(f, q)))
     return True
 
 
@@ -843,17 +905,17 @@ def a_open(args, quiet=False):
 def a_kill(args):
     if args:
         q = " ".join(args)
-        return ui.msg(T("killed", p=q) if ok(["pkill", "-i", "-f", q]) else T("not_running", p=q))
+        return ui.msg(T('"{p}" closed.', p=q) if ok(["pkill", "-i", "-f", q]) else T('"{p}" was not running.', p=q))
     items = []
     for l in out(["ps", "-u", str(os.getuid()), "-o", "pid=,rss=,comm=", "--sort=-rss"]).splitlines()[:15]:
         pid, rss, comm = l.split(None, 2)
         items.append((pid, f"{comm:<22} {int(rss) // 1024} Mo"))
-    pid = ui.menu(T("kill_q"), items)
+    pid = ui.menu(T('Which program to close? (biggest memory users first)'), items)
     if pid:
         run(["kill", pid])
         time.sleep(2)
         run(["kill", "-9", pid])
-        ui.msg(T("killed", p=pid))
+        ui.msg(T('"{p}" closed.', p=pid))
 
 
 @action("startup", "apps", ["demaraj", "demarrage", "startup", "autostart"],
@@ -863,25 +925,25 @@ def a_startup(args):
         return
     d = os.path.expanduser("~/.config/autostart")
     os.makedirs(d, exist_ok=True)
-    a = ui.menu(T("startup_q"), [("add", T("startup_add")), ("del", T("startup_del")), ("list", T("startup_list"))])
+    a = ui.menu(T('Startup applications:'), [("add", T('Add an app')), ("del", T('Remove an app')), ("list", T('Show the list'))])
     cur = [(f, (re.search(r"^Name=(.*)$", open(f, errors="ignore").read(), re.M) or [None, os.path.basename(f)])[1])
            for f in sorted(glob.glob(d + "/*.desktop"))]
     if a == "add":
-        q = ui.ask(T("ask_open"))
+        q = ui.ask(T('Which app, file or website? (e.g. firefox, calculator)'))
         apps = find_apps(q) if q else []
         if not apps:
-            return ui.msg(T("app_not_found", q=q or ""))
+            return ui.msg(T('No app "{q}" found.', q=q or ""))
         shutil.copy(apps[0][0], d)
-        ui.msg(T("startup_added", app=apps[0][1]))
+        ui.msg(T('{app} will start at login.', app=apps[0][1]))
     elif a == "del":
         if not cur:
-            return ui.msg(T("empty"))
-        f = ui.menu(T("startup_del"), cur)
+            return ui.msg(T('The list is empty.'))
+        f = ui.menu(T('Remove an app'), cur)
         if f:
             os.remove(f)
-            ui.msg(T("done"))
+            ui.msg(T('Done.'))
     elif a == "list":
-        ui.msg("\n".join(n for _, n in cur) or T("empty"))
+        ui.msg("\n".join(n for _, n in cur) or T('The list is empty.'))
 
 
 # ---------------------------------------------------------------- Fichye ak disk
@@ -892,33 +954,33 @@ def a_usb(args):
     try:
         data = json.loads(out(["lsblk", "-J", "-p", "-o", "NAME,TRAN,SIZE,MOUNTPOINT,HOTPLUG,LABEL,TYPE"]))
     except ValueError:
-        return ui.msg(T("failed"))
+        return ui.msg(T("That didn't work."))
     disks = [d for d in data.get("blockdevices", []) if d.get("tran") == "usb" or d.get("hotplug") in (True, "1")]
     disks = [d for d in disks if d.get("type") == "disk"]
     if not disks:
-        return ui.msg(T("no_usb"))
+        return ui.msg(T('No USB drive or external disk.'))
     items = []
     for d in disks:
         parts = d.get("children") or [d]
-        mnts = ", ".join(p.get("mountpoint") or "" for p in parts if p.get("mountpoint")) or T("not_mounted")
+        mnts = ", ".join(p.get("mountpoint") or "" for p in parts if p.get("mountpoint")) or T('not mounted')
         label = " ".join(p.get("label") or "" for p in parts).strip()
         items.append((d["name"], f"{d['name']}  {d['size']}  {label}  {mnts}"))
-    dev = ui.menu(T("usb_q"), items)
+    dev = ui.menu(T('Choose the disk to eject:'), items)
     if not dev or not need("udisksctl", "udisks2"):
         return
     disk = next(d for d in disks if d["name"] == dev)
     for p in disk.get("children") or [disk]:
         if p.get("mountpoint") and not ok(["udisksctl", "unmount", "-b", p["name"]]):
-            return ui.msg(T("usb_busy", p=p["name"]))
+            return ui.msg(T("Can't unmount {p}. Close open files on it.", p=p["name"]))
     run(["udisksctl", "power-off", "-b", dev])
-    ui.msg(T("usb_ok"))
+    ui.msg(T('You can remove the disk now.'))
 
 
 @action("bigfiles", "files", ["gwofichye", "grosfichiers", "bigfiles"],
         ["gwo fichye", "gros fichiers", "big files", "plein", "full", "espas", "espace"])
 def a_bigfiles(args):
     d = os.path.expanduser(args[0] if args else "~")
-    ui.status(T("searching_in", d=d))
+    ui.status(T('Searching in {d}...', d=d))
     files = []
     for root, dirs, fs in os.walk(d):
         dirs[:] = [x for x in dirs if not os.path.ismount(os.path.join(root, x))]
@@ -931,32 +993,32 @@ def a_bigfiles(args):
                 pass
     files.sort(reverse=True)
     lines = [f"{s / 1048576:8.0f} Mo  {p}" for s, p in files[:20]]
-    ui.msg(T("bigfiles_title", d=d) + "\n\n" + "\n".join(lines))
+    ui.msg(T('20 biggest files in {d}:', d=d) + "\n\n" + "\n".join(lines))
 
 
 @action("backup", "files", ["sove", "sauvegarde", "backup"],
         ["sove", "sovgad", "sauvegarde", "sauvegarder", "backup", "kopi", "copie"])
 def a_backup(args):
-    src = ui.ask(T("ask_backup_src"), os.path.expanduser("~/Documents"))
+    src = ui.ask(T('Which folder to back up?'), os.path.expanduser("~/Documents"))
     if not src:
         return
     src = os.path.expanduser(src)
     if not os.path.isdir(src):
-        return ui.msg(T("file_missing", f=src))
+        return ui.msg(T('This file or folder does not exist: {f}', f=src))
     media = sorted(glob.glob(f"/media/{getpass.getuser()}/*") + glob.glob(f"/run/media/{getpass.getuser()}/*"))
-    dst = ui.ask(T("ask_backup_dst"), media[0] if media else "")
+    dst = ui.ask(T('Where to put the backup? (e.g. a USB drive)'), media[0] if media else "")
     if not dst:
         return
     dst = os.path.expanduser(dst)
     if not os.path.isdir(dst):
-        return ui.msg(T("file_missing", f=dst))
+        return ui.msg(T('This file or folder does not exist: {f}', f=dst))
     f = os.path.join(dst, f"sovgad-{os.path.basename(src.rstrip('/'))}-{time.strftime('%Y%m%d-%H%M')}.tar.gz")
-    ui.status(T("backup_running"))
+    ui.status(T('Backing up...'))
     if ok(["tar", "-czf", f, "-C", os.path.dirname(src.rstrip("/")), os.path.basename(src.rstrip("/"))]):
         run(["sync"])
-        ui.msg(T("backup_ok", f=f, size=f"{os.path.getsize(f) / 1048576:.0f} Mo"))
+        ui.msg(T('Backup finished:\n{f} ({size})', f=f, size=f"{os.path.getsize(f) / 1048576:.0f} Mo"))
     else:
-        ui.msg(T("failed"))
+        ui.msg(T("That didn't work."))
 
 
 def free_mb():
@@ -974,7 +1036,7 @@ def a_clean(args):
     shutil.rmtree(os.path.expanduser("~/.cache/thumbnails"), ignore_errors=True)
     if has("flatpak"):
         run(["flatpak", "uninstall", "--unused", "-y"])
-    ui.msg(T("clean_ok", mb=max(free_mb() - before, 0)))
+    ui.msg(T('Cleanup done. Space freed: {mb} MB.', mb=max(free_mb() - before, 0)))
 
 
 # ---------------------------------------------------------------- Sistèm
@@ -997,15 +1059,15 @@ def a_system(args):
     up = float(read("/proc/uptime", "0").split()[0])
     bat = glob.glob("/sys/class/power_supply/BAT*/capacity")
     ui.msg("\n".join([
-        T("si_host", v=os.uname().nodename),
-        T("si_os", v=osr.get("PRETTY_NAME", "?")),
-        T("si_kernel", v=os.uname().release),
-        T("si_de", v=os.environ.get("XDG_CURRENT_DESKTOP", "?")),
-        T("si_cpu", v=cpu.group(1) if cpu else "?"),
-        T("si_ram", used=f"{tot - av:.1f}", tot=f"{tot:.1f}"),
-        T("si_disk", used=f"{du.used / 1e9:.0f}", tot=f"{du.total / 1e9:.0f}", free=f"{du.free / 1e9:.0f}"),
-        T("si_bat", v=read(bat[0]) + "%" if bat else "-"),
-        T("si_up", h=int(up // 3600), m=int(up % 3600 // 60)),
+        T('Computer: {v}', v=os.uname().nodename),
+        T('System: {v}', v=osr.get("PRETTY_NAME", "?")),
+        T('Kernel: {v}', v=os.uname().release),
+        T('Desktop: {v}', v=os.environ.get("XDG_CURRENT_DESKTOP", "?")),
+        T('CPU: {v}', v=cpu.group(1) if cpu else "?"),
+        T('Memory: {used} GiB used of {tot} GiB', used=f"{tot - av:.1f}", tot=f"{tot:.1f}"),
+        T('Disk: {used} GB used of {tot} GB ({free} GB free)', used=f"{du.used / 1e9:.0f}", tot=f"{du.total / 1e9:.0f}", free=f"{du.free / 1e9:.0f}"),
+        T('Battery: {v}', v=read(bat[0]) + "%" if bat else "-"),
+        T('Up for: {h} h {m} min', h=int(up // 3600), m=int(up % 3600 // 60)),
     ]))
 
 
@@ -1013,12 +1075,12 @@ def a_system(args):
 def a_battery(args):
     b = sorted(glob.glob("/sys/class/power_supply/BAT*"))
     if not b:
-        return ui.msg(T("no_battery"))
+        return ui.msg(T('This computer has no battery.'))
     b = b[0]
     full = read(b + "/energy_full", "") or read(b + "/charge_full", "")
     design = read(b + "/energy_full_design", "") or read(b + "/charge_full_design", "")
     health = f"{int(full) * 100 // int(design)}%" if full.isdigit() and design.isdigit() and int(design) else "?"
-    ui.msg(T("battery_info", pct=read(b + "/capacity"), st=read(b + "/status"), health=health))
+    ui.msg(T('Charge: {pct}%\nStatus: {st}\nBattery health: {health}', pct=read(b + "/capacity"), st=read(b + "/status"), health=health))
 
 
 @action("temp", "system", ["tanperati", "temperature", "temp"],
@@ -1031,43 +1093,43 @@ def a_temp(args):
         t = read(z + "/temp", "")
         if t.lstrip("-").isdigit():
             lines.append(f"{read(z + '/type')}: {int(t) // 1000}°C")
-    ui.msg("\n".join(lines) or T("missing_cmd", cmd="sensors", pkg="lm-sensors"))
+    ui.msg("\n".join(lines) or T('Command "{cmd}" is not installed (package: {pkg}). Install it?', cmd="sensors", pkg="lm-sensors"))
 
 
 @action("time", "system", ["le", "heure", "time", "date", "dat"],
         ["le", "heure", "time", "date", "dat", "zone", "timezone", "fuseau"])
 def a_time(args):
     tz = out(["timedatectl", "show", "-p", "Timezone", "--value"]).strip()
-    a = ui.menu(T("time_q", now=time.strftime("%d/%m/%Y %H:%M"), tz=tz), [
-        ("haiti", T("time_haiti")), ("zone", T("time_zone")), ("ntp", T("time_ntp"))])
+    a = ui.menu(T('Now: {now} ({tz})', now=time.strftime("%d/%m/%Y %H:%M"), tz=tz), [
+        ("haiti", T('Use Haiti time')), ("zone", T('Choose another time zone')), ("ntp", T('Automatic time from Internet'))])
     if a == "haiti":
         ok(["timedatectl", "set-timezone", "America/Port-au-Prince"], root=True) and \
-            ui.msg(T("time_ok", tz="America/Port-au-Prince"))
+            ui.msg(T('Time zone: {tz}', tz="America/Port-au-Prince"))
     elif a == "zone":
-        z = ui.ask(T("ask_tz"))
+        z = ui.ask(T('Time zone (e.g. America/New_York):'))
         if z:
-            ui.msg(T("time_ok", tz=z) if ok(["timedatectl", "set-timezone", z], root=True) else T("failed"))
+            ui.msg(T('Time zone: {tz}', tz=z) if ok(["timedatectl", "set-timezone", z], root=True) else T("That didn't work."))
     elif a == "ntp":
-        ok(["timedatectl", "set-ntp", "true"], root=True) and ui.msg(T("time_ntp_ok"))
+        ok(["timedatectl", "set-ntp", "true"], root=True) and ui.msg(T('Time now updates automatically.'))
 
 
 @action("users", "system", ["itilizate", "utilisateurs", "users", "modpas", "passwd"],
         ["itilizate", "utilisateur", "user", "compte", "account", "modpas", "mot de passe", "password"], term=True)
 def a_users(args):
-    a = ui.menu(T("users_q"), [("pw", T("users_pw")), ("new", T("users_new")),
-                               ("admin", T("users_admin")), ("list", T("users_list"))])
+    a = ui.menu(T('Users:'), [("pw", T('Change my password')), ("new", T('Create a user')),
+                               ("admin", T('Give admin rights')), ("list", T('List users'))])
     if a == "pw":
         run(["passwd"], capture=False)
     elif a == "new":
-        u = ui.ask(T("ask_new_user"))
+        u = ui.ask(T('New user name (lowercase, no spaces):'))
         if u and re.fullmatch(r"[a-z][a-z0-9_-]*", u):
             run(["adduser", u], root=True, capture=False)
         elif u:
-            ui.msg(T("bad_username"))
+            ui.msg(T('Invalid name.'))
     elif a == "admin":
-        u = ui.ask(T("ask_user"))
-        if u and ui.yesno(T("admin_q", u=u)) and ok(["usermod", "-aG", "sudo", u], root=True):
-            ui.msg(T("admin_ok", u=u))
+        u = ui.ask(T('User name:'))
+        if u and ui.yesno(T('Give {u} admin rights?', u=u)) and ok(["usermod", "-aG", "sudo", u], root=True):
+            ui.msg(T('{u} is now an administrator.', u=u))
     elif a == "list":
         ui.msg("\n".join(f"{l.split(':')[0]}  ({l.split(':')[4]})" for l in read("/etc/passwd", "").splitlines()
                          if l.count(":") >= 6 and 1000 <= int(l.split(":")[2]) < 65534))
@@ -1077,29 +1139,29 @@ def a_users(args):
 def a_firewall(args):
     if not need("ufw", "ufw"):
         return
-    a = ui.menu(T("fw_q"), [("on", T("fw_on")), ("off", T("fw_off")), ("port", T("fw_port")), ("status", T("fw_status"))])
+    a = ui.menu(T('Firewall:'), [("on", T('Turn firewall on')), ("off", T('Turn firewall off')), ("port", T('Open a port')), ("status", T('Show status'))])
     if a == "on":
-        ok(["ufw", "--force", "enable"], root=True) and ui.msg(T("fw_is_on"))
+        ok(["ufw", "--force", "enable"], root=True) and ui.msg(T('Firewall is on.'))
     elif a == "off":
-        ok(["ufw", "disable"], root=True) and ui.msg(T("fw_is_off"))
+        ok(["ufw", "disable"], root=True) and ui.msg(T('Firewall is off.'))
     elif a == "port":
-        p = ui.ask(T("ask_port"))
+        p = ui.ask(T('Which port? (e.g. 22, 80, 8080/tcp)'))
         if p and ok(["ufw", "allow", p], root=True):
-            ui.msg(T("port_ok", p=p))
+            ui.msg(T('Port {p} opened.', p=p))
     elif a == "status":
         ui.msg(out(["ufw", "status", "verbose"], root=True))
 
 
 @action("ssh", "system", ["ssh"], ["ssh", "a distans", "a distance", "remote"])
 def a_ssh(args):
-    a = ui.menu(T("ssh_q"), [("on", T("ssh_on")), ("off", T("ssh_off")), ("status", T("ssh_status"))])
+    a = ui.menu(T('SSH:'), [("on", T('Turn SSH on')), ("off", T('Turn SSH off')), ("status", T('Show status'))])
     if a == "on":
         if not os.path.exists("/usr/sbin/sshd"):
             ok(["apt", "install", "-y", "openssh-server"], root=True, capture=False)
         if ok(["systemctl", "enable", "--now", "ssh"], root=True):
-            ui.msg(T("ssh_is_on", cmd=f"ssh {getpass.getuser()}@{(local_ips() or ['?'])[0]}"))
+            ui.msg(T('SSH is on. Connect with:\n{cmd}', cmd=f"ssh {getpass.getuser()}@{(local_ips() or ['?'])[0]}"))
     elif a == "off":
-        ok(["systemctl", "disable", "--now", "ssh"], root=True) and ui.msg(T("ssh_is_off"))
+        ok(["systemctl", "disable", "--now", "ssh"], root=True) and ui.msg(T('SSH is off.'))
     elif a == "status":
         ui.msg("SSH : " + out(["systemctl", "is-active", "ssh"]).strip())
 
@@ -1107,17 +1169,17 @@ def a_ssh(args):
 @action("errors", "system", ["ere", "erreurs", "errors", "log"], ["ere", "erreur", "error", "log", "jounal", "journal", "pwoblem", "probleme"])
 def a_errors(args):
     lines = out(["journalctl", "-b", "-p", "3", "--no-pager", "-q"]).splitlines()[-25:]
-    ui.msg(T("errors_title") + "\n\n" + "\n".join(l[:150] for l in lines) if lines else T("no_errors"))
+    ui.msg(T('Latest errors since boot:') + "\n\n" + "\n".join(l[:150] for l in lines) if lines else T('No errors.'))
 
 
 @action("poweroff", "system", ["etenn", "eteindre", "poweroff", "shutdown"], ["etenn", "eteindre", "shutdown", "power off", "fermer l'ordinateur"])
 def a_poweroff(args):
-    ui.yesno(T("poweroff_q")) and run(["systemctl", "poweroff"])
+    ui.yesno(T('Shut down now?')) and run(["systemctl", "poweroff"])
 
 
 @action("reboot", "system", ["rekomanse", "redemarrer", "reboot", "restart"], ["rekomanse", "redemarrer", "reboot", "restart"])
 def a_reboot(args):
-    ui.yesno(T("reboot_q")) and run(["systemctl", "reboot"])
+    ui.yesno(T('Restart now?')) and run(["systemctl", "reboot"])
 
 
 @action("language", "system", ["lang", "langue", "language"], ["lang", "langue", "language", "kreyol", "francais", "english", "anglais"])
@@ -1131,7 +1193,7 @@ def a_language(args):
         c = load_conf()
         c["lang"] = l
         save_conf(c)
-        ui.msg(T("lang_ok"))
+        ui.msg(T('Language: English.'))
 
 
 # ======================================================================
@@ -1139,26 +1201,26 @@ def a_language(args):
 # ======================================================================
 
 def help_text():
-    lines = [T("help_head", v=VERSION), ""]
+    lines = [T('helper {v}: a tool that makes everyday tasks easy on Debian.\nType "helper" for the menu, or:', v=VERSION), ""]
     for g in GROUPS:
-        lines.append(" " + T("grp_" + g))
+        lines.append(" " + T(GROUP_LABELS[g]))
         for aid, a in ACTIONS.items():
             if a["group"] == g:
                 n = "/".join(dict.fromkeys(a["names"][:3]))
-                lines.append(f"   helper {n:<38} {T('act_' + aid)}")
+                lines.append(f"   helper {n:<38} {T(LABELS[aid])}")
         lines.append("")
-    lines.append(T("help_free"))
+    lines.append(T('You can also type freely: helper connect wifi, helper volume 50, helper firefox'))
     return "\n".join(lines)
 
 
 def menu():
     while True:
-        g = ui.menu(T("hello", user=getpass.getuser()),
-                    [(g, T("grp_" + g)) for g in GROUPS] + [("quit", T("quit"))])
+        g = ui.menu(T('Hello {user}! What do you want to do?', user=getpass.getuser()),
+                    [(g, T(GROUP_LABELS[g])) for g in GROUPS] + [("quit", T('Quit'))])
         if not g or g == "quit":
             break
         while True:
-            aid = ui.menu(T("grp_" + g), [(k, T("act_" + k)) for k, a in ACTIONS.items() if a["group"] == g])
+            aid = ui.menu(T(GROUP_LABELS[g]), [(k, T(LABELS[k])) for k, a in ACTIONS.items() if a["group"] == g])
             if not aid:
                 break
             ACTIONS[aid]["fn"]([])
@@ -1245,8 +1307,8 @@ def main():
 
     if dispatch(args):
         return
-    print(T("unknown", q=" ".join(args)))
-    print(T("see_help"))
+    print(T('I don\'t understand: "{q}"', q=" ".join(args)))
+    print(T('Type "helper help" to see what I can do.'))
     sys.exit(1)
 
 

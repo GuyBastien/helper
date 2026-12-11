@@ -1,0 +1,1026 @@
+# Tradiksyon helper : French.
+# Copyright (C) 2026 GuyBastien
+# This file is distributed under the same license as the helper package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: helper 0.4.0\n"
+"Report-Msgid-Bugs-To: https://github.com/GuyBastien/helper/issues\n"
+"POT-Creation-Date: 2026-12-11 00:48-0500\n"
+"PO-Revision-Date: 2026-12-11 00:00-0500\n"
+"Last-Translator: GuyBastien <guybastien@users.noreply.github.com>\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: src/helper.py:118 src/helper.py:659 src/helper.py:1096
+#, python-brace-format
+msgid "Command \"{cmd}\" is not installed (package: {pkg}). Install it?"
+msgstr ""
+"La commande « {cmd} » n'est pas installée (paquet : {pkg}). L'installer ?"
+
+#: src/helper.py:134
+msgid "Don't run this command with sudo. Just type: helper ..."
+msgstr "Ne lancez pas cette commande avec sudo. Tapez simplement : helper ..."
+
+#: src/helper.py:182 src/fenet.py:98 src/fenet.py:123 src/fenet.py:202
+msgid "OK"
+msgstr "OK"
+
+#: src/helper.py:182 src/fenet.py:122 src/fenet.py:163 src/fenet.py:201
+msgid "Back"
+msgstr "Retour"
+
+#: src/helper.py:183 src/helper.py:222 src/fenet.py:150
+msgid "Yes"
+msgstr "Oui"
+
+#: src/helper.py:183 src/helper.py:222 src/fenet.py:149
+msgid "No"
+msgstr "Non"
+
+#: src/helper.py:243
+msgid "Choice:"
+msgstr "Choix :"
+
+#: src/helper.py:260 src/fenet.py:345
+msgid "Press Enter to continue..."
+msgstr "Appuyez sur Entrée pour continuer..."
+
+#: src/helper.py:274
+msgid "Network and Internet"
+msgstr "Réseau et Internet"
+
+#: src/helper.py:275
+msgid "Screen, sound and keyboard"
+msgstr "Écran, son et clavier"
+
+#: src/helper.py:276
+msgid "Programs"
+msgstr "Programmes"
+
+#: src/helper.py:277
+msgid "Files and disks"
+msgstr "Fichiers et disques"
+
+#: src/helper.py:278
+msgid "System"
+msgstr "Système"
+
+#: src/helper.py:281
+msgid "Connect to a wifi"
+msgstr "Se connecter à un wifi"
+
+#: src/helper.py:282
+msgid "Configure the network (IP, DNS...)"
+msgstr "Configurer le réseau (IP, DNS...)"
+
+#: src/helper.py:283
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: src/helper.py:284
+msgid "Share the connection (hotspot)"
+msgstr "Partage de connexion (hotspot)"
+
+#: src/helper.py:285
+msgid "Show saved wifi passwords"
+msgstr "Voir les mots de passe wifi enregistrés"
+
+#: src/helper.py:286
+msgid "Show my IP address"
+msgstr "Voir mon adresse IP"
+
+#: src/helper.py:287
+msgid "Internet speed test"
+msgstr "Test de vitesse Internet"
+
+#: src/helper.py:288
+msgid "Change the wallpaper"
+msgstr "Changer le fond d'écran"
+
+#: src/helper.py:289
+msgid "Sound volume"
+msgstr "Volume du son"
+
+#: src/helper.py:290
+msgid "Screen brightness"
+msgstr "Luminosité de l'écran"
+
+#: src/helper.py:291
+msgid "Take a screenshot"
+msgstr "Faire une capture d'écran"
+
+#: src/helper.py:292
+msgid "Sleep mode"
+msgstr "Mise en veille"
+
+#: src/helper.py:293
+msgid "Dark / light mode"
+msgstr "Mode sombre / clair"
+
+#: src/helper.py:294
+msgid "Keyboard layout"
+msgstr "Disposition du clavier"
+
+#: src/helper.py:295
+msgid "Lock the screen"
+msgstr "Verrouiller l'écran"
+
+#: src/helper.py:296
+msgid "Update the system"
+msgstr "Mettre le système à jour"
+
+#: src/helper.py:297
+msgid "Install a program"
+msgstr "Installer un programme"
+
+#: src/helper.py:298
+msgid "Remove a program"
+msgstr "Supprimer un programme"
+
+#: src/helper.py:299
+msgid "Search for a program"
+msgstr "Chercher un programme"
+
+#: src/helper.py:300
+msgid "Open an app, a file or a website"
+msgstr "Ouvrir une application, un fichier ou un site"
+
+#: src/helper.py:301
+msgid "Close a frozen program"
+msgstr "Fermer un programme bloqué"
+
+#: src/helper.py:302
+msgid "Startup applications"
+msgstr "Applications au démarrage"
+
+#: src/helper.py:303
+msgid "USB drives (view / eject)"
+msgstr "Clé USB (voir / éjecter)"
+
+#: src/helper.py:304
+msgid "Biggest files"
+msgstr "Les plus gros fichiers"
+
+#: src/helper.py:305
+msgid "Make a backup"
+msgstr "Faire une sauvegarde"
+
+#: src/helper.py:306
+msgid "Free disk space"
+msgstr "Libérer de l'espace disque"
+
+#: src/helper.py:307
+msgid "Computer information"
+msgstr "Informations sur l'ordinateur"
+
+#: src/helper.py:308
+msgid "Battery"
+msgstr "Batterie"
+
+#: src/helper.py:309
+msgid "Temperature"
+msgstr "Température"
+
+#: src/helper.py:310
+msgid "Time and date"
+msgstr "Heure et date"
+
+#: src/helper.py:311
+msgid "Users and passwords"
+msgstr "Utilisateurs et mots de passe"
+
+#: src/helper.py:312
+msgid "Firewall"
+msgstr "Pare-feu"
+
+#: src/helper.py:313
+msgid "SSH (remote access)"
+msgstr "SSH (accès à distance)"
+
+#: src/helper.py:314
+msgid "Show system errors"
+msgstr "Voir les erreurs système"
+
+#: src/helper.py:315
+msgid "Shut down"
+msgstr "Éteindre l'ordinateur"
+
+#: src/helper.py:316
+msgid "Restart"
+msgstr "Redémarrer l'ordinateur"
+
+#: src/helper.py:317
+msgid "Lang / Langue / Language"
+msgstr "Lang / Langue / Language"
+
+#: src/helper.py:336
+msgid "Scanning for wifi networks..."
+msgstr "Recherche des réseaux wifi..."
+
+#: src/helper.py:349
+msgid "No wifi found. Check that wifi is turned on."
+msgstr "Aucun wifi trouvé. Vérifiez que le wifi est activé."
+
+#: src/helper.py:351
+msgid "open"
+msgstr "ouvert"
+
+#: src/helper.py:353
+msgid "Hidden network (type the name)"
+msgstr "Réseau masqué (taper le nom)"
+
+#: src/helper.py:354
+msgid "Choose the wifi:"
+msgstr "Choisissez le wifi :"
+
+#: src/helper.py:358
+msgid "Wifi network name:"
+msgstr "Nom du réseau wifi :"
+
+#: src/helper.py:364
+#, python-brace-format
+msgid "Username for {ssid}:"
+msgstr "Nom d'utilisateur pour {ssid} :"
+
+#: src/helper.py:367
+#, python-brace-format
+msgid "Password for {user}:"
+msgstr "Mot de passe pour {user} :"
+
+#: src/helper.py:381
+#, python-brace-format
+msgid "Password for wifi {ssid}:"
+msgstr "Mot de passe du wifi {ssid} :"
+
+#: src/helper.py:386
+#, python-brace-format
+msgid "Connected to {ssid}."
+msgstr "Connecté à {ssid}."
+
+#: src/helper.py:388
+msgid "Connection failed:"
+msgstr "La connexion a échoué :"
+
+#: src/helper.py:400
+msgid "Devices:"
+msgstr "Interfaces :"
+
+#: src/helper.py:406 src/helper.py:536
+#, python-brace-format
+msgid "Local IP: {ip}"
+msgstr "IP locale : {ip}"
+
+#: src/helper.py:407
+#, python-brace-format
+msgid "Gateway: {gw}"
+msgstr "Passerelle : {gw}"
+
+#: src/helper.py:408
+#, python-brace-format
+msgid "DNS: {dns}"
+msgstr "DNS : {dns}"
+
+#: src/helper.py:409
+msgid "Internet: yes, it works."
+msgstr "Internet : oui, ça marche."
+
+#: src/helper.py:409
+msgid "Internet: no connection."
+msgstr "Internet : non, pas de connexion."
+
+#: src/helper.py:418
+msgid "What do you want to do with the network?"
+msgstr "Que faire avec le réseau ?"
+
+#: src/helper.py:419
+msgid "Show network status"
+msgstr "Voir l'état du réseau"
+
+#: src/helper.py:419
+msgid "Set a static IP"
+msgstr "Mettre une IP fixe"
+
+#: src/helper.py:419
+msgid "Back to automatic IP (DHCP)"
+msgstr "Revenir en IP automatique (DHCP)"
+
+#: src/helper.py:420
+msgid "Change DNS"
+msgstr "Changer les DNS"
+
+#: src/helper.py:420
+msgid "Restart the network"
+msgstr "Redémarrer le réseau"
+
+#: src/helper.py:429
+msgid "Network restarted."
+msgstr "Réseau redémarré."
+
+#: src/helper.py:432
+msgid "No active connection."
+msgstr "Aucune connexion active."
+
+#: src/helper.py:434
+msgid "New IP address (e.g. 192.168.1.50/24):"
+msgstr "Nouvelle adresse IP (ex. 192.168.1.50/24) :"
+
+#: src/helper.py:439
+msgid "Gateway:"
+msgstr "Passerelle :"
+
+#: src/helper.py:440 src/helper.py:451
+msgid "DNS (separated by spaces):"
+msgstr "DNS (séparés par des espaces) :"
+
+#: src/helper.py:445
+#, python-brace-format
+msgid "Static IP {ip} set on \"{con}\"."
+msgstr "IP fixe {ip} appliquée sur « {con} »."
+
+#: src/helper.py:449
+#, python-brace-format
+msgid "\"{con}\" is back to automatic IP."
+msgstr "« {con} » est revenu en IP automatique."
+
+#: src/helper.py:454
+#, python-brace-format
+msgid "DNS changed: {dns}"
+msgstr "DNS changés : {dns}"
+
+#: src/helper.py:461
+msgid "Bluetooth:"
+msgstr "Bluetooth :"
+
+#: src/helper.py:462
+msgid "Turn bluetooth on"
+msgstr "Activer le bluetooth"
+
+#: src/helper.py:462
+msgid "Turn bluetooth off"
+msgstr "Désactiver le bluetooth"
+
+#: src/helper.py:462
+msgid "Find and connect a device"
+msgstr "Chercher et connecter un appareil"
+
+#: src/helper.py:462
+msgid "Disconnect devices"
+msgstr "Déconnecter les appareils"
+
+#: src/helper.py:465
+msgid "Bluetooth is on."
+msgstr "Bluetooth activé."
+
+#: src/helper.py:467
+msgid "Bluetooth is off."
+msgstr "Bluetooth désactivé."
+
+#: src/helper.py:471
+msgid "Scanning for devices for 10 seconds..."
+msgstr "Recherche d'appareils pendant 10 secondes..."
+
+#: src/helper.py:479
+msgid "No device found."
+msgstr "Aucun appareil trouvé."
+
+#: src/helper.py:480
+msgid "Choose the device:"
+msgstr "Choisissez l'appareil :"
+
+#: src/helper.py:485
+msgid "Device connected."
+msgstr "Appareil connecté."
+
+#: src/helper.py:485
+msgid "Failed. Put the device in pairing mode."
+msgstr "Échec. Mettez l'appareil en mode appairage."
+
+#: src/helper.py:488
+msgid "Devices disconnected."
+msgstr "Appareils déconnectés."
+
+#: src/helper.py:498
+msgid "Hotspot stopped."
+msgstr "Partage arrêté."
+
+#: src/helper.py:499
+msgid "Name of the wifi to create:"
+msgstr "Nom du wifi à créer :"
+
+#: src/helper.py:502
+msgid "Password (at least 8 characters):"
+msgstr "Mot de passe (8 caractères minimum) :"
+
+#: src/helper.py:506
+msgid "Password too short."
+msgstr "Mot de passe trop court."
+
+#: src/helper.py:508
+#, python-brace-format
+msgid ""
+"Hotspot is on. Wifi: {name}\n"
+"To stop it: helper hotspot off"
+msgstr ""
+"Partage activé. Wifi : {name}\n"
+"Pour l'arrêter : helper partage arreter"
+
+#: src/helper.py:510
+msgid "Could not start the hotspot. Some wifi cards can't do it."
+msgstr ""
+"Impossible d'activer le partage. Certaines cartes wifi ne le permettent pas."
+
+#: src/helper.py:521
+msgid "No saved wifi."
+msgstr "Aucun wifi enregistré."
+
+#: src/helper.py:522
+msgid "Which wifi?"
+msgstr "Pour quel wifi ?"
+
+#: src/helper.py:526 src/helper.py:535
+msgid "not found"
+msgstr "introuvable"
+
+#: src/helper.py:526
+#, python-brace-format
+msgid ""
+"Wifi: {ssid}\n"
+"Password: {pw}"
+msgstr ""
+"Wifi : {ssid}\n"
+"Mot de passe : {pw}"
+
+#: src/helper.py:536
+#, python-brace-format
+msgid "Public IP: {ip}"
+msgstr "IP publique : {ip}"
+
+#: src/helper.py:542
+msgid "Testing speed (25 MB)..."
+msgstr "Test de vitesse en cours (25 Mo)..."
+
+#: src/helper.py:549
+msgid "The test failed. Check your Internet."
+msgstr "Le test a échoué. Vérifiez Internet."
+
+#: src/helper.py:551
+#, python-brace-format
+msgid ""
+"Download speed: {mbps} Mbit/s\n"
+"Ping: {ping} ms"
+msgstr ""
+"Débit descendant : {mbps} Mbit/s\n"
+"Ping : {ping} ms"
+
+#: src/helper.py:563
+msgid "Image path (e.g. ~/Pictures/bg.jpg):"
+msgstr "Chemin de l'image (ex. ~/Images/fond.jpg) :"
+
+#: src/helper.py:576 src/helper.py:1007 src/helper.py:1014
+#, python-brace-format
+msgid "This file or folder does not exist: {f}"
+msgstr "Ce fichier ou dossier n'existe pas : {f}"
+
+#: src/helper.py:594
+msgid "Wallpaper changed."
+msgstr "Fond d'écran changé."
+
+#: src/helper.py:594 src/helper.py:661 src/helper.py:722 src/helper.py:756
+#: src/helper.py:766 src/helper.py:957 src/helper.py:1021 src/helper.py:1111
+#: src/fenet.py:349
+msgid "That didn't work."
+msgstr "Ça n'a pas marché."
+
+#: src/helper.py:603
+#, python-brace-format
+msgid "Enter a number between {lo} and {hi}."
+msgstr "Entrez un nombre entre {lo} et {hi}."
+
+#: src/helper.py:617
+msgid "Volume (0 to 100):"
+msgstr "Volume (0 à 100) :"
+
+#: src/helper.py:626
+#, python-brace-format
+msgid "Volume: {v}%"
+msgstr "Volume : {v} %"
+
+#: src/helper.py:632
+msgid "Brightness (5 to 100):"
+msgstr "Luminosité (5 à 100) :"
+
+#: src/helper.py:640
+msgid "No brightness control found."
+msgstr "Contrôle de luminosité introuvable."
+
+#: src/helper.py:643
+#, python-brace-format
+msgid "Brightness: {v}%"
+msgstr "Luminosité : {v} %"
+
+#: src/helper.py:661
+#, python-brace-format
+msgid ""
+"Screenshot saved:\n"
+"{f}"
+msgstr ""
+"Capture enregistrée :\n"
+"{f}"
+
+#: src/helper.py:669
+msgid "Sleep after how many idle minutes? (0 = never)"
+msgstr "Mise en veille après combien de minutes d'inactivité ? (0 = jamais)"
+
+#: src/helper.py:694 src/helper.py:721
+#, python-brace-format
+msgid "This desktop ({de}) is not supported yet."
+msgstr "Ce bureau ({de}) n'est pas encore pris en charge."
+
+#: src/helper.py:695
+msgid "Sleep disabled."
+msgstr "Mise en veille désactivée."
+
+#: src/helper.py:695
+#, python-brace-format
+msgid "The computer will sleep after {m} idle minutes."
+msgstr "Mise en veille après {m} minutes d'inactivité."
+
+#: src/helper.py:703
+msgid "Which mode?"
+msgstr "Quel mode ?"
+
+#: src/helper.py:703
+msgid "Dark"
+msgstr "Sombre"
+
+#: src/helper.py:703
+msgid "Light"
+msgstr "Clair"
+
+#: src/helper.py:722
+msgid "Theme changed."
+msgstr "Thème changé."
+
+#: src/helper.py:730
+msgid "Which keyboard?"
+msgstr "Quel clavier ?"
+
+#: src/helper.py:733
+msgid "Other (type the code)"
+msgstr "Autre (taper le code)"
+
+#: src/helper.py:735
+msgid "Keyboard code (e.g. de, it, pt):"
+msgstr "Code du clavier (ex. de, it, pt) :"
+
+#: src/helper.py:749
+#, python-brace-format
+msgid "Keyboard: {lay}"
+msgstr "Clavier : {lay}"
+
+#: src/helper.py:769
+msgid "Everything is already up to date."
+msgstr "Tout est déjà à jour."
+
+#: src/helper.py:770
+#, python-brace-format
+msgid "{n} packages can be upgraded. Do it now?"
+msgstr "{n} paquets peuvent être mis à jour. Le faire maintenant ?"
+
+#: src/helper.py:771
+msgid "Upgrade finished."
+msgstr "Mise à jour terminée."
+
+#: src/helper.py:779
+msgid "Which program do you want to install?"
+msgstr "Quel programme installer ?"
+
+#: src/helper.py:788
+#, python-brace-format
+msgid "\"{p}\" is not in apt, searching Flatpak..."
+msgstr "« {p} » absent d'apt, recherche dans Flatpak..."
+
+#: src/helper.py:792
+#, python-brace-format
+msgid "Flatpak results for \"{p}\":"
+msgstr "Résultats Flatpak pour « {p} » :"
+
+#: src/helper.py:798
+#, python-brace-format
+msgid "\"{p}\" doesn't exist as is. Maybe one of these:"
+msgstr "« {p} » n'existe pas tel quel. Peut-être l'un de ceux-ci :"
+
+#: src/helper.py:802 src/helper.py:819
+#, python-brace-format
+msgid "Program \"{p}\" not found."
+msgstr "Programme « {p} » introuvable."
+
+#: src/helper.py:808
+msgid "Which program do you want to remove?"
+msgstr "Quel programme supprimer ?"
+
+#: src/helper.py:809
+#, python-brace-format
+msgid "Really remove: {p}?"
+msgstr "Voulez-vous vraiment supprimer : {p} ?"
+
+#: src/helper.py:816
+msgid "What are you looking for?"
+msgstr "Que cherchez-vous ?"
+
+#: src/helper.py:870 src/helper.py:932
+msgid "Which app, file or website? (e.g. firefox, calculator)"
+msgstr "Quelle application, fichier ou site ? (ex. firefox, calculatrice)"
+
+#: src/helper.py:885 src/helper.py:935
+#, python-brace-format
+msgid "No app \"{q}\" found."
+msgstr "Aucune application « {q} » trouvée."
+
+#: src/helper.py:895
+msgid "Several apps found:"
+msgstr "Plusieurs applications trouvées :"
+
+#: src/helper.py:899
+#, python-brace-format
+msgid "Opening {app}..."
+msgstr "Ouverture de {app}..."
+
+#: src/helper.py:908 src/helper.py:918
+#, python-brace-format
+msgid "\"{p}\" closed."
+msgstr "« {p} » fermé."
+
+#: src/helper.py:908
+#, python-brace-format
+msgid "\"{p}\" was not running."
+msgstr "« {p} » ne tournait pas."
+
+#: src/helper.py:913
+msgid "Which program to close? (biggest memory users first)"
+msgstr "Quel programme fermer ? (les plus gourmands d'abord)"
+
+#: src/helper.py:928
+msgid "Startup applications:"
+msgstr "Applications au démarrage :"
+
+#: src/helper.py:928
+msgid "Add an app"
+msgstr "Ajouter une application"
+
+#: src/helper.py:928 src/helper.py:941
+msgid "Remove an app"
+msgstr "Retirer une application"
+
+#: src/helper.py:928
+msgid "Show the list"
+msgstr "Voir la liste"
+
+#: src/helper.py:937
+#, python-brace-format
+msgid "{app} will start at login."
+msgstr "{app} se lancera au démarrage."
+
+#: src/helper.py:940 src/helper.py:946
+msgid "The list is empty."
+msgstr "La liste est vide."
+
+#: src/helper.py:944
+msgid "Done."
+msgstr "Terminé."
+
+#: src/helper.py:961
+msgid "No USB drive or external disk."
+msgstr "Aucune clé USB ni disque externe."
+
+#: src/helper.py:965
+msgid "not mounted"
+msgstr "non monté"
+
+#: src/helper.py:968
+msgid "Choose the disk to eject:"
+msgstr "Choisissez le disque à éjecter :"
+
+#: src/helper.py:974
+#, python-brace-format
+msgid "Can't unmount {p}. Close open files on it."
+msgstr "Impossible de démonter {p}. Fermez les fichiers ouverts."
+
+#: src/helper.py:976
+msgid "You can remove the disk now."
+msgstr "Vous pouvez retirer le disque."
+
+#: src/helper.py:983
+#, python-brace-format
+msgid "Searching in {d}..."
+msgstr "Recherche dans {d}..."
+
+#: src/helper.py:996
+#, python-brace-format
+msgid "20 biggest files in {d}:"
+msgstr "Les 20 plus gros fichiers de {d} :"
+
+#: src/helper.py:1002
+msgid "Which folder to back up?"
+msgstr "Quel dossier sauvegarder ?"
+
+#: src/helper.py:1009
+msgid "Where to put the backup? (e.g. a USB drive)"
+msgstr "Où mettre la sauvegarde ? (ex. une clé USB)"
+
+#: src/helper.py:1016
+msgid "Backing up..."
+msgstr "Sauvegarde en cours..."
+
+#: src/helper.py:1019
+#, python-brace-format
+msgid ""
+"Backup finished:\n"
+"{f} ({size})"
+msgstr ""
+"Sauvegarde terminée :\n"
+"{f} ({size})"
+
+#: src/helper.py:1039
+#, python-brace-format
+msgid "Cleanup done. Space freed: {mb} MB."
+msgstr "Nettoyage terminé. Espace libéré : {mb} Mo."
+
+#: src/helper.py:1062
+#, python-brace-format
+msgid "Computer: {v}"
+msgstr "Ordinateur : {v}"
+
+#: src/helper.py:1063
+#, python-brace-format
+msgid "System: {v}"
+msgstr "Système : {v}"
+
+#: src/helper.py:1064
+#, python-brace-format
+msgid "Kernel: {v}"
+msgstr "Noyau : {v}"
+
+#: src/helper.py:1065
+#, python-brace-format
+msgid "Desktop: {v}"
+msgstr "Bureau : {v}"
+
+#: src/helper.py:1066
+#, python-brace-format
+msgid "CPU: {v}"
+msgstr "Processeur : {v}"
+
+#: src/helper.py:1067
+#, python-brace-format
+msgid "Memory: {used} GiB used of {tot} GiB"
+msgstr "Mémoire : {used} Gio utilisés sur {tot} Gio"
+
+#: src/helper.py:1068
+#, python-brace-format
+msgid "Disk: {used} GB used of {tot} GB ({free} GB free)"
+msgstr "Disque : {used} Go utilisés sur {tot} Go ({free} Go libres)"
+
+#: src/helper.py:1069
+#, python-brace-format
+msgid "Battery: {v}"
+msgstr "Batterie : {v}"
+
+#: src/helper.py:1070
+#, python-brace-format
+msgid "Up for: {h} h {m} min"
+msgstr "Allumé depuis : {h} h {m} min"
+
+#: src/helper.py:1078
+msgid "This computer has no battery."
+msgstr "Pas de batterie sur cet ordinateur."
+
+#: src/helper.py:1083
+#, python-brace-format
+msgid ""
+"Charge: {pct}%\n"
+"Status: {st}\n"
+"Battery health: {health}"
+msgstr ""
+"Charge : {pct} %\n"
+"État : {st}\n"
+"Santé de la batterie : {health}"
+
+#: src/helper.py:1103
+#, python-brace-format
+msgid "Now: {now} ({tz})"
+msgstr "Maintenant : {now} ({tz})"
+
+#: src/helper.py:1104
+msgid "Use Haiti time"
+msgstr "Mettre l'heure d'Haïti"
+
+#: src/helper.py:1104
+msgid "Choose another time zone"
+msgstr "Choisir un autre fuseau"
+
+#: src/helper.py:1104
+msgid "Automatic time from Internet"
+msgstr "Heure automatique par Internet"
+
+#: src/helper.py:1107 src/helper.py:1111
+#, python-brace-format
+msgid "Time zone: {tz}"
+msgstr "Fuseau horaire : {tz}"
+
+#: src/helper.py:1109
+msgid "Time zone (e.g. America/New_York):"
+msgstr "Fuseau (ex. Europe/Paris) :"
+
+#: src/helper.py:1113
+msgid "Time now updates automatically."
+msgstr "L'heure se met à jour automatiquement."
+
+#: src/helper.py:1119
+msgid "Users:"
+msgstr "Utilisateurs :"
+
+#: src/helper.py:1119
+msgid "Change my password"
+msgstr "Changer mon mot de passe"
+
+#: src/helper.py:1119
+msgid "Create a user"
+msgstr "Créer un utilisateur"
+
+#: src/helper.py:1120
+msgid "Give admin rights"
+msgstr "Donner les droits administrateur"
+
+#: src/helper.py:1120
+msgid "List users"
+msgstr "Voir les utilisateurs"
+
+#: src/helper.py:1124
+msgid "New user name (lowercase, no spaces):"
+msgstr "Nom du nouvel utilisateur (minuscules, sans espace) :"
+
+#: src/helper.py:1128
+msgid "Invalid name."
+msgstr "Nom invalide."
+
+#: src/helper.py:1130
+msgid "User name:"
+msgstr "Nom de l'utilisateur :"
+
+#: src/helper.py:1131
+#, python-brace-format
+msgid "Give {u} admin rights?"
+msgstr "Donner les droits administrateur à {u} ?"
+
+#: src/helper.py:1132
+#, python-brace-format
+msgid "{u} is now an administrator."
+msgstr "{u} est maintenant administrateur."
+
+#: src/helper.py:1142
+msgid "Firewall:"
+msgstr "Pare-feu :"
+
+#: src/helper.py:1142
+msgid "Turn firewall on"
+msgstr "Activer le pare-feu"
+
+#: src/helper.py:1142
+msgid "Turn firewall off"
+msgstr "Désactiver le pare-feu"
+
+#: src/helper.py:1142
+msgid "Open a port"
+msgstr "Ouvrir un port"
+
+#: src/helper.py:1142 src/helper.py:1157
+msgid "Show status"
+msgstr "Voir l'état"
+
+#: src/helper.py:1144
+msgid "Firewall is on."
+msgstr "Pare-feu activé."
+
+#: src/helper.py:1146
+msgid "Firewall is off."
+msgstr "Pare-feu désactivé."
+
+#: src/helper.py:1148
+msgid "Which port? (e.g. 22, 80, 8080/tcp)"
+msgstr "Quel port ? (ex. 22, 80, 8080/tcp)"
+
+#: src/helper.py:1150
+#, python-brace-format
+msgid "Port {p} opened."
+msgstr "Port {p} ouvert."
+
+#: src/helper.py:1157
+msgid "SSH:"
+msgstr "SSH :"
+
+#: src/helper.py:1157
+msgid "Turn SSH on"
+msgstr "Activer SSH"
+
+#: src/helper.py:1157
+msgid "Turn SSH off"
+msgstr "Désactiver SSH"
+
+#: src/helper.py:1162
+#, python-brace-format
+msgid ""
+"SSH is on. Connect with:\n"
+"{cmd}"
+msgstr ""
+"SSH activé. Connexion avec :\n"
+"{cmd}"
+
+#: src/helper.py:1164
+msgid "SSH is off."
+msgstr "SSH désactivé."
+
+#: src/helper.py:1172
+msgid "Latest errors since boot:"
+msgstr "Dernières erreurs depuis le démarrage :"
+
+#: src/helper.py:1172
+msgid "No errors."
+msgstr "Aucune erreur."
+
+#: src/helper.py:1177
+msgid "Shut down now?"
+msgstr "Éteindre l'ordinateur maintenant ?"
+
+#: src/helper.py:1182
+msgid "Restart now?"
+msgstr "Redémarrer maintenant ?"
+
+#: src/helper.py:1196
+msgid "Language: English."
+msgstr "Langue : Français."
+
+#: src/helper.py:1204
+#, python-brace-format
+msgid ""
+"helper {v}: a tool that makes everyday tasks easy on Debian.\n"
+"Type \"helper\" for the menu, or:"
+msgstr ""
+"helper {v} : outil pour simplifier les tâches de tous les jours sur Debian.\n"
+"Tapez « helper » pour le menu, ou :"
+
+#: src/helper.py:1212
+msgid ""
+"You can also type freely: helper connect wifi, helper volume 50, helper "
+"firefox"
+msgstr ""
+"Vous pouvez aussi écrire librement : helper connecter wifi, helper volume "
+"50, helper firefox"
+
+#: src/helper.py:1218
+#, python-brace-format
+msgid "Hello {user}! What do you want to do?"
+msgstr "Bonjour {user} ! Que voulez-vous faire ?"
+
+#: src/helper.py:1219
+msgid "Quit"
+msgstr "Quitter"
+
+#: src/helper.py:1310 src/fenet.py:368
+#, python-brace-format
+msgid "I don't understand: \"{q}\""
+msgstr "Je ne comprends pas : « {q} »"
+
+#: src/helper.py:1311
+msgid "Type \"helper help\" to see what I can do."
+msgstr "Tapez « helper aide » pour voir ce que je sais faire."
+
+#: src/fenet.py:258
+msgid "Everyday tasks made easy"
+msgstr "Les tâches de tous les jours, en simple"
+
+#: src/fenet.py:262
+msgid "Type what you want to do... (e.g. connect wifi, firefox, volume 50)"
+msgstr ""
+"Écrivez ce que vous voulez faire... (ex. connecter wifi, firefox, volume 50)"
+
+#: src/fenet.py:312 src/fenet.py:379
+msgid "Ready."
+msgstr "Prêt."
+
+#: src/fenet.py:354
+msgid "This runs in a terminal."
+msgstr "Cela se fait dans un terminal."
+
+#: src/fenet.py:362
+msgid "Please wait, working..."
+msgstr "Un instant, je travaille..."
+
+#: src/fenet.py:372
+msgid "An error occurred:"
+msgstr "Une erreur est survenue :"
