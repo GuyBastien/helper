@@ -284,6 +284,7 @@ LABELS = {
     "bluetooth": N_('Bluetooth'),
     "hotspot": N_('Share the connection (hotspot)'),
     "wifipass": N_('Show saved wifi passwords'),
+    "vpn": N_('VPN'),
     "publicip": N_('Show my IP address'),
     "speed": N_('Internet speed test'),
     "netcheck": N_('Find an Internet problem'),
@@ -296,10 +297,12 @@ LABELS = {
     "keyboard": N_('Keyboard layout'),
     "lock": N_('Lock the screen'),
     "update": N_('Update the system'),
+    "autoupdate": N_('Automatic updates'),
     "fixapt": N_('Repair apt (installs that are stuck)'),
     "install": N_('Install a program'),
     "remove": N_('Remove a program'),
     "search": N_('Search for a program'),
+    "flathub": N_('Flatpak and Flathub'),
     "open": N_('Open an app, a file or a website'),
     "kill": N_('Close a frozen program'),
     "startup": N_('Startup applications'),
@@ -307,10 +310,16 @@ LABELS = {
     "bigfiles": N_('Biggest files'),
     "diskhealth": N_('Disk health'),
     "backup": N_('Make a backup'),
+    "share": N_('Share a folder on the network'),
     "clean": N_('Free disk space'),
     "system": N_('Computer information'),
     "battery": N_('Battery'),
     "temp": N_('Temperature'),
+    "memory": N_('Memory and processor'),
+    "swap": N_('Swap and zram (more memory)'),
+    "services": N_('Services'),
+    "printer": N_('Printers'),
+    "firmware": N_('Missing drivers and firmware'),
     "time": N_('Time and date'),
     "users": N_('Users and passwords'),
     "firewall": N_('Firewall'),
@@ -528,6 +537,52 @@ def a_wifipass(args):
         return
     pw = out(["nmcli", "-s", "-g", "802-11-wireless-security.psk", "con", "show", k], root=True).strip()
     ui.msg(T('Wifi: {ssid}\nPassword: {pw}', ssid=k, pw=pw or T('not found')))
+
+
+def vpn_list():
+    res = []
+    for l in out(["nmcli", "-t", "-f", "NAME,TYPE,DEVICE", "connection", "show"]).splitlines():
+        p = nm_split(l)
+        if len(p) >= 3 and p[1] in ("vpn", "wireguard"):
+            res.append((p[0], bool(p[2])))
+    return res
+
+
+@action("vpn", "net", ["vpn", "wireguard", "openvpn"], ["vpn", "wireguard", "openvpn", "ovpn", "tunel", "tunnel"])
+def a_vpn(args):
+    a = ui.menu(T('VPN:'), [("import", T('Add a VPN from a file (.conf / .ovpn)')), ("up", T('Connect a VPN')),
+                            ("down", T('Disconnect a VPN')), ("delete", T('Delete a VPN'))])
+    if a == "import":
+        f = ui.ask(T('Path of the VPN file (.conf for WireGuard, .ovpn for OpenVPN):'),
+           out(["xdg-user-dir", "DOWNLOAD"]).strip() or os.path.expanduser("~"))
+        if not f:
+            return
+        f = os.path.abspath(os.path.expanduser(f))
+        if not os.path.isfile(f):
+            return ui.msg(T('This file or folder does not exist: {f}', f=f))
+        kind = "openvpn" if f.lower().endswith(".ovpn") else "wireguard"
+        if kind == "openvpn" and not os.path.exists("/usr/lib/NetworkManager/VPN/nm-openvpn-service.name"):
+            if not ui.yesno(T('The OpenVPN plugin is missing (network-manager-openvpn). Install it?')):
+                return
+            ok(["apt", "install", "-y", "network-manager-openvpn"], root=True, capture=False)
+        r = run(["nmcli", "connection", "import", "type", kind, "file", f])
+        ui.msg(T('VPN added. Choose "Connect a VPN" to use it.') if r.returncode == 0 else (r.stderr or T("That didn't work.")))
+        return
+    vpns = vpn_list()
+    if a in ("up", "down", "delete"):
+        pool = [v for v in vpns if (a != "up" or not v[1]) and (a != "down" or v[1])]
+        if not pool:
+            return ui.msg(T('No VPN here.'))
+        n = ui.menu(T('Which VPN?'), [(v[0], v[0] + ("  ✔" if v[1] else "")) for v in pool])
+        if not n:
+            return
+        cmd = {"up": "up", "down": "down", "delete": "delete"}[a]
+        r = run(["nmcli", "connection", cmd, n])
+        if r.returncode == 0:
+            ui.msg({"up": T('VPN {name} is connected.'), "down": T('VPN {name} is disconnected.'),
+                    "delete": T('VPN {name} is deleted.')}[a].format(name=n))
+        else:
+            ui.msg(r.stderr or T("That didn't work."))
 
 
 @action("publicip", "net", ["ippiblik", "ippublique", "publicip", "ip"],
@@ -853,6 +908,26 @@ def a_fixapt(args):
     ui.msg(T('apt is repaired.') if not bad else T('These steps still have errors (read the messages above):') + "\n- " + "\n- ".join(bad))
 
 
+AUTO_UPG = "/etc/apt/apt.conf.d/20auto-upgrades"
+
+
+@action("autoupdate", "apps", ["mizajouotomatik", "majauto", "autoupdate"],
+        ["mizajou otomatik", "mise a jour automatique", "automatic update", "auto update", "unattended"])
+def a_autoupdate(args):
+    on = 'Unattended-Upgrade "1"' in read(AUTO_UPG, "") and os.path.exists("/usr/bin/unattended-upgrade")
+    a = ui.menu(T('Automatic updates are on.') if on else T('Automatic updates are off.'),
+                [("on", T('Turn on (security updates every day)')), ("off", T('Turn off'))])
+    if a == "on":
+        if not os.path.exists("/usr/bin/unattended-upgrade"):
+            ok(["apt", "install", "-y", "unattended-upgrades"], root=True, capture=False)
+        run(["tee", AUTO_UPG], root=True, inp='APT::Periodic::Update-Package-Lists "1";\nAPT::Periodic::Unattended-Upgrade "1";\n')
+        ok(["systemctl", "enable", "--now", "unattended-upgrades"], root=True)
+        ui.msg(T('Automatic updates are on.'))
+    elif a == "off":
+        run(["tee", AUTO_UPG], root=True, inp='APT::Periodic::Update-Package-Lists "0";\nAPT::Periodic::Unattended-Upgrade "0";\n')
+        ui.msg(T('Automatic updates are off.'))
+
+
 @action("install", "apps", ["enstale", "installer", "install"],
         ["enstale", "installer", "install", "telechaje", "telecharger", "download"], term=True)
 def a_install(args):
@@ -940,6 +1015,25 @@ def open_desktop(f):
     else:
         exe = re.search(r"^Exec=(.*)$", open(f).read(), re.M).group(1)
         launch(["sh", "-c", re.sub(r" ?%[fFuUdDnNickvm]", "", exe)])
+
+
+@action("flathub", "apps", ["flatpak", "flathub"], ["flatpak", "flathub", "plis pwogram", "plus de programmes", "more apps"], term=True)
+def a_flathub(args):
+    if not has("flatpak"):
+        ok(["apt", "install", "-y", "flatpak"], root=True, capture=False)
+        if not has("flatpak"):
+            return ui.msg(T("That didn't work."))
+        if is_de("kde", "plasma"):
+            ok(["apt", "install", "-y", "plasma-discover-backend-flatpak"], root=True, capture=False)
+        elif is_de("gnome"):
+            ok(["apt", "install", "-y", "gnome-software-plugin-flatpak"], root=True, capture=False)
+    if "flathub" not in out(["flatpak", "remotes"]):
+        ok(["flatpak", "remote-add", "--if-not-exists", "flathub", "https://dl.flathub.org/repo/flathub.flatpakrepo"],
+           root=True, capture=False)
+    if "flathub" in out(["flatpak", "remotes"]):
+        ui.msg(T('Flathub is ready. Use "Install a program" to find apps. Log out and back in to see them in the menu.'))
+    else:
+        ui.msg(T("That didn't work."))
 
 
 @action("open", "apps", ["ouvri", "ouvrir", "open", "lanse", "lancer", "launch"],
@@ -1164,6 +1258,134 @@ def free_mb():
     return st.f_bavail * st.f_frsize // 1048576
 
 
+SMB_CONF = "/etc/samba/smb.conf"
+SMB_HELPER = "/etc/samba/helper.conf"
+
+
+def smb_shares():
+    """Dosye helper pataje yo: {non: {kle: valè}}."""
+    shares, cur = {}, None
+    for l in read(SMB_HELPER, "").splitlines():
+        l = l.strip()
+        m = re.match(r"\[(.+)\]$", l)
+        if m:
+            cur = shares.setdefault(m.group(1), {})
+        elif cur is not None and "=" in l and not l.startswith(("#", ";")):
+            k, _, v = l.partition("=")
+            cur[k.strip()] = v.strip()
+    return shares
+
+
+def smb_write(shares):
+    """Ekri helper.conf, tcheke l ak testparm, epi rechaje Samba."""
+    old = read(SMB_HELPER, "")
+    txt = "# " + T('Managed by helper') + "\n"
+    for name, opts in shares.items():
+        txt += f"\n[{name}]\n" + "".join(f"   {k} = {v}\n" for k, v in opts.items())
+    run(["tee", SMB_HELPER], root=True, inp=txt)
+    t = run(["testparm", "-s", SMB_CONF], root=True)
+    if t.returncode != 0:
+        run(["tee", SMB_HELPER], root=True, inp=old + "\n")
+        ui.msg(T('Invalid Samba setting, nothing was changed:\n{err}', err=(t.stderr or "").strip()[-600:]))
+        return False
+    ok(["systemctl", "enable", "--now", "smbd"], root=True)
+    ok(["systemctl", "reload-or-restart", "smbd"], root=True)
+    return True
+
+
+def smb_ready():
+    """Enstale Samba si l manke epi mete 'include' helper.conf nan smb.conf."""
+    if not os.path.exists("/usr/sbin/smbd"):
+        if not ui.yesno(T('To share folders, Samba must be installed. Install it?')):
+            return False
+        ok(["apt", "install", "-y", "samba"], root=True, capture=False)
+        if not os.path.exists("/usr/sbin/smbd"):
+            return False
+    if not any(l.strip().replace(" ", "") == "include=" + SMB_HELPER for l in read(SMB_CONF, "").splitlines()):
+        if not os.path.exists(SMB_HELPER):
+            run(["tee", SMB_HELPER], root=True, inp="# " + T('Managed by helper') + "\n")
+        run(["tee", "-a", SMB_CONF], root=True, inp=f"\n# helper\ninclude = {SMB_HELPER}\n")
+    if has("ufw") and "Status: active" in out(["ufw", "status"], root=True):
+        ok(["ufw", "allow", "samba"], root=True)
+    return True
+
+
+def smb_where(name):
+    ip = (local_ips() or ["?"])[0]
+    return T('On Windows, type in the address bar: {win}\nOn Linux, Mac or Android: {smb}',
+             win=f"\\\\{ip}\\{name}", smb=f"smb://{ip}/{name}")
+
+
+@action("share", "files", ["patajedosye", "partagedossier", "samba", "sharefolder"],
+        ["pataje dosye", "partager dossier", "partager un dossier", "share folder", "share a folder", "samba", "smb",
+         "dosye sou rezo", "dossier reseau", "network folder"])
+def a_share(args):
+    a = ui.menu(T('Share a folder:'), [
+        ("add", T('Share a folder')), ("remove", T('Stop sharing a folder')),
+        ("list", T('Shared folders')), ("pass", T('Set the password for shared folders'))])
+    if not a or not smb_ready():
+        return
+    me = getpass.getuser()
+    shares = smb_shares()
+    if a == "add":
+        d = ui.ask(T('Which folder to share?'), os.path.expanduser("~/Public"))
+        if not d:
+            return
+        d = os.path.abspath(os.path.expanduser(d))
+        if not os.path.isdir(d):
+            return ui.msg(T('This file or folder does not exist: {f}', f=d))
+        name = re.sub(r"[^A-Za-z0-9_-]", "_", "".join(c for c in unicodedata.normalize("NFD", os.path.basename(d)) if unicodedata.category(c) != "Mn") or "share")[:40]
+        name = ui.ask(T('Name seen on the network:'), name)
+        if not name:
+            return
+        name = re.sub(r"[^A-Za-z0-9_-]", "_", name)[:40]
+        who = ui.menu(T('Who can open it?'), [("guest", T('Everyone on the network (no password)')),
+                                               ("me", T('Only with my password'))])
+        rw = ui.menu(T('What can they do?'), [("ro", T('Read only')), ("rw", T('Read and write'))])
+        if not who or not rw:
+            return
+        opts = {"comment": "helper", "path": d, "read only": "yes" if rw == "ro" else "no", "force user": me}
+        if who == "guest":
+            opts["guest ok"] = "yes"
+        else:
+            opts["valid users"] = me
+            opts["guest ok"] = "no"
+        shares[name] = opts
+        if not smb_write(shares):
+            return
+        msg = T('Folder {d} is shared as "{name}".', d=d, name=name) + "\n\n" + smb_where(name)
+        if who == "me":
+            if me not in out(["pdbedit", "-L"], root=True):
+                msg += "\n\n" + T('First choose "Set the password for shared folders".')
+            else:
+                msg += "\n\n" + T('User: {u}', u=me)
+        ui.msg(msg)
+    elif a == "remove":
+        if not shares:
+            return ui.msg(T('No folder is shared.'))
+        n = ui.menu(T('Stop sharing which folder?'), [(k, f"{k}  ({v.get('path', '')})") for k, v in shares.items()])
+        if n and n in shares:
+            del shares[n]
+            smb_write(shares) and ui.msg(T('"{name}" is no longer shared.', name=n))
+    elif a == "list":
+        if not shares:
+            return ui.msg(T('No folder is shared.'))
+        ip = (local_ips() or ["?"])[0]
+        ui.msg("\n\n".join(
+            f"{k}: {v.get('path', '')}\n   smb://{ip}/{k}   "
+            + (T('no password') if v.get("guest ok") == "yes" else T('with password'))
+            + ", " + (T('read only') if v.get("read only") == "yes" else T('read and write'))
+            for k, v in shares.items()))
+    elif a == "pass":
+        p1 = ui.password(T('New password for shared folders (user {u}):', u=me))
+        if not p1:
+            return
+        if ui.password(T('Type it again:')) != p1:
+            return ui.msg(T('The two passwords are not the same.'))
+        r = run(["smbpasswd", "-s", "-a", me], root=True, inp=f"{p1}\n{p1}\n")
+        ui.msg(T('Password saved. User: {u}', u=me) if r.returncode == 0 else (r.stderr or T("That didn't work.")))
+
+
 @action("clean", "files", ["netwaye", "nettoyer", "clean"],
         ["netwaye", "nettoyer", "clean", "cleanup", "liberer", "free space"], term=True)
 def a_clean(args):
@@ -1232,6 +1454,157 @@ def a_temp(args):
         if t.lstrip("-").isdigit():
             lines.append(f"{read(z + '/type')}: {int(t) // 1000}°C")
     ui.msg("\n".join(lines) or T('Command "{cmd}" is not installed (package: {pkg}). Install it?', cmd="sensors", pkg="lm-sensors"))
+
+
+@action("memory", "system", ["memwa", "memoire", "memory", "ram", "cpu"],
+        ["memwa", "memoire", "memory", "ram", "cpu", "pwosese", "processeur", "lan", "lent", "slow", "top",
+         "memwa plen", "memoire pleine", "memory full", "ram plen", "ram pleine", "ki pwogram ki manje"])
+def a_memory(args):
+    mem = {}
+    for l in read("/proc/meminfo", "").splitlines():
+        k, _, v = l.partition(":")
+        mem[k] = int(v.split()[0]) // 1024 if v.split() else 0
+    tot, avail = mem.get("MemTotal", 0), mem.get("MemAvailable", 0)
+    sw, swf = mem.get("SwapTotal", 0), mem.get("SwapFree", 0)
+    load = read("/proc/loadavg", "0 0 0").split()[:3]
+    # xgettext: no-python-format
+    txt = T('Memory: {used} MB used of {tot} MB ({p}%)', used=tot - avail, tot=tot, p=(tot - avail) * 100 // max(tot, 1))
+    txt += "\n" + T('Swap: {used} MB used of {tot} MB', used=sw - swf, tot=sw)
+    txt += "\n" + T('Processor load: {l} (for {n} cores)', l=" ".join(load), n=os.cpu_count())
+    for title, key in ((T('Using the most memory:'), "-rss"), (T('Using the most processor:'), "-%cpu")):
+        rows = out(["ps", "-eo", "comm,rss,%cpu", "--sort=" + key, "--no-headers"]).splitlines()[:6]
+        txt += "\n\n" + title
+        for r in rows:
+            p = r.split()
+            if len(p) >= 3:
+                txt += f"\n   {p[0][:22]:<22} {int(p[1]) // 1024:>6} MB  {p[2]:>5}%"
+    if tot and avail * 100 // tot < 10:
+        txt += "\n\n" + T('Memory is almost full. Close programs, or turn on zram in "Swap and zram".')
+    ui.msg(txt)
+
+
+@action("swap", "system", ["swap", "zram"], ["swap", "zram", "memwa vityel", "memoire virtuelle", "virtual memory"])
+def a_swap(args):
+    swaps = [l.split() for l in read("/proc/swaps", "").splitlines()[1:] if len(l.split()) >= 3]
+    show = "\n".join(f"{w[0]}  {int(w[2]) // 1024} MB" for w in swaps)
+    files = [w[0] for w in swaps if w[1] == "file"]
+    a = ui.menu(T('Swap now:') + "\n" + (show or T('none')), [
+        ("zon", T('Turn on zram (compressed memory, recommended)')), ("zoff", T('Turn off zram')),
+        ("fon", T('Create a swap file')), ("foff", T('Remove the swap file'))])
+    if a == "zon":
+        if not os.path.exists("/etc/default/zramswap"):
+            ok(["apt", "install", "-y", "zram-tools"], root=True, capture=False)
+        run(["tee", "/etc/default/zramswap"], root=True, inp="# " + T('Managed by helper') + "\nALGO=zstd\nPERCENT=50\nPRIORITY=100\n")
+        ok(["systemctl", "enable", "zramswap"], root=True)
+        ok(["systemctl", "restart", "zramswap"], root=True) and ui.msg(T('zram is on.'))
+    elif a == "zoff":
+        ok(["systemctl", "disable", "--now", "zramswap"], root=True) and ui.msg(T('zram is off.'))
+    elif a == "fon":
+        if files or os.path.exists("/swapfile"):
+            return ui.msg(T('There is already a swap file: {f}', f=", ".join(files) or "/swapfile"))
+        g = ui.ask(T('Size of the swap file in GB:'), "4")
+        if not g or not g.isdigit() or not 1 <= int(g) <= 64:
+            return
+        ui.status(T('Creating the swap file...'))
+        if out(["findmnt", "-n", "-o", "FSTYPE", "/"]).strip() == "btrfs":
+            good = ok(["btrfs", "filesystem", "mkswapfile", "--size", g + "G", "/swapfile"], root=True)
+        else:
+            good = (ok(["fallocate", "-l", g + "G", "/swapfile"], root=True) and ok(["chmod", "600", "/swapfile"], root=True)
+                    and ok(["mkswap", "/swapfile"], root=True))
+        if not good or not ok(["swapon", "/swapfile"], root=True):
+            run(["rm", "-f", "/swapfile"], root=True)
+            return ui.msg(T("That didn't work."))
+        if "/swapfile" not in read("/etc/fstab", ""):
+            run(["tee", "-a", "/etc/fstab"], root=True, inp="/swapfile none swap sw 0 0\n")
+        ui.msg(T('Swap file of {g} GB is on.', g=g))
+    elif a == "foff":
+        if not os.path.exists("/swapfile"):
+            return ui.msg(T('There is no /swapfile.') + (" " + T('Other swap files were not made by helper: {f}', f=", ".join(files)) if files else ""))
+        ok(["swapoff", "/swapfile"], root=True)
+        ok(["sed", "-i", "\\|^/swapfile |d", "/etc/fstab"], root=True)
+        ok(["rm", "-f", "/swapfile"], root=True) and ui.msg(T('Swap file removed.'))
+
+
+@action("services", "system", ["sevis", "services", "service", "systemctl"],
+        ["sevis", "service", "services", "systemctl", "demon", "daemon", "apache", "mysql", "nginx"])
+def a_services(args):
+    run_now = [l.split()[0] for l in out(["systemctl", "list-units", "--type=service", "--state=running",
+                                          "--no-legend", "--plain"]).splitlines() if l.split()]
+    items = [("__name", T('Type a service name...'))] + [(u, u[:-8] if u.endswith(".service") else u) for u in run_now]
+    u = args[0] if args else ui.menu(T('Running services (choose one):'), items)
+    if u == "__name":
+        u = ui.ask(T('Service name (e.g. apache2, mariadb):'))
+    if not u:
+        return
+    u = u if u.endswith(".service") else u + ".service"
+    if not out(["systemctl", "list-unit-files", u, "--no-legend"]).strip():
+        return ui.msg(T('Service {s} not found.', s=u))
+    state = out(["systemctl", "is-active", u]).strip()
+    boot = out(["systemctl", "is-enabled", u]).strip()
+    a = ui.menu(T('{s}: {state}, at startup: {boot}', s=u, state=state, boot=boot), [
+        ("start", T('Start')), ("stop", T('Stop')), ("restart", T('Restart')),
+        ("enable", T('Start at boot')), ("disable", T('Do not start at boot')), ("log", T('Show its log'))])
+    if a == "log":
+        ui.msg(out(["journalctl", "-u", u, "-n", "25", "--no-pager", "-q"]) or T('Nothing.'))
+    elif a:
+        r = run(["systemctl", a, u], root=True)
+        ui.msg(T('{s}: {state}, at startup: {boot}', s=u, state=out(["systemctl", "is-active", u]).strip(),
+                 boot=out(["systemctl", "is-enabled", u]).strip()) if r.returncode == 0 else (r.stderr or T("That didn't work.")))
+
+
+@action("printer", "system", ["enprimant", "imprimante", "printer", "print"],
+        ["enprimant", "imprimante", "imprimer", "printer", "print", "enprime", "cups"])
+def a_printer(args):
+    if not has("lpstat"):
+        if not ui.yesno(T('The printing system (CUPS) is not installed. Install it?')):
+            return
+        ok(["apt", "install", "-y", "cups", "cups-browsed", "printer-driver-all"], root=True, capture=False)
+        ok(["usermod", "-aG", "lpadmin", getpass.getuser()], root=True)
+    a = ui.menu(T('Printers:'), [("list", T('Show printers')), ("add", T('Add a printer')),
+                                 ("test", T('Print a test page')), ("queue", T('Cancel waiting prints'))])
+    printers = [l.strip() for l in out(["lpstat", "-e"]).splitlines() if l.strip()]
+    if a == "list":
+        ui.msg(out(["lpstat", "-p", "-d"]).strip() or T('No printer.'))
+    elif a == "add":
+        if is_de("kde", "plasma") and has("kcmshell6"):
+            launch(["kcmshell6", "kcm_printer_manager"])
+        elif has("system-config-printer"):
+            launch(["system-config-printer"])
+        else:
+            if ui.yesno(T('Install the printer settings tool?')):
+                ok(["apt", "install", "-y", "system-config-printer"], root=True, capture=False)
+                launch(["system-config-printer"])
+            else:
+                launch(["xdg-open", "http://localhost:631/admin"])
+        ui.msg(T('Plug in or turn on the printer: most recent printers are added automatically.'))
+    elif a == "test":
+        if not printers:
+            return ui.msg(T('No printer.'))
+        pr = printers[0] if len(printers) == 1 else ui.menu(T('Which printer?'), [(p, p) for p in printers])
+        page = next((f for f in ("/usr/share/cups/data/testprint", "/usr/share/cups/data/default-testpage.pdf") if os.path.exists(f)), "")
+        if pr and page:
+            r = run(["lp", "-d", pr, page])
+            ui.msg(T('Test page sent to {p}.', p=pr) if r.returncode == 0 else (r.stderr or T("That didn't work.")))
+    elif a == "queue":
+        ok(["cancel", "-a"]) and ui.msg(T('Waiting prints canceled.'))
+
+
+@action("firmware", "system", ["firmware", "pilot", "pilote", "driver"],
+        ["firmware", "pilot", "pilote", "driver", "drivers", "nvidia", "wifi pa parèt", "pas de wifi"], term=True)
+def a_firmware(args):
+    log = out(["journalctl", "-k", "-b", "--no-pager", "-q"]) or out(["dmesg"], root=True)
+    missing = sorted(set(re.findall(r"(?:Direct firmware load for|failed to load firmware|firmware: failed to load) (\S+)", log)))
+    txt = (T('Missing firmware:') + "\n" + "\n".join("   " + m.rstrip(".,:") for m in missing)) if missing else T('No missing firmware in the system log.')
+    gpu = out(["lspci"])
+    if "NVIDIA" in gpu.upper() and not out(["lsmod"]).count("nvidia"):
+        txt += "\n\n" + T('NVIDIA card found without the NVIDIA driver (package nvidia-driver, needs the "non-free" section).')
+    if not missing:
+        return ui.msg(txt)
+    if ui.yesno(txt + "\n\n" + T('Search and install the missing firmware now?')):
+        if not has("isenkram-autoinstall-firmware"):
+            ok(["apt", "install", "-y", "isenkram-cli"], root=True, capture=False)
+        ok(["isenkram-autoinstall-firmware"], root=True, capture=False)
+        ui.msg(T('Done. Restart the computer to use the new firmware.'))
 
 
 @action("time", "system", ["le", "heure", "time", "date", "dat"],

@@ -22,15 +22,15 @@ h = None  # modil helper la
 
 ICONS = {
     "wifi": "network-wireless", "network": "network-wired", "bluetooth": "bluetooth",
-    "hotspot": "network-wireless-hotspot", "wifipass": "dialog-password", "publicip": "network-server",
+    "hotspot": "network-wireless-hotspot", "wifipass": "dialog-password", "vpn": "network-vpn", "publicip": "network-server",
     "speed": "utilities-system-monitor", "netcheck": "network-error", "wallpaper": "preferences-desktop-wallpaper",
     "volume": "audio-volume-high", "brightness": "display-brightness", "screenshot": "camera-photo",
     "sleep": "system-suspend", "theme": "preferences-desktop-theme", "keyboard": "input-keyboard",
-    "lock": "system-lock-screen", "update": "system-software-update", "fixapt": "applications-utilities", "install": "list-add",
-    "remove": "list-remove", "search": "system-search", "open": "document-open", "kill": "process-stop",
+    "lock": "system-lock-screen", "update": "system-software-update", "autoupdate": "software-update-available", "fixapt": "applications-utilities", "install": "list-add",
+    "remove": "list-remove", "search": "system-search", "flathub": "package-x-generic", "open": "document-open", "kill": "process-stop",
     "startup": "system-run", "usb": "media-removable", "bigfiles": "drive-harddisk", "diskhealth": "drive-harddisk-system",
-    "backup": "document-save", "clean": "edit-clear-all", "system": "computer", "battery": "battery",
-    "temp": "temperature-normal", "time": "preferences-system-time", "users": "system-users",
+    "backup": "document-save", "share": "folder-remote", "clean": "edit-clear-all", "system": "computer", "battery": "battery",
+    "temp": "temperature-normal", "memory": "utilities-system-monitor", "swap": "media-flash", "services": "preferences-system-services", "printer": "printer", "firmware": "cpu", "time": "preferences-system-time", "users": "system-users",
     "firewall": "security-high", "ssh": "utilities-terminal", "errors": "dialog-warning",
     "poweroff": "system-shutdown", "reboot": "system-reboot", "language": "preferences-desktop-locale",
 }
