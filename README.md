@@ -15,11 +15,11 @@ Interface en **créole haïtien, français et anglais**.
 
 | Groupe | Commandes |
 |---|---|
-| Réseau | wifi (mot de passe, ou username + mot de passe pour un wifi d'entreprise), IP fixe / DHCP / DNS, bluetooth, partage de connexion, mots de passe wifi enregistrés, IP publique, test de vitesse |
+| Réseau | wifi (mot de passe, ou username + mot de passe pour un wifi d'entreprise), IP fixe / DHCP / DNS, bluetooth, partage de connexion, mots de passe wifi enregistrés, IP publique, test de vitesse, diagnostic Internet (réseau, routeur, Internet, DNS, sites) |
 | Écran et son | fond d'écran, volume, luminosité, capture d'écran, mise en veille, mode sombre, clavier, verrouillage |
-| Programmes | mise à jour (apt + Flatpak), installer (apt, sinon Flatpak), supprimer, chercher, ouvrir une app / un fichier / un site, fermer un programme bloqué, applications au démarrage |
-| Fichiers | clés USB (voir / éjecter), plus gros fichiers, sauvegarde, nettoyage du disque |
-| Système | infos, batterie, température, heure et fuseau, utilisateurs, pare-feu, SSH, erreurs système, éteindre, redémarrer |
+| Programmes | mise à jour (apt + Flatpak), réparer apt, installer (apt, sinon Flatpak), supprimer, chercher, ouvrir une app / un fichier / un site, fermer un programme bloqué, applications au démarrage |
+| Fichiers | clés USB (voir / éjecter), plus gros fichiers, santé des disques (SMART), sauvegarde, nettoyage du disque |
+| Système | infos, batterie, température, heure et fuseau, utilisateurs, pare-feu, serveur SSH (port, mot de passe, root, clés, fail2ban), erreurs système, éteindre, redémarrer |
 
 `helper aide` affiche toutes les commandes.
 
@@ -45,7 +45,7 @@ Vérifier la clé téléchargée : `gpg --show-keys /usr/share/keyrings/helper.g
 Ou directement avec le fichier `.deb` :
 
 ```sh
-sudo apt install ./helper_0.5.0_all.deb
+sudo apt install ./helper_0.6.0_all.deb
 ```
 
 ## Développement

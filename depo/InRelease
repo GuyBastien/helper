@@ -1,38 +1,38 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Date: Fri, 11 Dec 2026 06:41:52 +0000
+Date: Sat, 12 Dec 2026 19:31:36 +0000
 Label: helper
 Origin: helper
 MD5Sum:
- 83dbcbc5aabe2016370db94c55074929              897 Packages
- 77d9e7e2082a993e6e8eb032df17d49b              649 Packages.gz
- ccc9baa357b365851a415e45355dc89d               67 Release
+ d18819b4b7e6ff1a4ad29b3366864a80              897 Packages
+ 301ec7a47f4cb06821d8b0a24951e8d1              649 Packages.gz
+ 8b7decf9810e1e8e88cf157e7fe7efcf               67 Release
 SHA1:
- 6dd0ea3e09a826159a3049acc69c295378850694              897 Packages
- ce92aab0f9f913cbc94753bdb0dc4e918c8628a8              649 Packages.gz
- ffa6c663181fbf1c38a5c0625c26ba92923efe6a               67 Release
+ ec7313a7f64a29d357f2a2a881c1c9d4626d1a27              897 Packages
+ 51e62aa23bb43741fc27e13b8d40a026f4984296              649 Packages.gz
+ 7942403c539533154f4b085f0fc868aa80727c4a               67 Release
 SHA256:
- 99972827a3c5b320fc4c09e0a22c141b476a2022b5fb5f037f6e40a6c859ea03              897 Packages
- baf2df12fe0a5f3a217c6116158c88172e50eb37c9066806b65d02ea5244927a              649 Packages.gz
- 11ba4554160ebe3de1b47935f88a763484051a1e998cd2f142120a8fe53c40e6               67 Release
+ 4a2618c06f5cd4a6dc6f9af072fdd8c244f0ff8606ac8d6dd5741781ea29eb25              897 Packages
+ 94a84e02c6af8bc66ffa08acebfa542669fc1fd6c990dfa334e725751e98a233              649 Packages.gz
+ 5c76436abbb14275e7cc9cc53dd4249c45a1c9a4c0a46438a0dc2ffa79024b83               67 Release
 SHA512:
- 158dc179e0c59b0a68d9665be135ac6d2a6801f30b0b42aa87b3d43e09879c066ba7ecdbe44bb1afd4f3e5fc97f3fca5f6f50f82cf063355e23b79c0a117e482              897 Packages
- 533e6a66bf576499cb6a46bc4033d816630ea009c3b9726d0b9db77d382a47d4f02dfb30b308567ed72404d6de539721bb47a02bda5ec8d0c065276e69929de4              649 Packages.gz
- 39ef4090f6aa64d664a7301570cb719ce7260924a28d231bef7bceb7c3b32734e2f0cdab9b8651582db0de0fa3f0cd75dc25990056ee621cf267606d97a05351               67 Release
+ d981bc35db345acb25c45e07ac9127d27789f89bb1df1394c3551a70fe5ceaaa50532677cb2005eb306cf70eea0aa39759d6d9322c0eba061d39b5e03413ebc5              897 Packages
+ 3bb885b75b383b6d12582313453725cda284039970405d7ce9ce46ac5fd1ba855fbff7389d1a8aa0ea2fe4f31a12619236f0ef89090aacb5abdb56e4e4f3a07a              649 Packages.gz
+ 38865386c19fcf1c27ca2372dec05214257c09472f2bf9afcbf296e7eadc6462dcc5490843d85ab039ba635f32affbbaf87b93b44020f3ebd753f5cc18b51eac               67 Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEExlSk3H1fKeq9ba0UYkDQDXS5MzYFAmsbmzAACgkQYkDQDXS5
-MzaZmBAAmApSFrXmZ8G95+At0QZL2Eq1NTux1Qr31+rjBG3ea2JlNvSbbMWcy8FO
-Yb9spdY4kI8RoqoLZrd6P+r37YFzBxnBceClsZ20IF56aESkJavcJWRC0V2vIrTL
-2T1dFwRmSWg0exOprOJu5rizUOJi9POf13h1WAlE5XUhDmG1GYgTLoXF2uDwcE5h
-cRaJxRyhwqN5gwsyarU/srZ/2aNnkapYTDefJ0J86wLEk43PQQ1BT4abiomII5oG
-6acF2DsZX0jL+LzAEVrLq7CXt7+6/1HV5+pN8EFVm7LFUZlbvtamU5sWokdjFOMR
-wkjnVbv92uRxZoey1IEwB8SCgAGw05P7SqJU5XLaZGEMn7TFLJQ9IIwHRbLl29G8
-06pTqiTiBDsxcgfegrS5gYZcCdYoi4v3WNQSqUv/GItdUIXtnqhtm5gepw1nUdvb
-Pe1BmTgfbOOp9ftv/tg11gljkK8Qm0rJHzLH59PQxT9usYwmnU3SpAm9nZScRk4o
-IHKeTirhzg7s4+EnykO4yHuv6OA1jjE8hrc8wjm3ItdaTHXMZhUoyj3G9h5G2Dqj
-9o9RZz/2HOoxn3kISdFdC5Mt2/CKLZjmqsqdyf/QikQcXjdXC7qzn2nWM+spxYtt
-nvrhVDabziOi6ncW9VIa9SOvslJyxXaWi15RAqQLLGVrDn3hI4Q=
-=k1ta
+iQIzBAEBCgAdFiEExlSk3H1fKeq9ba0UYkDQDXS5MzYFAmsdoRgACgkQYkDQDXS5
+MzasLRAAnLcpYBOG6m5Sz1qumJsuKbB9aVPFyP+FMfSdl97mnuXg1M/HdPLASqch
+HgQ3+gKQfCnhGRnbJ5CJT9o2lurmNpqlh/Ufn15OIIyL6nZzdVun42rsyn5ltfbZ
+oDCTJA5XolO8vauzGD3hA2z0Ll6dJOW7JA9Fc2tdwS8uaOK3XbKgei+bkdBiEJQe
+DC4rPaLxPd4VN1EN525ZP2jiwakfcpmXKzqBFOP/DXDzvJ+q0598iS6ue5rIwkTL
+nLTRabBJOLdFdfx/QSOVF9e9N+uWGa+RLvRJrMF/zPLitSbgdJyaYpAm8XQaQLjT
+5Y+OHskRuSmVZqZ6Z8PdJAg9GOGqMZzUdU7vnafGOaSNdkWkG9VV2fsu/OVnxxyJ
+DEsVUteY9Ifj5BKsvDVf9OEwoAcV8TirSrFtZpZAZIjV982YmxNHXL09o7qla2nr
+aTl9Fa0z17grt8HiEDPzphEs9H56pVToAYZoGBQmnSQLzcCpnPIuRbSTNkWJZ7Ch
+Zzni03z0PyXnwghKCQ7ZL4V1SsiMzb2/MlspvHgUZz+DOvDJ917ctjxHnunvHF8M
+xKo4lRvdBdfttRuCe44YUl/SEUGt7jywtfzDN1UKbd354EmEVANEE3qNf8e6nxae
+5e8vXea5RhMMwofIDUNmCecNZi+in8vRv7sl9DYivtG/SPVPra0=
+=bjez
 -----END PGP SIGNATURE-----

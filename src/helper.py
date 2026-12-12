@@ -10,6 +10,7 @@ import json
 import os
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -285,6 +286,7 @@ LABELS = {
     "wifipass": N_('Show saved wifi passwords'),
     "publicip": N_('Show my IP address'),
     "speed": N_('Internet speed test'),
+    "netcheck": N_('Find an Internet problem'),
     "wallpaper": N_('Change the wallpaper'),
     "volume": N_('Sound volume'),
     "brightness": N_('Screen brightness'),
@@ -294,6 +296,7 @@ LABELS = {
     "keyboard": N_('Keyboard layout'),
     "lock": N_('Lock the screen'),
     "update": N_('Update the system'),
+    "fixapt": N_('Repair apt (installs that are stuck)'),
     "install": N_('Install a program'),
     "remove": N_('Remove a program'),
     "search": N_('Search for a program'),
@@ -302,6 +305,7 @@ LABELS = {
     "startup": N_('Startup applications'),
     "usb": N_('USB drives (view / eject)'),
     "bigfiles": N_('Biggest files'),
+    "diskhealth": N_('Disk health'),
     "backup": N_('Make a backup'),
     "clean": N_('Free disk space'),
     "system": N_('Computer information'),
@@ -534,6 +538,64 @@ def a_publicip(args):
     except Exception:
         pub = T('not found')
     ui.msg(T('Local IP: {ip}', ip=" ".join(local_ips()) or "-") + "\n" + T('Public IP: {ip}', ip=pub))
+
+
+@action("netcheck", "net", ["dyagnostik", "diagnostic", "netcheck"],
+        ["dyagnostik", "diagnostic", "pa gen entenet", "pas internet", "no internet", "entenet pa mache",
+         "internet ne marche pas", "internet not working", "pwoblem entenet", "probleme internet"])
+def a_netcheck(args):
+    ui.status(T('Checking the connection...'))
+    lines, cause, soft = [], "", ""
+
+    def step(good, text):
+        lines.append(("✔ " if good else "✘ ") + text)
+        return good
+
+    def ping(host):
+        r = run(["ping", "-c", "4", "-W", "2", "-q", host])
+        loss = re.search(r"(\d+(?:\.\d+)?)% packet loss", r.stdout or "")
+        avg = re.search(r"= [\d.]+/([\d.]+)/", r.stdout or "")
+        return r.returncode == 0, float(loss.group(1)) if loss else 100.0, float(avg.group(1)) if avg else 0.0
+
+    con = out(["nmcli", "-t", "-f", "NAME,TYPE", "connection", "show", "--active"]).splitlines()
+    con = [nm_split(l)[0] for l in con if nm_split(l)[-1] not in ("loopback", "bridge", "tun")]
+    if not step(bool(con), T('Connected to a network: {name}', name=", ".join(con)) if con else T('Not connected to any network')):
+        cause = T('The computer is not connected to any wifi or cable. Connect to a network first.')
+    gw = gateway()
+    if not cause and not step(bool(gw), T('Router address: {ip}', ip=gw) if gw else T('No router found')):
+        cause = T('The network gives no router address (DHCP). Disconnect and reconnect, or restart the router.')
+    if not cause:
+        good, loss, avg = ping(gw)
+        # xgettext: no-python-format
+        if not step(good, T('Router answers ({loss}% lost, {ms} ms)', loss=int(loss), ms=int(avg)) if good else T('Router does not answer')):
+            cause = T('The router does not answer. Move closer to it, or restart it.')
+    if not cause:
+        good, loss, avg = ping("1.1.1.1")
+        # xgettext: no-python-format
+        if not step(good, T('Internet answers ({loss}% lost, {ms} ms)', loss=int(loss), ms=int(avg)) if good else T('Internet does not answer')):
+            cause = T('The router works but has no Internet. The problem is with the router or the provider (check credit / subscription).')
+        elif loss >= 25:
+            soft = T('Internet works but loses many packets: the connection is unstable.')
+        elif avg >= 400:
+            soft = T('Internet works but is very slow to answer.')
+    if not cause:
+        try:
+            socket.setdefaulttimeout(5)
+            socket.getaddrinfo("deb.debian.org", 443)
+            dns = True
+        except OSError:
+            dns = False
+        if not step(dns, T('Names resolve (DNS)') if dns else T('Names do not resolve (DNS)')):
+            cause = T('Internet works but DNS does not. Choose "Configure the network" and put DNS 1.1.1.1 8.8.8.8.')
+        else:
+            try:
+                fetch("https://deb.debian.org/", timeout=10)
+                web = True
+            except Exception:
+                web = False
+            if not step(web, T('Websites open') if web else T('Websites do not open')):
+                cause = T('Websites do not open. There may be a proxy, a captive portal (login page), or a wrong date and time.')
+    ui.msg("\n".join(lines) + "\n\n" + (cause or soft or T('Everything works. Internet is OK.')))
 
 
 @action("speed", "net", ["vites", "vitesse", "speed", "speedtest"],
@@ -773,6 +835,24 @@ def a_update(args):
         ok(["flatpak", "update", "-y"], capture=False)
 
 
+@action("fixapt", "apps", ["repareapt", "reparerapt", "fixapt"],
+        ["repare apt", "reparer apt", "fix apt", "apt bloke", "apt bloque", "apt broken", "dpkg", "broken packages",
+         "pake kase", "paquets casses", "lock"], term=True)
+def a_fixapt(args):
+    busy = out(["pgrep", "-a", "-x", "apt|apt-get|dpkg|aptitude|unattended-upgr|packagekitd|synaptic"]).strip()
+    if busy:
+        return ui.msg(T('Another program is installing right now. Wait for it to finish, then try again:') + "\n" + busy)
+    bad = []
+    for title, cmd in ((T('Finish interrupted installs'), ["dpkg", "--configure", "-a"]),
+                       (T('Repair missing dependencies'), ["apt-get", "-f", "install", "-y"]),
+                       (T('Reload the package lists'), ["apt-get", "update"]),
+                       (T('Check everything'), ["apt-get", "check"])):
+        ui.status("== " + title + " ==")
+        if not ok(cmd, root=True, capture=False):
+            bad.append(title)
+    ui.msg(T('apt is repaired.') if not bad else T('These steps still have errors (read the messages above):') + "\n- " + "\n- ".join(bad))
+
+
 @action("install", "apps", ["enstale", "installer", "install"],
         ["enstale", "installer", "install", "telechaje", "telecharger", "download"], term=True)
 def a_install(args):
@@ -996,6 +1076,64 @@ def a_bigfiles(args):
     ui.msg(T('20 biggest files in {d}:', d=d) + "\n\n" + "\n".join(lines))
 
 
+@action("diskhealth", "files", ["santedisk", "santedisque", "diskhealth", "smart"],
+        ["sante disk", "sante disque", "disk health", "smart", "smartctl", "ssd", "hdd", "disk la ap mouri", "disque mort"])
+def a_diskhealth(args):
+    if not need("smartctl", "smartmontools"):
+        return
+    disks = []
+    for l in out(["lsblk", "-d", "-n", "-o", "NAME,TYPE"]).splitlines():
+        p = l.split()
+        if len(p) == 2 and p[1] == "disk" and not p[0].startswith(("zram", "loop")):
+            disks.append(p[0])
+    if not disks:
+        return ui.msg(T('No disk found.'))
+    ui.status(T('Reading disk health...'))
+    script = "for d in " + " ".join("/dev/" + d for d in disks) + "; do o=$(smartctl -j -H -A -i $d); echo \"$o\" | grep -q smart_status || o=$(smartctl -d sat -j -H -A -i $d); echo \"$o\"; echo '@@@'; done"
+    reports = out(["sh", "-c", script], root=True).split("@@@")
+    res = []
+    for d, raw in zip(disks, reports):
+        try:
+            j = json.loads(raw)
+        except ValueError:
+            res.append(f"/dev/{d}: " + T('cannot read health (USB box or unsupported disk)'))
+            continue
+        name = (j.get("model_name") or "").strip()
+        size = j.get("user_capacity", {}).get("bytes", 0) // 10**9
+        passed = j.get("smart_status", {}).get("passed")
+        info, warn = [], []
+        hours = j.get("power_on_time", {}).get("hours")
+        if hours is not None:
+            info.append(T('{h} hours of use', h=hours))
+        temp = j.get("temperature", {}).get("current")
+        if temp:
+            info.append(f"{temp} °C")
+            if temp >= 60:
+                warn.append(T('too hot'))
+        nv = j.get("nvme_smart_health_information_log")
+        if nv:
+            used = nv.get("percentage_used", 0)
+            info.append(T('{p}% worn', p=used))
+            if used >= 80:
+                warn.append(T('almost worn out'))
+            if nv.get("media_errors", 0):
+                warn.append(T('{n} read errors', n=nv["media_errors"]))
+        for a in j.get("ata_smart_attributes", {}).get("table", []):
+            raw_v = a.get("raw", {}).get("value", 0)
+            if a.get("id") in (5, 197, 198) and raw_v:
+                warn.append(T('{n} bad sectors ({attr})', n=raw_v, attr=a.get("name", "")))
+        if passed is None:
+            verdict = "?"
+        elif not passed:
+            verdict = "✘ " + T('FAILING: copy your files elsewhere now!')
+        elif warn:
+            verdict = "⚠ " + T('Watch it, make backups') + " (" + ", ".join(warn) + ")"
+        else:
+            verdict = "✔ " + T('Good')
+        res.append(f"/dev/{d} {name} {size} GB\n   {verdict}" + ("\n   " + ", ".join(info) if info else ""))
+    ui.msg("\n\n".join(res))
+
+
 @action("backup", "files", ["sove", "sauvegarde", "backup"],
         ["sove", "sovgad", "sauvegarde", "sauvegarder", "backup", "kopi", "copie"])
 def a_backup(args):
@@ -1152,18 +1290,136 @@ def a_firewall(args):
         ui.msg(out(["ufw", "status", "verbose"], root=True))
 
 
-@action("ssh", "system", ["ssh"], ["ssh", "a distans", "a distance", "remote"])
+SSHD_DROP = "/etc/ssh/sshd_config.d/01-helper.conf"
+
+
+def sshd_effective():
+    """Valè sshd ap itilize toutbon (sshd -T)."""
+    v = {}
+    for l in out(["sshd", "-T"], root=True).splitlines():
+        k, _, val = l.partition(" ")
+        v.setdefault(k, val)
+    return v
+
+
+def sshd_set(key, val):
+    """Mete yon paramèt nan 01-helper.conf, tcheke l ak sshd -t, epi rechaje ssh."""
+    old = read(SSHD_DROP, "")
+    lines = [l for l in old.splitlines() if l.split(" ")[0].lower() != key.lower() and l.strip()]
+    if not lines:
+        lines = ["# " + T('Managed by helper')]
+    lines.append(f"{key} {val}")
+    new = "\n".join(lines) + "\n"
+    run(["mkdir", "-p", os.path.dirname(SSHD_DROP)], root=True)
+    run(["tee", SSHD_DROP], root=True, inp=new)
+    t = run(["sshd", "-t"], root=True)
+    if t.returncode != 0:
+        if old:
+            run(["tee", SSHD_DROP], root=True, inp=old)
+        else:
+            run(["rm", "-f", SSHD_DROP], root=True)
+        ui.msg(T('Invalid SSH setting, nothing was changed:\n{err}', err=(t.stderr or "").strip()))
+        return False
+    if out(["systemctl", "is-active", "ssh.socket"]).strip() == "active":
+        if key == "Port":
+            # ssh.socket pa li sshd_config : fò n chanje pò a nan socket la tou
+            run(["mkdir", "-p", "/etc/systemd/system/ssh.socket.d"], root=True)
+            run(["tee", "/etc/systemd/system/ssh.socket.d/helper.conf"], root=True,
+                inp=f"[Socket]\nListenStream=\nListenStream={val}\n")
+        ok(["systemctl", "daemon-reload"], root=True)
+        ok(["systemctl", "restart", "ssh.socket"], root=True)
+    elif out(["systemctl", "is-active", "ssh"]).strip() == "active":
+        ok(["systemctl", "restart", "ssh"], root=True)
+    return True
+
+
+def ssh_has_keys():
+    f = os.path.expanduser("~/.ssh/authorized_keys")
+    return any(l.strip() and not l.startswith("#") for l in read(f, "").splitlines())
+
+
+@action("ssh", "system", ["ssh"], ["ssh", "a distans", "a distance", "remote", "sshd", "fail2ban"])
 def a_ssh(args):
-    a = ui.menu(T('SSH:'), [("on", T('Turn SSH on')), ("off", T('Turn SSH off')), ("status", T('Show status'))])
+    a = args[0] if args else ui.menu(T('SSH:'), [
+        ("on", T('Turn SSH on')), ("off", T('Turn SSH off')), ("status", T('Show status')),
+        ("port", T('Change the SSH port')), ("password", T('Allow / forbid password login')),
+        ("root", T('Allow / forbid root login')), ("key", T('Add a public key (authorized_keys)')),
+        ("mykey", T('Create my own SSH key')), ("who", T('Who is connected')),
+        ("fail2ban", T('Protect against attacks (fail2ban)'))])
+    if a in ("port", "password", "root", "status") and not os.path.exists("/usr/sbin/sshd"):
+        ui.msg(T('The SSH server is not installed. Choose "Turn SSH on" first.'))
+        return
     if a == "on":
         if not os.path.exists("/usr/sbin/sshd"):
             ok(["apt", "install", "-y", "openssh-server"], root=True, capture=False)
         if ok(["systemctl", "enable", "--now", "ssh"], root=True):
-            ui.msg(T('SSH is on. Connect with:\n{cmd}', cmd=f"ssh {getpass.getuser()}@{(local_ips() or ['?'])[0]}"))
+            port = sshd_effective().get("port", "22")
+            pp = "" if port == "22" else f" -p {port}"
+            ui.msg(T('SSH is on. Connect with:\n{cmd}', cmd=f"ssh{pp} {getpass.getuser()}@{(local_ips() or ['?'])[0]}"))
     elif a == "off":
         ok(["systemctl", "disable", "--now", "ssh"], root=True) and ui.msg(T('SSH is off.'))
     elif a == "status":
-        ui.msg("SSH : " + out(["systemctl", "is-active", "ssh"]).strip())
+        v = sshd_effective()
+        ui.msg(T('SSH: {state}\nPort: {port}\nPassword login: {pw}\nRoot login: {root}\nKey login: {key}',
+                 state=out(["systemctl", "is-active", "ssh"]).strip(), port=v.get("port", "?"),
+                 pw=v.get("passwordauthentication", "?"), root=v.get("permitrootlogin", "?"),
+                 key=v.get("pubkeyauthentication", "?")))
+    elif a == "port":
+        cur = sshd_effective().get("port", "22")
+        p = ui.ask(T('New SSH port (1-65535):'), cur)
+        if not p or not p.isdigit() or not 1 <= int(p) <= 65535:
+            return
+        if sshd_set("Port", p):
+            if has("ufw") and "Status: active" in out(["ufw", "status"], root=True):
+                ok(["ufw", "allow", f"{p}/tcp"], root=True)
+            ui.msg(T('SSH port is now {p}. Connect with: ssh -p {p} ...', p=p))
+    elif a == "password":
+        on = ui.menu(T('Password login:'), [("yes", T('Allow')), ("no", T('Forbid (keys only)'))])
+        if on == "no" and not ssh_has_keys() and not ui.yesno(
+                T('You have no key in ~/.ssh/authorized_keys. You could be locked out. Continue?')):
+            return
+        if on and sshd_set("PasswordAuthentication", on):
+            ui.msg(T('Done.'))
+    elif a == "root":
+        on = ui.menu(T('Root login:'), [("no", T('Forbid')), ("prohibit-password", T('With a key only')), ("yes", T('Allow'))])
+        if on and sshd_set("PermitRootLogin", on):
+            ui.msg(T('Done.'))
+    elif a == "key":
+        k = ui.ask(T('Paste the public key (ssh-ed25519 ... or ssh-rsa ...):')).strip()
+        if not k:
+            return
+        if run(["ssh-keygen", "-l", "-f", "-"], inp=k + "\n").returncode != 0:
+            ui.msg(T('This is not a valid public key.'))
+            return
+        d = os.path.expanduser("~/.ssh")
+        os.makedirs(d, mode=0o700, exist_ok=True)
+        f = os.path.join(d, "authorized_keys")
+        if k in read(f, ""):
+            ui.msg(T('This key is already there.'))
+            return
+        with open(f, "a") as fh:
+            fh.write(k + "\n")
+        os.chmod(f, 0o600)
+        ui.msg(T('Key added.'))
+    elif a == "mykey":
+        f = os.path.expanduser("~/.ssh/id_ed25519")
+        if not os.path.exists(f):
+            os.makedirs(os.path.dirname(f), mode=0o700, exist_ok=True)
+            if not ok(["ssh-keygen", "-t", "ed25519", "-N", "", "-f", f, "-C", f"{getpass.getuser()}@{os.uname().nodename}"]):
+                ui.msg(T('Could not create the key.'))
+                return
+        ui.msg(T('Your public key (give this one, never the other file):') + "\n\n" + read(f + ".pub").strip())
+    elif a == "who":
+        lines = [l for l in out(["who"]).splitlines() if "(" in l]
+        ui.msg("\n".join(lines) if lines else T('Nobody is connected by SSH.'))
+    elif a == "fail2ban":
+        if not has("fail2ban-client"):
+            if not ui.yesno(T('fail2ban blocks addresses that try wrong passwords too often. Install it?')):
+                return
+            ok(["apt", "install", "-y", "fail2ban", "python3-systemd"], root=True, capture=False)
+        ok(["systemctl", "enable", "--now", "fail2ban"], root=True)
+        st = out(["fail2ban-client", "status", "sshd"], root=True)
+        ui.msg(T('fail2ban is on.') + ("\n\n" + st if st else ""))
 
 
 @action("errors", "system", ["ere", "erreurs", "errors", "log"], ["ere", "erreur", "error", "log", "jounal", "journal", "pwoblem", "probleme"])
