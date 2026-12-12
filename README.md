@@ -16,10 +16,10 @@ Interface en **créole haïtien, français et anglais**.
 | Groupe | Commandes |
 |---|---|
 | Réseau | wifi (mot de passe, ou username + mot de passe pour un wifi d'entreprise), IP fixe / DHCP / DNS, bluetooth, partage de connexion, mots de passe wifi enregistrés, VPN (WireGuard, OpenVPN), IP publique, test de vitesse, diagnostic Internet (réseau, routeur, Internet, DNS, sites) |
-| Écran et son | fond d'écran, volume, luminosité, capture d'écran, mise en veille, mode sombre, clavier, verrouillage |
-| Programmes | mise à jour (apt + Flatpak), réparer apt, mises à jour automatiques, Flatpak et Flathub, installer (apt, sinon Flatpak), supprimer, chercher, ouvrir une app / un fichier / un site, fermer un programme bloqué, applications au démarrage |
+| Écran et son | fond d'écran, volume, réparer le son (redémarrer, haut-parleur, micro, son de test), luminosité, capture d'écran, mise en veille, mode sombre, clavier, verrouillage |
+| Programmes | mise à jour (apt + Flatpak), réparer apt, instantanés du système avec Timeshift (avant chaque mise à jour si on veut, retour en arrière), mises à jour automatiques, Flatpak et Flathub, installer (apt, sinon Flatpak), supprimer, chercher, ouvrir une app / un fichier / un site, fermer un programme bloqué, applications au démarrage |
 | Fichiers | clés USB (voir / éjecter), plus gros fichiers, santé des disques (SMART), sauvegarde, partage de dossiers sur le réseau (Samba, avec ou sans mot de passe), nettoyage du disque |
-| Système | infos, batterie, température, mémoire et processeur, swap et zram, services, imprimantes, pilotes et firmware manquants, heure et fuseau, utilisateurs, pare-feu, serveur SSH (port, mot de passe, root, clés, fail2ban), erreurs système, éteindre, redémarrer |
+| Système | infos, batterie, température, mémoire et processeur, swap et zram, services, imprimantes, pilotes et firmware manquants, heure et fuseau, utilisateurs, pare-feu, serveur SSH (port, mot de passe, root, clés, fail2ban), erreurs système, rapport pour un technicien, éteindre, redémarrer |
 
 `helper aide` affiche toutes les commandes.
 
@@ -45,7 +45,7 @@ Vérifier la clé téléchargée : `gpg --show-keys /usr/share/keyrings/helper.g
 Ou directement avec le fichier `.deb` :
 
 ```sh
-sudo apt install ./helper_0.7.0_all.deb
+sudo apt install ./helper_0.8.0_all.deb
 ```
 
 ## Développement

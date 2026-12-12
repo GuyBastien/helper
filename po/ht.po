@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: helper 0.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/GuyBastien/helper/issues\n"
-"POT-Creation-Date: 2026-12-12 14:39-0500\n"
+"POT-Creation-Date: 2026-12-12 14:48-0500\n"
 "PO-Revision-Date: 2026-12-11 00:00-0500\n"
 "Last-Translator: GuyBastien <guybastien@users.noreply.github.com>\n"
 "Language-Team: Haitian Creole\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/helper.py:119 src/helper.py:776 src/helper.py:1456
+#: src/helper.py:119 src/helper.py:773 src/helper.py:860 src/helper.py:1616
 #, python-brace-format
 msgid "Command \"{cmd}\" is not installed (package: {pkg}). Install it?"
 msgstr "Kòmand « {cmd} » pa enstale (pake : {pkg}). Ou vle enstale l ?"
@@ -114,360 +114,372 @@ msgid "Sound volume"
 msgstr "Volim son"
 
 #: src/helper.py:293
+msgid "Repair the sound"
+msgstr "Repare son an"
+
+#: src/helper.py:294
 msgid "Screen brightness"
 msgstr "Limyè ekran"
 
-#: src/helper.py:294
+#: src/helper.py:295
 msgid "Take a screenshot"
 msgstr "Pran yon foto ekran"
 
-#: src/helper.py:295
+#: src/helper.py:296
 msgid "Sleep mode"
 msgstr "Mod veye"
 
-#: src/helper.py:296
+#: src/helper.py:297
 msgid "Dark / light mode"
 msgstr "Mod nwa / klè"
 
-#: src/helper.py:297
+#: src/helper.py:298
 msgid "Keyboard layout"
 msgstr "Lang klavye a"
 
-#: src/helper.py:298
+#: src/helper.py:299
 msgid "Lock the screen"
 msgstr "Bloke ekran an"
 
-#: src/helper.py:299
+#: src/helper.py:300
 msgid "Update the system"
 msgstr "Mete sistèm nan ajou"
 
-#: src/helper.py:300
+#: src/helper.py:301
+msgid "System snapshots (go back in time)"
+msgstr "Foto sistèm nan (retounen nan tan)"
+
+#: src/helper.py:302
 msgid "Automatic updates"
 msgstr "Mizajou otomatik"
 
-#: src/helper.py:301
+#: src/helper.py:303
 msgid "Repair apt (installs that are stuck)"
 msgstr "Repare apt (enstalasyon ki bloke)"
 
-#: src/helper.py:302
+#: src/helper.py:304
 msgid "Install a program"
 msgstr "Enstale yon pwogram"
 
-#: src/helper.py:303
+#: src/helper.py:305
 msgid "Remove a program"
 msgstr "Retire yon pwogram"
 
-#: src/helper.py:304
+#: src/helper.py:306
 msgid "Search for a program"
 msgstr "Chèche yon pwogram"
 
-#: src/helper.py:305
+#: src/helper.py:307
 msgid "Flatpak and Flathub"
 msgstr "Flatpak ak Flathub"
 
-#: src/helper.py:306
+#: src/helper.py:308
 msgid "Open an app, a file or a website"
 msgstr "Ouvri yon aplikasyon, fichye oswa sit"
 
-#: src/helper.py:307
+#: src/helper.py:309
 msgid "Close a frozen program"
 msgstr "Fèmen yon pwogram ki bloke"
 
-#: src/helper.py:308
+#: src/helper.py:310
 msgid "Startup applications"
 msgstr "Aplikasyon ki lanse lè machin nan limen"
 
-#: src/helper.py:309
+#: src/helper.py:311
 msgid "USB drives (view / eject)"
 msgstr "Kle USB (wè / ejekte)"
 
-#: src/helper.py:310
+#: src/helper.py:312
 msgid "Biggest files"
 msgstr "Pi gwo fichye yo"
 
-#: src/helper.py:311
+#: src/helper.py:313
 msgid "Disk health"
 msgstr "Sante disk yo"
 
-#: src/helper.py:312
+#: src/helper.py:314
 msgid "Make a backup"
 msgstr "Fè yon sovgad"
 
-#: src/helper.py:313
+#: src/helper.py:315
 msgid "Share a folder on the network"
 msgstr "Pataje yon dosye sou rezo a"
 
-#: src/helper.py:314
+#: src/helper.py:316
 msgid "Free disk space"
 msgstr "Libere espas sou disk"
 
-#: src/helper.py:315
+#: src/helper.py:317
 msgid "Computer information"
 msgstr "Enfòmasyon sou machin nan"
 
-#: src/helper.py:316 src/fenet.py:425
+#: src/helper.py:318 src/fenet.py:425
 msgid "Battery"
 msgstr "Batri"
 
-#: src/helper.py:317
+#: src/helper.py:319
 msgid "Temperature"
 msgstr "Tanperati"
 
-#: src/helper.py:318
+#: src/helper.py:320
 msgid "Memory and processor"
 msgstr "Memwa ak pwosesè"
 
-#: src/helper.py:319
+#: src/helper.py:321
 msgid "Swap and zram (more memory)"
 msgstr "Swap ak zram (plis memwa)"
 
-#: src/helper.py:320
+#: src/helper.py:322
 msgid "Services"
 msgstr "Sèvis yo"
 
-#: src/helper.py:321
+#: src/helper.py:323
 msgid "Printers"
 msgstr "Enprimant"
 
-#: src/helper.py:322
+#: src/helper.py:324
 msgid "Missing drivers and firmware"
 msgstr "Pilòt ak firmware ki manke"
 
-#: src/helper.py:323
+#: src/helper.py:325
 msgid "Time and date"
 msgstr "Lè ak dat"
 
-#: src/helper.py:324
+#: src/helper.py:326
 msgid "Users and passwords"
 msgstr "Itilizatè ak modpas"
 
-#: src/helper.py:325
+#: src/helper.py:327
 msgid "Firewall"
 msgstr "Pafe (firewall)"
 
-#: src/helper.py:326
+#: src/helper.py:328
 msgid "SSH (remote access)"
 msgstr "SSH (kontwole a distans)"
 
-#: src/helper.py:327
+#: src/helper.py:329
 msgid "Show system errors"
 msgstr "Wè erè sistèm"
 
-#: src/helper.py:328
+#: src/helper.py:330 src/helper.py:1998
+msgid "Report for a technician"
+msgstr "Rapò pou yon teknisyen"
+
+#: src/helper.py:331
 msgid "Shut down"
 msgstr "Etenn machin nan"
 
-#: src/helper.py:329 src/helper.py:1545
+#: src/helper.py:332 src/helper.py:1705
 msgid "Restart"
 msgstr "Rekòmanse machin nan"
 
-#: src/helper.py:330
+#: src/helper.py:333
 msgid "Lang / Langue / Language"
 msgstr "Lang / Langue / Language"
 
-#: src/helper.py:349
+#: src/helper.py:352
 msgid "Scanning for wifi networks..."
 msgstr "M ap chèche rezo wifi yo..."
 
-#: src/helper.py:362
+#: src/helper.py:365
 msgid "No wifi found. Check that wifi is turned on."
 msgstr "M pa jwenn okenn wifi. Gade si wifi a limen."
 
-#: src/helper.py:364
+#: src/helper.py:367
 msgid "open"
 msgstr "ouvè"
 
-#: src/helper.py:366
+#: src/helper.py:369
 msgid "Hidden network (type the name)"
 msgstr "Rezo kache (tape non an)"
 
-#: src/helper.py:367
+#: src/helper.py:370
 msgid "Choose the wifi:"
 msgstr "Chwazi wifi a :"
 
-#: src/helper.py:371
+#: src/helper.py:374
 msgid "Wifi network name:"
 msgstr "Non rezo wifi a :"
 
-#: src/helper.py:377
+#: src/helper.py:380
 #, python-brace-format
 msgid "Username for {ssid}:"
 msgstr "Non itilizatè (username) pou {ssid} :"
 
-#: src/helper.py:380
+#: src/helper.py:383
 #, python-brace-format
 msgid "Password for {user}:"
 msgstr "Modpas pou {user} :"
 
-#: src/helper.py:394
+#: src/helper.py:397
 #, python-brace-format
 msgid "Password for wifi {ssid}:"
 msgstr "Modpas wifi {ssid} :"
 
-#: src/helper.py:399
+#: src/helper.py:402
 #, python-brace-format
 msgid "Connected to {ssid}."
 msgstr "Ou konekte sou {ssid}."
 
-#: src/helper.py:401
+#: src/helper.py:404
 msgid "Connection failed:"
 msgstr "Koneksyon an pa mache :"
 
-#: src/helper.py:413
+#: src/helper.py:416
 msgid "Devices:"
 msgstr "Aparèy yo :"
 
-#: src/helper.py:419 src/helper.py:595
+#: src/helper.py:422 src/helper.py:598
 #, python-brace-format
 msgid "Local IP: {ip}"
 msgstr "IP lokal : {ip}"
 
-#: src/helper.py:420 src/fenet.py:490
+#: src/helper.py:423 src/fenet.py:490
 #, python-brace-format
 msgid "Gateway: {gw}"
 msgstr "Pòtay : {gw}"
 
-#: src/helper.py:421
+#: src/helper.py:424
 #, python-brace-format
 msgid "DNS: {dns}"
 msgstr "DNS : {dns}"
 
-#: src/helper.py:422
+#: src/helper.py:425
 msgid "Internet: yes, it works."
 msgstr "Entènèt : wi, li mache."
 
-#: src/helper.py:422
+#: src/helper.py:425
 msgid "Internet: no connection."
 msgstr "Entènèt : non, pa gen koneksyon."
 
-#: src/helper.py:431
+#: src/helper.py:434
 msgid "What do you want to do with the network?"
 msgstr "Kisa ou vle fè ak rezo a ?"
 
-#: src/helper.py:432
+#: src/helper.py:435
 msgid "Show network status"
 msgstr "Wè eta rezo a"
 
-#: src/helper.py:432
+#: src/helper.py:435
 msgid "Set a static IP"
 msgstr "Mete yon IP fiks"
 
-#: src/helper.py:432
+#: src/helper.py:435
 msgid "Back to automatic IP (DHCP)"
 msgstr "Retounen sou IP otomatik (DHCP)"
 
-#: src/helper.py:433
+#: src/helper.py:436
 msgid "Change DNS"
 msgstr "Chanje DNS"
 
-#: src/helper.py:433
+#: src/helper.py:436
 msgid "Restart the network"
 msgstr "Rekòmanse rezo a"
 
-#: src/helper.py:442
+#: src/helper.py:445
 msgid "Network restarted."
 msgstr "Rezo a rekòmanse."
 
-#: src/helper.py:445
+#: src/helper.py:448
 msgid "No active connection."
 msgstr "Pa gen okenn koneksyon aktif."
 
-#: src/helper.py:447
+#: src/helper.py:450
 msgid "New IP address (e.g. 192.168.1.50/24):"
 msgstr "Nouvo adrès IP (egzanp 192.168.1.50/24) :"
 
-#: src/helper.py:452
+#: src/helper.py:455
 msgid "Gateway:"
 msgstr "Pòtay (gateway) :"
 
-#: src/helper.py:453 src/helper.py:464
+#: src/helper.py:456 src/helper.py:467
 msgid "DNS (separated by spaces):"
 msgstr "DNS (separe ak espas) :"
 
-#: src/helper.py:458
+#: src/helper.py:461
 #, python-brace-format
 msgid "Static IP {ip} set on \"{con}\"."
 msgstr "IP fiks {ip} mete sou « {con} »."
 
-#: src/helper.py:462
+#: src/helper.py:465
 #, python-brace-format
 msgid "\"{con}\" is back to automatic IP."
 msgstr "« {con} » retounen sou IP otomatik."
 
-#: src/helper.py:467
+#: src/helper.py:470
 #, python-brace-format
 msgid "DNS changed: {dns}"
 msgstr "DNS chanje : {dns}"
 
-#: src/helper.py:474
+#: src/helper.py:477
 msgid "Bluetooth:"
 msgstr "Bluetooth :"
 
-#: src/helper.py:475
+#: src/helper.py:478
 msgid "Turn bluetooth on"
 msgstr "Limen bluetooth"
 
-#: src/helper.py:475
+#: src/helper.py:478
 msgid "Turn bluetooth off"
 msgstr "Etenn bluetooth"
 
-#: src/helper.py:475
+#: src/helper.py:478
 msgid "Find and connect a device"
 msgstr "Chèche epi konekte yon aparèy"
 
-#: src/helper.py:475
+#: src/helper.py:478
 msgid "Disconnect devices"
 msgstr "Dekonekte aparèy yo"
 
-#: src/helper.py:478
+#: src/helper.py:481
 msgid "Bluetooth is on."
 msgstr "Bluetooth limen."
 
-#: src/helper.py:480
+#: src/helper.py:483
 msgid "Bluetooth is off."
 msgstr "Bluetooth etenn."
 
-#: src/helper.py:484
+#: src/helper.py:487
 msgid "Scanning for devices for 10 seconds..."
 msgstr "M ap chèche aparèy pandan 10 segonn..."
 
-#: src/helper.py:492
+#: src/helper.py:495
 msgid "No device found."
 msgstr "M pa jwenn okenn aparèy."
 
-#: src/helper.py:493
+#: src/helper.py:496
 msgid "Choose the device:"
 msgstr "Chwazi aparèy la :"
 
-#: src/helper.py:498
+#: src/helper.py:501
 msgid "Device connected."
 msgstr "Aparèy la konekte."
 
-#: src/helper.py:498
+#: src/helper.py:501
 msgid "Failed. Put the device in pairing mode."
 msgstr "Sa pa mache. Mete aparèy la an mòd « pairing »."
 
-#: src/helper.py:501
+#: src/helper.py:504
 msgid "Devices disconnected."
 msgstr "Aparèy yo dekonekte."
 
-#: src/helper.py:511
+#: src/helper.py:514
 msgid "Hotspot stopped."
 msgstr "Pataj la etenn."
 
-#: src/helper.py:512
+#: src/helper.py:515
 msgid "Name of the wifi to create:"
 msgstr "Non wifi w ap kreye a :"
 
-#: src/helper.py:515
+#: src/helper.py:518
 msgid "Password (at least 8 characters):"
 msgstr "Modpas (omwen 8 karaktè) :"
 
-#: src/helper.py:519
+#: src/helper.py:522
 msgid "Password too short."
 msgstr "Modpas la twò kout."
 
-#: src/helper.py:521
+#: src/helper.py:524
 #, python-brace-format
 msgid ""
 "Hotspot is on. Wifi: {name}\n"
@@ -476,23 +488,23 @@ msgstr ""
 "Pataj la limen. Wifi : {name}\n"
 "Pou etenn li : helper pataje etenn"
 
-#: src/helper.py:523
+#: src/helper.py:526
 msgid "Could not start the hotspot. Some wifi cards can't do it."
 msgstr "Pa t ka limen pataj la. Gen kat wifi ki pa ka fè sa."
 
-#: src/helper.py:534
+#: src/helper.py:537
 msgid "No saved wifi."
 msgstr "Pa gen okenn wifi anrejistre."
 
-#: src/helper.py:535
+#: src/helper.py:538
 msgid "Which wifi?"
 msgstr "Pou ki wifi ?"
 
-#: src/helper.py:539 src/helper.py:594
+#: src/helper.py:542 src/helper.py:597
 msgid "not found"
 msgstr "pa jwenn"
 
-#: src/helper.py:539
+#: src/helper.py:542
 #, python-brace-format
 msgid ""
 "Wifi: {ssid}\n"
@@ -501,110 +513,110 @@ msgstr ""
 "Wifi : {ssid}\n"
 "Modpas : {pw}"
 
-#: src/helper.py:553
+#: src/helper.py:556
 msgid "VPN:"
 msgstr "VPN:"
 
-#: src/helper.py:553
+#: src/helper.py:556
 msgid "Add a VPN from a file (.conf / .ovpn)"
 msgstr "Ajoute yon VPN ak yon fichye (.conf / .ovpn)"
 
-#: src/helper.py:553
+#: src/helper.py:556
 msgid "Connect a VPN"
 msgstr "Konekte yon VPN"
 
-#: src/helper.py:554
+#: src/helper.py:557
 msgid "Disconnect a VPN"
 msgstr "Dekonekte yon VPN"
 
-#: src/helper.py:554
+#: src/helper.py:557
 msgid "Delete a VPN"
 msgstr "Efase yon VPN"
 
-#: src/helper.py:556
+#: src/helper.py:559
 msgid "Path of the VPN file (.conf for WireGuard, .ovpn for OpenVPN):"
 msgstr "Ki kote fichye VPN nan ye (.conf pou WireGuard, .ovpn pou OpenVPN):"
 
-#: src/helper.py:562 src/helper.py:693 src/helper.py:1239 src/helper.py:1246
-#: src/helper.py:1336
+#: src/helper.py:565 src/helper.py:696 src/helper.py:1399 src/helper.py:1406
+#: src/helper.py:1496
 #, python-brace-format
 msgid "This file or folder does not exist: {f}"
 msgstr "Fichye oswa dosye sa a pa egziste : {f}"
 
-#: src/helper.py:565
+#: src/helper.py:568
 msgid "The OpenVPN plugin is missing (network-manager-openvpn). Install it?"
 msgstr "Modil OpenVPN nan manke (network-manager-openvpn). Enstale l?"
 
-#: src/helper.py:569
+#: src/helper.py:572
 msgid "VPN added. Choose \"Connect a VPN\" to use it."
 msgstr "VPN nan ajoute. Chwazi \"Konekte yon VPN\" pou w sèvi avè l."
 
-#: src/helper.py:569 src/helper.py:585 src/helper.py:711 src/helper.py:778
-#: src/helper.py:839 src/helper.py:873 src/helper.py:883 src/helper.py:1025
-#: src/helper.py:1036 src/helper.py:1131 src/helper.py:1253 src/helper.py:1386
-#: src/helper.py:1516 src/helper.py:1552 src/helper.py:1587 src/helper.py:1622
-#: src/fenet.py:531
+#: src/helper.py:572 src/helper.py:588 src/helper.py:714 src/helper.py:862
+#: src/helper.py:923 src/helper.py:957 src/helper.py:967 src/helper.py:1048
+#: src/helper.py:1071 src/helper.py:1185 src/helper.py:1196 src/helper.py:1291
+#: src/helper.py:1413 src/helper.py:1546 src/helper.py:1676 src/helper.py:1712
+#: src/helper.py:1747 src/helper.py:1782 src/fenet.py:531
 msgid "That didn't work."
 msgstr "Sa pa mache."
 
-#: src/helper.py:575
+#: src/helper.py:578
 msgid "No VPN here."
 msgstr "Pa gen okenn VPN la a."
 
-#: src/helper.py:576
+#: src/helper.py:579
 msgid "Which VPN?"
 msgstr "Ki VPN?"
 
-#: src/helper.py:582
+#: src/helper.py:585
 #, python-brace-format
 msgid "VPN {name} is connected."
 msgstr "VPN {name} konekte."
 
-#: src/helper.py:582
+#: src/helper.py:585
 #, python-brace-format
 msgid "VPN {name} is disconnected."
 msgstr "VPN {name} dekonekte."
 
-#: src/helper.py:583
+#: src/helper.py:586
 #, python-brace-format
 msgid "VPN {name} is deleted."
 msgstr "VPN {name} efase."
 
-#: src/helper.py:595
+#: src/helper.py:598
 #, python-brace-format
 msgid "Public IP: {ip}"
 msgstr "IP piblik : {ip}"
 
-#: src/helper.py:602
+#: src/helper.py:605
 msgid "Checking the connection..."
 msgstr "M ap tcheke koneksyon an..."
 
-#: src/helper.py:617
+#: src/helper.py:620
 #, python-brace-format
 msgid "Connected to a network: {name}"
 msgstr "Konekte sou yon rezo: {name}"
 
-#: src/helper.py:617
+#: src/helper.py:620
 msgid "Not connected to any network"
 msgstr "Pa konekte sou okenn rezo"
 
-#: src/helper.py:618
+#: src/helper.py:621
 msgid ""
 "The computer is not connected to any wifi or cable. Connect to a network "
 "first."
 msgstr ""
 "Òdinatè a pa konekte ni sou wifi ni sou kab. Konekte sou yon rezo anvan."
 
-#: src/helper.py:620
+#: src/helper.py:623
 #, python-brace-format
 msgid "Router address: {ip}"
 msgstr "Adrès routè a: {ip}"
 
-#: src/helper.py:620
+#: src/helper.py:623
 msgid "No router found"
 msgstr "Pa jwenn routè"
 
-#: src/helper.py:621
+#: src/helper.py:624
 msgid ""
 "The network gives no router address (DHCP). Disconnect and reconnect, or "
 "restart the router."
@@ -612,29 +624,29 @@ msgstr ""
 "Rezo a pa bay adrès routè (DHCP). Dekonekte epi rekonekte, oswa rekòmanse "
 "routè a."
 
-#: src/helper.py:625
+#: src/helper.py:628
 #, no-python-format, python-brace-format
 msgid "Router answers ({loss}% lost, {ms} ms)"
 msgstr "Routè a reponn ({loss}% pèdi, {ms} ms)"
 
-#: src/helper.py:625
+#: src/helper.py:628
 msgid "Router does not answer"
 msgstr "Routè a pa reponn"
 
-#: src/helper.py:626
+#: src/helper.py:629
 msgid "The router does not answer. Move closer to it, or restart it."
 msgstr "Routè a pa reponn. Pwoche pi pre l, oswa rekòmanse l."
 
-#: src/helper.py:630
+#: src/helper.py:633
 #, no-python-format, python-brace-format
 msgid "Internet answers ({loss}% lost, {ms} ms)"
 msgstr "Entènèt reponn ({loss}% pèdi, {ms} ms)"
 
-#: src/helper.py:630
+#: src/helper.py:633
 msgid "Internet does not answer"
 msgstr "Entènèt pa reponn"
 
-#: src/helper.py:631
+#: src/helper.py:634
 msgid ""
 "The router works but has no Internet. The problem is with the router or the "
 "provider (check credit / subscription)."
@@ -642,23 +654,23 @@ msgstr ""
 "Routè a mache men li pa gen entènèt. Pwoblèm nan se nan routè a oswa nan "
 "konpayi an (tcheke kòb / abònman)."
 
-#: src/helper.py:633
+#: src/helper.py:636
 msgid "Internet works but loses many packets: the connection is unstable."
 msgstr "Entènèt mache men li pèdi anpil pake: koneksyon an pa estab."
 
-#: src/helper.py:635
+#: src/helper.py:638
 msgid "Internet works but is very slow to answer."
 msgstr "Entènèt mache men li pran anpil tan pou l reponn."
 
-#: src/helper.py:643
+#: src/helper.py:646
 msgid "Names resolve (DNS)"
 msgstr "Non yo mache (DNS)"
 
-#: src/helper.py:643
+#: src/helper.py:646
 msgid "Names do not resolve (DNS)"
 msgstr "Non yo pa mache (DNS)"
 
-#: src/helper.py:644
+#: src/helper.py:647
 msgid ""
 "Internet works but DNS does not. Choose \"Configure the network\" and put "
 "DNS 1.1.1.1 8.8.8.8."
@@ -666,15 +678,15 @@ msgstr ""
 "Entènèt mache men DNS pa mache. Chwazi \"Konfigire rezo a\" epi mete DNS "
 "1.1.1.1 8.8.8.8."
 
-#: src/helper.py:651
+#: src/helper.py:654
 msgid "Websites open"
 msgstr "Sit entènèt yo louvri"
 
-#: src/helper.py:651
+#: src/helper.py:654
 msgid "Websites do not open"
 msgstr "Sit entènèt yo pa louvri"
 
-#: src/helper.py:652
+#: src/helper.py:655
 msgid ""
 "Websites do not open. There may be a proxy, a captive portal (login page), "
 "or a wrong date and time."
@@ -682,19 +694,19 @@ msgstr ""
 "Sit yo pa louvri. Petèt gen yon proxy, yon paj koneksyon (portail), oswa dat "
 "ak lè a pa bon."
 
-#: src/helper.py:653
+#: src/helper.py:656
 msgid "Everything works. Internet is OK."
 msgstr "Tout bagay mache. Entènèt la bon."
 
-#: src/helper.py:659
+#: src/helper.py:662
 msgid "Testing speed (25 MB)..."
 msgstr "M ap teste vitès la (25 Mo)..."
 
-#: src/helper.py:666
+#: src/helper.py:669
 msgid "The test failed. Check your Internet."
 msgstr "Tès la pa mache. Gade si gen entènèt."
 
-#: src/helper.py:668
+#: src/helper.py:671
 #, python-brace-format
 msgid ""
 "Download speed: {mbps} Mbit/s\n"
@@ -703,42 +715,110 @@ msgstr ""
 "Vitès telechajman : {mbps} Mbit/s\n"
 "Ping : {ping} ms"
 
-#: src/helper.py:680
+#: src/helper.py:683
 msgid "Image path (e.g. ~/Pictures/bg.jpg):"
 msgstr "Chemen imaj la (egzanp ~/Images/fon.jpg) :"
 
-#: src/helper.py:711
+#: src/helper.py:714
 msgid "Wallpaper changed."
 msgstr "Fon ekran an chanje."
 
-#: src/helper.py:720
+#: src/helper.py:723
 #, python-brace-format
 msgid "Enter a number between {lo} and {hi}."
 msgstr "Mete yon chif ant {lo} ak {hi}."
 
-#: src/helper.py:734
+#: src/helper.py:737
 msgid "Volume (0 to 100):"
 msgstr "Volim (0 a 100) :"
 
-#: src/helper.py:743
+#: src/helper.py:746
 #, python-brace-format
 msgid "Volume: {v}%"
 msgstr "Volim : {v}%"
 
-#: src/helper.py:749
+#: src/helper.py:777
+msgid "Sound:"
+msgstr "Son:"
+
+#: src/helper.py:777
+msgid "Repair automatically"
+msgstr "Repare otomatikman"
+
+#: src/helper.py:777
+msgid "Choose the speaker / headphones"
+msgstr "Chwazi opalè / kas la"
+
+#: src/helper.py:778
+msgid "Choose the microphone"
+msgstr "Chwazi mikwo a"
+
+#: src/helper.py:778
+msgid "Play a test sound"
+msgstr "Jwe yon son tès"
+
+#: src/helper.py:780
+msgid "Restarting the sound system..."
+msgstr "M ap rekòmanse sistèm son an..."
+
+#: src/helper.py:791 src/helper.py:807
+msgid "No sound card found."
+msgstr "Pa jwenn okenn kat son."
+
+#: src/helper.py:793
+msgid ""
+"The sound card needs firmware: choose \"Missing drivers and firmware\" "
+"(package firmware-sof-signed)."
+msgstr ""
+"Kat son an bezwen firmware: chwazi \"Pilòt ak firmware ki manke\" (pake "
+"firmware-sof-signed)."
+
+#: src/helper.py:802
+#, python-brace-format
+msgid ""
+"Sound restarted and unmuted.\n"
+"Sound goes to: {d}\n"
+"If you still hear nothing, choose \"Choose the speaker / headphones\"."
+msgstr ""
+"Son an rekòmanse e li pa koupe ankò.\n"
+"Son an ap soti nan: {d}\n"
+"Si w toujou pa tande anyen, chwazi \"Chwazi opalè / kas la\"."
+
+#: src/helper.py:809
+msgid "Where should the sound go?"
+msgstr "Ki kote son an dwe soti?"
+
+#: src/helper.py:809
+msgid "Which microphone?"
+msgstr "Ki mikwo?"
+
+#: src/helper.py:814 src/helper.py:1278 src/helper.py:1916 src/helper.py:1920
+msgid "Done."
+msgstr "Fini."
+
+#: src/helper.py:826
+msgid "No test sound found."
+msgstr "Pa jwenn son tès."
+
+#: src/helper.py:827
+msgid ""
+"Did you hear a sound? If not, choose \"Choose the speaker / headphones\"."
+msgstr "Èske w tande yon son? Si non, chwazi \"Chwazi opalè / kas la\"."
+
+#: src/helper.py:833
 msgid "Brightness (5 to 100):"
 msgstr "Limyè ekran (5 a 100) :"
 
-#: src/helper.py:757
+#: src/helper.py:841
 msgid "No brightness control found."
 msgstr "M pa jwenn kontwòl limyè ekran an."
 
-#: src/helper.py:760
+#: src/helper.py:844
 #, python-brace-format
 msgid "Brightness: {v}%"
 msgstr "Limyè : {v}%"
 
-#: src/helper.py:778
+#: src/helper.py:862
 #, python-brace-format
 msgid ""
 "Screenshot saved:\n"
@@ -747,156 +827,233 @@ msgstr ""
 "Foto ekran an anrejistre :\n"
 "{f}"
 
-#: src/helper.py:786
+#: src/helper.py:870
 msgid "Sleep after how many idle minutes? (0 = never)"
 msgstr ""
 "Apre konbyen minit san itilizasyon pou machin nan al an veye ? (0 = janm)"
 
-#: src/helper.py:811 src/helper.py:838
+#: src/helper.py:895 src/helper.py:922
 #, python-brace-format
 msgid "This desktop ({de}) is not supported yet."
 msgstr "Biwo sa a ({de}) poko sipòte pou sa."
 
-#: src/helper.py:812
+#: src/helper.py:896
 msgid "Sleep disabled."
 msgstr "Mod veye dezaktive."
 
-#: src/helper.py:812
+#: src/helper.py:896
 #, python-brace-format
 msgid "The computer will sleep after {m} idle minutes."
 msgstr "Machin nan ap al an veye apre {m} minit san itilizasyon."
 
-#: src/helper.py:820
+#: src/helper.py:904
 msgid "Which mode?"
 msgstr "Ki mod ?"
 
-#: src/helper.py:820
+#: src/helper.py:904
 msgid "Dark"
 msgstr "Nwa"
 
-#: src/helper.py:820
+#: src/helper.py:904
 msgid "Light"
 msgstr "Klè"
 
-#: src/helper.py:839
+#: src/helper.py:923
 msgid "Theme changed."
 msgstr "Tèm nan chanje."
 
-#: src/helper.py:847
+#: src/helper.py:931
 msgid "Which keyboard?"
 msgstr "Ki klavye ?"
 
-#: src/helper.py:850
+#: src/helper.py:934
 msgid "Other (type the code)"
 msgstr "Yon lòt (tape kòd la)"
 
-#: src/helper.py:852
+#: src/helper.py:936
 msgid "Keyboard code (e.g. de, it, pt):"
 msgstr "Kòd klavye a (egzanp : de, it, pt) :"
 
-#: src/helper.py:866
+#: src/helper.py:950
 #, python-brace-format
 msgid "Keyboard: {lay}"
 msgstr "Klavye a : {lay}"
 
-#: src/helper.py:886
+#: src/helper.py:970
 msgid "Everything is already up to date."
 msgstr "Tout bagay deja ajou."
 
-#: src/helper.py:887
+#: src/helper.py:971
 #, python-brace-format
 msgid "{n} packages can be upgraded. Do it now?"
 msgstr "Gen {n} pake ki ka mete ajou. Fè l kounye a ?"
 
-#: src/helper.py:888
+#: src/helper.py:973
 msgid "Upgrade finished."
 msgstr "Mizajou fini."
 
-#: src/helper.py:899
+#: src/helper.py:984
 msgid ""
 "Another program is installing right now. Wait for it to finish, then try "
 "again:"
 msgstr ""
 "Gen yon lòt pwogram k ap enstale kounye a. Tann li fini, epi eseye ankò:"
 
-#: src/helper.py:901
+#: src/helper.py:986
 msgid "Finish interrupted installs"
 msgstr "Fini enstalasyon ki te koupe"
 
-#: src/helper.py:902
+#: src/helper.py:987
 msgid "Repair missing dependencies"
 msgstr "Repare depandans ki manke"
 
-#: src/helper.py:903
+#: src/helper.py:988
 msgid "Reload the package lists"
 msgstr "Rechaje lis pake yo"
 
-#: src/helper.py:904
+#: src/helper.py:989
 msgid "Check everything"
 msgstr "Tcheke tout bagay"
 
-#: src/helper.py:908
+#: src/helper.py:993
 msgid "apt is repaired."
 msgstr "apt repare."
 
-#: src/helper.py:908
+#: src/helper.py:993
 msgid "These steps still have errors (read the messages above):"
 msgstr "Etap sa yo toujou gen erè (li mesaj ki anwo yo):"
 
-#: src/helper.py:918 src/helper.py:925
+#: src/helper.py:1011
+msgid "System snapshots need Timeshift. Install it?"
+msgstr "Foto sistèm yo bezwen Timeshift. Enstale l?"
+
+#: src/helper.py:1019
+msgid "Taking a snapshot of the system..."
+msgstr "M ap pran yon foto sistèm nan..."
+
+#: src/helper.py:1028
+msgid "before update"
+msgstr "avan mizajou"
+
+#: src/helper.py:1041
+msgid "System snapshots:"
+msgstr "Foto sistèm:"
+
+#: src/helper.py:1042
+msgid "Take a snapshot now"
+msgstr "Pran yon foto kounye a"
+
+#: src/helper.py:1042
+msgid "Show snapshots"
+msgstr "Montre foto yo"
+
+#: src/helper.py:1042
+msgid "Go back to a snapshot"
+msgstr "Retounen nan yon foto"
+
+#: src/helper.py:1043
+msgid "Delete a snapshot"
+msgstr "Efase yon foto"
+
+#: src/helper.py:1044 src/helper.py:1053
+msgid "Snapshot before each update: on"
+msgstr "Foto avan chak mizajou: limen"
+
+#: src/helper.py:1044 src/helper.py:1053
+msgid "Snapshot before each update: off"
+msgstr "Foto avan chak mizajou: etenn"
+
+#: src/helper.py:1046
+msgid "A short note for this snapshot:"
+msgstr "Yon ti nòt pou foto sa a:"
+
+#: src/helper.py:1046
+msgid "manual"
+msgstr "manyèl"
+
+#: src/helper.py:1048
+msgid "Snapshot taken."
+msgstr "Foto a pran."
+
+#: src/helper.py:1056
+msgid "No snapshot yet."
+msgstr "Pa gen okenn foto ankò."
+
+#: src/helper.py:1059
+msgid "Which snapshot?"
+msgstr "Ki foto?"
+
+#: src/helper.py:1063
+msgid "Snapshot deleted."
+msgstr "Foto a efase."
+
+#: src/helper.py:1065
+#, python-brace-format
+msgid ""
+"The system will go back to {n}. Your personal files (/home) are not touched. "
+"The computer must restart after. Continue?"
+msgstr ""
+"Sistèm nan pral retounen nan {n}. Fichye pèsonèl ou yo (/home) pa p touche. "
+"Fò òdinatè a rekòmanse apre. Kontinye?"
+
+#: src/helper.py:1069
+msgid "Done. Restart now?"
+msgstr "Fini. Rekòmanse kounye a?"
+
+#: src/helper.py:1078 src/helper.py:1085
 msgid "Automatic updates are on."
 msgstr "Mizajou otomatik yo limen."
 
-#: src/helper.py:918 src/helper.py:928
+#: src/helper.py:1078 src/helper.py:1088
 msgid "Automatic updates are off."
 msgstr "Mizajou otomatik yo etenn."
 
-#: src/helper.py:919
+#: src/helper.py:1079
 msgid "Turn on (security updates every day)"
 msgstr "Limen (mizajou sekirite chak jou)"
 
-#: src/helper.py:919
+#: src/helper.py:1079
 msgid "Turn off"
 msgstr "Etenn"
 
-#: src/helper.py:934
+#: src/helper.py:1094
 msgid "Which program do you want to install?"
 msgstr "Ki pwogram ou vle enstale ?"
 
-#: src/helper.py:943
+#: src/helper.py:1103
 #, python-brace-format
 msgid "\"{p}\" is not in apt, searching Flatpak..."
 msgstr "« {p} » pa nan apt, m ap chèche nan Flatpak..."
 
-#: src/helper.py:947
+#: src/helper.py:1107
 #, python-brace-format
 msgid "Flatpak results for \"{p}\":"
 msgstr "Rezilta Flatpak pou « {p} » :"
 
-#: src/helper.py:953
+#: src/helper.py:1113
 #, python-brace-format
 msgid "\"{p}\" doesn't exist as is. Maybe one of these:"
 msgstr "« {p} » pa egziste egzakteman. Petèt se youn nan sa yo :"
 
-#: src/helper.py:957 src/helper.py:974
+#: src/helper.py:1117 src/helper.py:1134
 #, python-brace-format
 msgid "Program \"{p}\" not found."
 msgstr "M pa jwenn pwogram « {p} »."
 
-#: src/helper.py:963
+#: src/helper.py:1123
 msgid "Which program do you want to remove?"
 msgstr "Ki pwogram ou vle retire ?"
 
-#: src/helper.py:964
+#: src/helper.py:1124
 #, python-brace-format
 msgid "Really remove: {p}?"
 msgstr "Ou sèten ou vle retire : {p} ?"
 
-#: src/helper.py:971
+#: src/helper.py:1131
 msgid "What are you looking for?"
 msgstr "Kisa w ap chèche ?"
 
-#: src/helper.py:1034
+#: src/helper.py:1194
 msgid ""
 "Flathub is ready. Use \"Install a program\" to find apps. Log out and back "
 "in to see them in the menu."
@@ -904,163 +1061,159 @@ msgstr ""
 "Flathub pare. Sèvi ak \"Enstale yon pwogram\" pou jwenn aplikasyon. "
 "Dekonekte epi rekonekte pou w wè yo nan meni an."
 
-#: src/helper.py:1044 src/helper.py:1106
+#: src/helper.py:1204 src/helper.py:1266
 msgid "Which app, file or website? (e.g. firefox, calculator)"
 msgstr "Ki aplikasyon, fichye oswa sit ? (egzanp : firefox, kalkilatris)"
 
-#: src/helper.py:1059 src/helper.py:1109
+#: src/helper.py:1219 src/helper.py:1269
 #, python-brace-format
 msgid "No app \"{q}\" found."
 msgstr "M pa jwenn okenn aplikasyon « {q} »."
 
-#: src/helper.py:1069
+#: src/helper.py:1229
 msgid "Several apps found:"
 msgstr "Plizyè aplikasyon jwenn :"
 
-#: src/helper.py:1073
+#: src/helper.py:1233
 #, python-brace-format
 msgid "Opening {app}..."
 msgstr "M ap ouvri {app}..."
 
-#: src/helper.py:1082 src/helper.py:1092
+#: src/helper.py:1242 src/helper.py:1252
 #, python-brace-format
 msgid "\"{p}\" closed."
 msgstr "« {p} » fèmen."
 
-#: src/helper.py:1082
+#: src/helper.py:1242
 #, python-brace-format
 msgid "\"{p}\" was not running."
 msgstr "« {p} » pa t ap mache."
 
-#: src/helper.py:1087
+#: src/helper.py:1247
 msgid "Which program to close? (biggest memory users first)"
 msgstr "Ki pwogram pou fèmen ? (sa k pran plis memwa an premye)"
 
-#: src/helper.py:1102
+#: src/helper.py:1262
 msgid "Startup applications:"
 msgstr "Aplikasyon ki lanse lè machin nan limen :"
 
-#: src/helper.py:1102
+#: src/helper.py:1262
 msgid "Add an app"
 msgstr "Ajoute yon aplikasyon"
 
-#: src/helper.py:1102 src/helper.py:1115
+#: src/helper.py:1262 src/helper.py:1275
 msgid "Remove an app"
 msgstr "Retire yon aplikasyon"
 
-#: src/helper.py:1102
+#: src/helper.py:1262
 msgid "Show the list"
 msgstr "Wè lis la"
 
-#: src/helper.py:1111
+#: src/helper.py:1271
 #, python-brace-format
 msgid "{app} will start at login."
 msgstr "{app} ap lanse lè machin nan limen."
 
-#: src/helper.py:1114 src/helper.py:1120
+#: src/helper.py:1274 src/helper.py:1280
 msgid "The list is empty."
 msgstr "Lis la vid."
 
-#: src/helper.py:1118 src/helper.py:1755 src/helper.py:1759
-msgid "Done."
-msgstr "Fini."
-
-#: src/helper.py:1135
+#: src/helper.py:1295
 msgid "No USB drive or external disk."
 msgstr "Pa gen okenn kle USB oswa disk deyò."
 
-#: src/helper.py:1139
+#: src/helper.py:1299
 msgid "not mounted"
 msgstr "pa monte"
 
-#: src/helper.py:1142
+#: src/helper.py:1302
 msgid "Choose the disk to eject:"
 msgstr "Chwazi disk pou ejekte :"
 
-#: src/helper.py:1148
+#: src/helper.py:1308
 #, python-brace-format
 msgid "Can't unmount {p}. Close open files on it."
 msgstr "Pa ka demonte {p}. Fèmen fichye ki ouvri ladan l."
 
-#: src/helper.py:1150
+#: src/helper.py:1310
 msgid "You can remove the disk now."
 msgstr "Ou ka retire disk la kounye a."
 
-#: src/helper.py:1157
+#: src/helper.py:1317
 #, python-brace-format
 msgid "Searching in {d}..."
 msgstr "M ap chèche nan {d}..."
 
-#: src/helper.py:1170
+#: src/helper.py:1330
 #, python-brace-format
 msgid "20 biggest files in {d}:"
 msgstr "20 pi gwo fichye nan {d} :"
 
-#: src/helper.py:1184
+#: src/helper.py:1344
 msgid "No disk found."
 msgstr "Pa jwenn okenn disk."
 
-#: src/helper.py:1185
+#: src/helper.py:1345
 msgid "Reading disk health..."
 msgstr "M ap li sante disk yo..."
 
-#: src/helper.py:1193
+#: src/helper.py:1353
 msgid "cannot read health (USB box or unsupported disk)"
 msgstr "pa ka li sante l (bwat USB oswa disk ki pa sipòte)"
 
-#: src/helper.py:1201
+#: src/helper.py:1361
 #, python-brace-format
 msgid "{h} hours of use"
 msgstr "{h} èdtan travay"
 
-#: src/helper.py:1206
+#: src/helper.py:1366
 msgid "too hot"
 msgstr "twò cho"
 
-#: src/helper.py:1210
+#: src/helper.py:1370
 #, python-brace-format
 msgid "{p}% worn"
 msgstr "{p}% ize"
 
-#: src/helper.py:1212
+#: src/helper.py:1372
 msgid "almost worn out"
 msgstr "prèske fin ize"
 
-#: src/helper.py:1214
+#: src/helper.py:1374
 #, python-brace-format
 msgid "{n} read errors"
 msgstr "{n} erè lekti"
 
-#: src/helper.py:1218
+#: src/helper.py:1378
 #, python-brace-format
 msgid "{n} bad sectors ({attr})"
 msgstr "{n} move sektè ({attr})"
 
-#: src/helper.py:1222
+#: src/helper.py:1382
 msgid "FAILING: copy your files elsewhere now!"
 msgstr "LAP MOURI: kopye fichye ou yo yon lòt kote kounye a!"
 
-#: src/helper.py:1224
+#: src/helper.py:1384
 msgid "Watch it, make backups"
 msgstr "Veye l, fè sovgad"
 
-#: src/helper.py:1226
+#: src/helper.py:1386
 msgid "Good"
 msgstr "Bon"
 
-#: src/helper.py:1234
+#: src/helper.py:1394
 msgid "Which folder to back up?"
 msgstr "Ki dosye pou sove ?"
 
-#: src/helper.py:1241
+#: src/helper.py:1401
 msgid "Where to put the backup? (e.g. a USB drive)"
 msgstr "Ki kote pou mete sovgad la ? (egzanp yon kle USB)"
 
-#: src/helper.py:1248
+#: src/helper.py:1408
 msgid "Backing up..."
 msgstr "M ap fè sovgad la..."
 
-#: src/helper.py:1251
+#: src/helper.py:1411
 #, python-brace-format
 msgid ""
 "Backup finished:\n"
@@ -1069,11 +1222,11 @@ msgstr ""
 "Sovgad la fini :\n"
 "{f} ({size})"
 
-#: src/helper.py:1282 src/helper.py:1306 src/helper.py:1497 src/helper.py:1683
+#: src/helper.py:1442 src/helper.py:1466 src/helper.py:1657 src/helper.py:1843
 msgid "Managed by helper"
 msgstr "Jere pa helper"
 
-#: src/helper.py:1289
+#: src/helper.py:1449
 #, python-brace-format
 msgid ""
 "Invalid Samba setting, nothing was changed:\n"
@@ -1082,11 +1235,11 @@ msgstr ""
 "Paramèt Samba sa a pa bon, anyen pa chanje:\n"
 "{err}"
 
-#: src/helper.py:1299
+#: src/helper.py:1459
 msgid "To share folders, Samba must be installed. Install it?"
 msgstr "Pou pataje dosye, fò Samba enstale. Enstale l?"
 
-#: src/helper.py:1315
+#: src/helper.py:1475
 #, python-brace-format
 msgid ""
 "On Windows, type in the address bar: {win}\n"
@@ -1095,174 +1248,174 @@ msgstr ""
 "Sou Windows, tape nan ba adrès la: {win}\n"
 "Sou Linux, Mac oswa Android: {smb}"
 
-#: src/helper.py:1323
+#: src/helper.py:1483
 msgid "Share a folder:"
 msgstr "Pataje yon dosye:"
 
-#: src/helper.py:1324
+#: src/helper.py:1484
 msgid "Share a folder"
 msgstr "Pataje yon dosye"
 
-#: src/helper.py:1324
+#: src/helper.py:1484
 msgid "Stop sharing a folder"
 msgstr "Sispann pataje yon dosye"
 
-#: src/helper.py:1325
+#: src/helper.py:1485
 msgid "Shared folders"
 msgstr "Dosye ki pataje yo"
 
-#: src/helper.py:1325
+#: src/helper.py:1485
 msgid "Set the password for shared folders"
 msgstr "Mete modpas pou dosye pataje yo"
 
-#: src/helper.py:1331
+#: src/helper.py:1491
 msgid "Which folder to share?"
 msgstr "Ki dosye pou m pataje?"
 
-#: src/helper.py:1338
+#: src/helper.py:1498
 msgid "Name seen on the network:"
 msgstr "Non moun ap wè sou rezo a:"
 
-#: src/helper.py:1342
+#: src/helper.py:1502
 msgid "Who can open it?"
 msgstr "Kiyès ki ka louvri l?"
 
-#: src/helper.py:1342
+#: src/helper.py:1502
 msgid "Everyone on the network (no password)"
 msgstr "Tout moun sou rezo a (san modpas)"
 
-#: src/helper.py:1343
+#: src/helper.py:1503
 msgid "Only with my password"
 msgstr "Sèlman ak modpas mwen"
 
-#: src/helper.py:1344
+#: src/helper.py:1504
 msgid "What can they do?"
 msgstr "Kisa yo ka fè?"
 
-#: src/helper.py:1344
+#: src/helper.py:1504
 msgid "Read only"
 msgstr "Li sèlman"
 
-#: src/helper.py:1344
+#: src/helper.py:1504
 msgid "Read and write"
 msgstr "Li epi ekri"
 
-#: src/helper.py:1356
+#: src/helper.py:1516
 #, python-brace-format
 msgid "Folder {d} is shared as \"{name}\"."
 msgstr "Dosye {d} la pataje sou non \"{name}\"."
 
-#: src/helper.py:1359
+#: src/helper.py:1519
 msgid "First choose \"Set the password for shared folders\"."
 msgstr "Chwazi \"Mete modpas pou dosye pataje yo\" anvan."
 
-#: src/helper.py:1361
+#: src/helper.py:1521
 #, python-brace-format
 msgid "User: {u}"
 msgstr "Itilizatè: {u}"
 
-#: src/helper.py:1365 src/helper.py:1372
+#: src/helper.py:1525 src/helper.py:1532
 msgid "No folder is shared."
 msgstr "Pa gen okenn dosye ki pataje."
 
-#: src/helper.py:1366
+#: src/helper.py:1526
 msgid "Stop sharing which folder?"
 msgstr "Ki dosye pou m sispann pataje?"
 
-#: src/helper.py:1369
+#: src/helper.py:1529
 #, python-brace-format
 msgid "\"{name}\" is no longer shared."
 msgstr "\"{name}\" pa pataje ankò."
 
-#: src/helper.py:1376
+#: src/helper.py:1536
 msgid "no password"
 msgstr "san modpas"
 
-#: src/helper.py:1376
+#: src/helper.py:1536
 msgid "with password"
 msgstr "ak modpas"
 
-#: src/helper.py:1377
+#: src/helper.py:1537
 msgid "read only"
 msgstr "li sèlman"
 
-#: src/helper.py:1377
+#: src/helper.py:1537
 msgid "read and write"
 msgstr "li epi ekri"
 
-#: src/helper.py:1380
+#: src/helper.py:1540
 #, python-brace-format
 msgid "New password for shared folders (user {u}):"
 msgstr "Nouvo modpas pou dosye pataje yo (itilizatè {u}):"
 
-#: src/helper.py:1383
+#: src/helper.py:1543
 msgid "Type it again:"
 msgstr "Tape l ankò:"
 
-#: src/helper.py:1384
+#: src/helper.py:1544
 msgid "The two passwords are not the same."
 msgstr "De modpas yo pa menm."
 
-#: src/helper.py:1386
+#: src/helper.py:1546
 #, python-brace-format
 msgid "Password saved. User: {u}"
 msgstr "Modpas la anrejistre. Itilizatè: {u}"
 
-#: src/helper.py:1399
+#: src/helper.py:1559
 #, python-brace-format
 msgid "Cleanup done. Space freed: {mb} MB."
 msgstr "Netwayaj fini. Espas ou jwenn : {mb} Mo."
 
-#: src/helper.py:1422
+#: src/helper.py:1582
 #, python-brace-format
 msgid "Computer: {v}"
 msgstr "Machin : {v}"
 
-#: src/helper.py:1423
+#: src/helper.py:1583
 #, python-brace-format
 msgid "System: {v}"
 msgstr "Sistèm : {v}"
 
-#: src/helper.py:1424
+#: src/helper.py:1584
 #, python-brace-format
 msgid "Kernel: {v}"
 msgstr "Nwayo : {v}"
 
-#: src/helper.py:1425
+#: src/helper.py:1585
 #, python-brace-format
 msgid "Desktop: {v}"
 msgstr "Biwo : {v}"
 
-#: src/helper.py:1426
+#: src/helper.py:1586
 #, python-brace-format
 msgid "CPU: {v}"
 msgstr "Pwosesè : {v}"
 
-#: src/helper.py:1427
+#: src/helper.py:1587
 #, python-brace-format
 msgid "Memory: {used} GiB used of {tot} GiB"
 msgstr "Memwa : {used} Gio itilize sou {tot} Gio"
 
-#: src/helper.py:1428
+#: src/helper.py:1588
 #, python-brace-format
 msgid "Disk: {used} GB used of {tot} GB ({free} GB free)"
 msgstr "Disk : {used} Go itilize sou {tot} Go ({free} Go lib)"
 
-#: src/helper.py:1429
+#: src/helper.py:1589
 #, python-brace-format
 msgid "Battery: {v}"
 msgstr "Batri : {v}"
 
-#: src/helper.py:1430 src/fenet.py:504
+#: src/helper.py:1590 src/fenet.py:504
 #, python-brace-format
 msgid "Up for: {h} h {m} min"
 msgstr "Limen depi : {h} è {m} min"
 
-#: src/helper.py:1438
+#: src/helper.py:1598
 msgid "This computer has no battery."
 msgstr "Machin sa a pa gen batri."
 
-#: src/helper.py:1443
+#: src/helper.py:1603
 #, python-brace-format
 msgid ""
 "Charge: {pct}%\n"
@@ -1273,203 +1426,203 @@ msgstr ""
 "Eta : {st}\n"
 "Sante batri : {health}"
 
-#: src/helper.py:1471
+#: src/helper.py:1631
 #, no-python-format, python-brace-format
 msgid "Memory: {used} MB used of {tot} MB ({p}%)"
 msgstr "Memwa: {used} MB sèvi sou {tot} MB ({p}%)"
 
-#: src/helper.py:1472
+#: src/helper.py:1632
 #, python-brace-format
 msgid "Swap: {used} MB used of {tot} MB"
 msgstr "Swap: {used} MB sèvi sou {tot} MB"
 
-#: src/helper.py:1473
+#: src/helper.py:1633
 #, python-brace-format
 msgid "Processor load: {l} (for {n} cores)"
 msgstr "Chaj pwosesè a: {l} (pou {n} kè)"
 
-#: src/helper.py:1474
+#: src/helper.py:1634
 msgid "Using the most memory:"
 msgstr "Sa k pran plis memwa:"
 
-#: src/helper.py:1474
+#: src/helper.py:1634
 msgid "Using the most processor:"
 msgstr "Sa k pran plis pwosesè:"
 
-#: src/helper.py:1482
+#: src/helper.py:1642
 msgid ""
 "Memory is almost full. Close programs, or turn on zram in \"Swap and zram\"."
 msgstr ""
 "Memwa a prèske plen. Fèmen kèk pwogram, oswa limen zram nan \"Swap ak zram\"."
 
-#: src/helper.py:1491
+#: src/helper.py:1651
 msgid "Swap now:"
 msgstr "Swap kounye a:"
 
-#: src/helper.py:1491
+#: src/helper.py:1651
 msgid "none"
 msgstr "okenn"
 
-#: src/helper.py:1492
+#: src/helper.py:1652
 msgid "Turn on zram (compressed memory, recommended)"
 msgstr "Limen zram (memwa konprese, pi bon chwa)"
 
-#: src/helper.py:1492
+#: src/helper.py:1652
 msgid "Turn off zram"
 msgstr "Etenn zram"
 
-#: src/helper.py:1493
+#: src/helper.py:1653
 msgid "Create a swap file"
 msgstr "Kreye yon fichye swap"
 
-#: src/helper.py:1493
+#: src/helper.py:1653
 msgid "Remove the swap file"
 msgstr "Retire fichye swap la"
 
-#: src/helper.py:1499
+#: src/helper.py:1659
 msgid "zram is on."
 msgstr "zram limen."
 
-#: src/helper.py:1501
+#: src/helper.py:1661
 msgid "zram is off."
 msgstr "zram etenn."
 
-#: src/helper.py:1504
+#: src/helper.py:1664
 #, python-brace-format
 msgid "There is already a swap file: {f}"
 msgstr "Gen yon fichye swap deja: {f}"
 
-#: src/helper.py:1505
+#: src/helper.py:1665
 msgid "Size of the swap file in GB:"
 msgstr "Gwosè fichye swap la an GB:"
 
-#: src/helper.py:1508
+#: src/helper.py:1668
 msgid "Creating the swap file..."
 msgstr "M ap kreye fichye swap la..."
 
-#: src/helper.py:1519
+#: src/helper.py:1679
 #, python-brace-format
 msgid "Swap file of {g} GB is on."
 msgstr "Fichye swap {g} GB la limen."
 
-#: src/helper.py:1522
+#: src/helper.py:1682
 msgid "There is no /swapfile."
 msgstr "Pa gen /swapfile."
 
-#: src/helper.py:1522
+#: src/helper.py:1682
 #, python-brace-format
 msgid "Other swap files were not made by helper: {f}"
 msgstr "Lòt fichye swap yo pa t fèt ak helper: {f}"
 
-#: src/helper.py:1525
+#: src/helper.py:1685
 msgid "Swap file removed."
 msgstr "Fichye swap la retire."
 
-#: src/helper.py:1533
+#: src/helper.py:1693
 msgid "Type a service name..."
 msgstr "Tape non yon sèvis..."
 
-#: src/helper.py:1534
+#: src/helper.py:1694
 msgid "Running services (choose one):"
 msgstr "Sèvis k ap mache (chwazi youn):"
 
-#: src/helper.py:1536
+#: src/helper.py:1696
 msgid "Service name (e.g. apache2, mariadb):"
 msgstr "Non sèvis la (egz. apache2, mariadb):"
 
-#: src/helper.py:1541
+#: src/helper.py:1701
 #, python-brace-format
 msgid "Service {s} not found."
 msgstr "Pa jwenn sèvis {s}."
 
-#: src/helper.py:1544 src/helper.py:1551
+#: src/helper.py:1704 src/helper.py:1711
 #, python-brace-format
 msgid "{s}: {state}, at startup: {boot}"
 msgstr "{s}: {state}, lè òdinatè a limen: {boot}"
 
-#: src/helper.py:1545
+#: src/helper.py:1705
 msgid "Start"
 msgstr "Limen"
 
-#: src/helper.py:1545
+#: src/helper.py:1705
 msgid "Stop"
 msgstr "Etenn"
 
-#: src/helper.py:1546
+#: src/helper.py:1706
 msgid "Start at boot"
 msgstr "Limen lè òdinatè a limen"
 
-#: src/helper.py:1546
+#: src/helper.py:1706
 msgid "Do not start at boot"
 msgstr "Pa limen lè òdinatè a limen"
 
-#: src/helper.py:1546
+#: src/helper.py:1706
 msgid "Show its log"
 msgstr "Montre jounal li"
 
-#: src/helper.py:1548
+#: src/helper.py:1708
 msgid "Nothing."
 msgstr "Anyen."
 
-#: src/helper.py:1559
+#: src/helper.py:1719
 msgid "The printing system (CUPS) is not installed. Install it?"
 msgstr "Sistèm enpresyon an (CUPS) pa enstale. Enstale l?"
 
-#: src/helper.py:1563
+#: src/helper.py:1723
 msgid "Printers:"
 msgstr "Enprimant:"
 
-#: src/helper.py:1563
+#: src/helper.py:1723
 msgid "Show printers"
 msgstr "Montre enprimant yo"
 
-#: src/helper.py:1563
+#: src/helper.py:1723
 msgid "Add a printer"
 msgstr "Ajoute yon enprimant"
 
-#: src/helper.py:1564
+#: src/helper.py:1724
 msgid "Print a test page"
 msgstr "Enprime yon paj tès"
 
-#: src/helper.py:1564
+#: src/helper.py:1724
 msgid "Cancel waiting prints"
 msgstr "Anile enpresyon k ap tann"
 
-#: src/helper.py:1567 src/helper.py:1582
+#: src/helper.py:1727 src/helper.py:1742
 msgid "No printer."
 msgstr "Pa gen enprimant."
 
-#: src/helper.py:1574
+#: src/helper.py:1734
 msgid "Install the printer settings tool?"
 msgstr "Enstale zouti pou regle enprimant yo?"
 
-#: src/helper.py:1579
+#: src/helper.py:1739
 msgid ""
 "Plug in or turn on the printer: most recent printers are added automatically."
 msgstr "Ploge oswa limen enprimant lan: pifò enprimant resan ajoute tou sèl."
 
-#: src/helper.py:1583
+#: src/helper.py:1743
 msgid "Which printer?"
 msgstr "Ki enprimant?"
 
-#: src/helper.py:1587
+#: src/helper.py:1747
 #, python-brace-format
 msgid "Test page sent to {p}."
 msgstr "Paj tès la ale nan {p}."
 
-#: src/helper.py:1589
+#: src/helper.py:1749
 msgid "Waiting prints canceled."
 msgstr "Enpresyon k t ap tann yo anile."
 
-#: src/helper.py:1597
+#: src/helper.py:1757
 msgid "Missing firmware:"
 msgstr "Firmware ki manke:"
 
-#: src/helper.py:1597
+#: src/helper.py:1757
 msgid "No missing firmware in the system log."
 msgstr "Jounal sistèm nan pa montre okenn firmware ki manke."
 
-#: src/helper.py:1600
+#: src/helper.py:1760
 msgid ""
 "NVIDIA card found without the NVIDIA driver (package nvidia-driver, needs "
 "the \"non-free\" section)."
@@ -1477,124 +1630,124 @@ msgstr ""
 "Gen yon kat NVIDIA san pilòt NVIDIA a (pake nvidia-driver, li bezwen seksyon "
 "\"non-free\" la)."
 
-#: src/helper.py:1603
+#: src/helper.py:1763
 msgid "Search and install the missing firmware now?"
 msgstr "Chèche epi enstale firmware ki manke yo kounye a?"
 
-#: src/helper.py:1607
+#: src/helper.py:1767
 msgid "Done. Restart the computer to use the new firmware."
 msgstr "Fini. Rekòmanse òdinatè a pou l sèvi ak nouvo firmware a."
 
-#: src/helper.py:1614
+#: src/helper.py:1774
 #, python-brace-format
 msgid "Now: {now} ({tz})"
 msgstr "Kounye a : {now} ({tz})"
 
-#: src/helper.py:1615
+#: src/helper.py:1775
 msgid "Use Haiti time"
 msgstr "Mete lè Ayiti"
 
-#: src/helper.py:1615
+#: src/helper.py:1775
 msgid "Choose another time zone"
 msgstr "Chwazi yon lòt zòn lè"
 
-#: src/helper.py:1615
+#: src/helper.py:1775
 msgid "Automatic time from Internet"
 msgstr "Mete lè otomatik sou entènèt"
 
-#: src/helper.py:1618 src/helper.py:1622
+#: src/helper.py:1778 src/helper.py:1782
 #, python-brace-format
 msgid "Time zone: {tz}"
 msgstr "Zòn lè : {tz}"
 
-#: src/helper.py:1620
+#: src/helper.py:1780
 msgid "Time zone (e.g. America/New_York):"
 msgstr "Zòn lè (egzanp America/New_York) :"
 
-#: src/helper.py:1624
+#: src/helper.py:1784
 msgid "Time now updates automatically."
 msgstr "Lè a ap mete tèt li ajou otomatikman."
 
-#: src/helper.py:1630
+#: src/helper.py:1790
 msgid "Users:"
 msgstr "Itilizatè :"
 
-#: src/helper.py:1630
+#: src/helper.py:1790
 msgid "Change my password"
 msgstr "Chanje modpas mwen"
 
-#: src/helper.py:1630
+#: src/helper.py:1790
 msgid "Create a user"
 msgstr "Kreye yon nouvo itilizatè"
 
-#: src/helper.py:1631
+#: src/helper.py:1791
 msgid "Give admin rights"
 msgstr "Bay yon itilizatè dwa administratè"
 
-#: src/helper.py:1631
+#: src/helper.py:1791
 msgid "List users"
 msgstr "Wè lis itilizatè yo"
 
-#: src/helper.py:1635
+#: src/helper.py:1795
 msgid "New user name (lowercase, no spaces):"
 msgstr "Non nouvo itilizatè a (lèt miniskil, san espas) :"
 
-#: src/helper.py:1639
+#: src/helper.py:1799
 msgid "Invalid name."
 msgstr "Non sa a pa bon."
 
-#: src/helper.py:1641
+#: src/helper.py:1801
 msgid "User name:"
 msgstr "Non itilizatè a :"
 
-#: src/helper.py:1642
+#: src/helper.py:1802
 #, python-brace-format
 msgid "Give {u} admin rights?"
 msgstr "Bay {u} dwa administratè ?"
 
-#: src/helper.py:1643
+#: src/helper.py:1803
 #, python-brace-format
 msgid "{u} is now an administrator."
 msgstr "{u} se administratè kounye a."
 
-#: src/helper.py:1653
+#: src/helper.py:1813
 msgid "Firewall:"
 msgstr "Pafe :"
 
-#: src/helper.py:1653
+#: src/helper.py:1813
 msgid "Turn firewall on"
 msgstr "Limen pafe a"
 
-#: src/helper.py:1653
+#: src/helper.py:1813
 msgid "Turn firewall off"
 msgstr "Etenn pafe a"
 
-#: src/helper.py:1653
+#: src/helper.py:1813
 msgid "Open a port"
 msgstr "Louvri yon pòt"
 
-#: src/helper.py:1653 src/helper.py:1717
+#: src/helper.py:1813 src/helper.py:1878
 msgid "Show status"
 msgstr "Wè eta a"
 
-#: src/helper.py:1655
+#: src/helper.py:1815
 msgid "Firewall is on."
 msgstr "Pafe a limen."
 
-#: src/helper.py:1657
+#: src/helper.py:1817
 msgid "Firewall is off."
 msgstr "Pafe a etenn."
 
-#: src/helper.py:1659
+#: src/helper.py:1819
 msgid "Which port? (e.g. 22, 80, 8080/tcp)"
 msgstr "Ki pòt ? (egzanp 22, 80, 8080/tcp)"
 
-#: src/helper.py:1661
+#: src/helper.py:1821
 #, python-brace-format
 msgid "Port {p} opened."
 msgstr "Pòt {p} louvri."
 
-#: src/helper.py:1694
+#: src/helper.py:1854
 #, python-brace-format
 msgid ""
 "Invalid SSH setting, nothing was changed:\n"
@@ -1603,51 +1756,51 @@ msgstr ""
 "Paramèt SSH sa a pa bon, anyen pa chanje:\n"
 "{err}"
 
-#: src/helper.py:1716
+#: src/helper.py:1877
 msgid "SSH:"
 msgstr "SSH :"
 
-#: src/helper.py:1717
+#: src/helper.py:1878
 msgid "Turn SSH on"
 msgstr "Limen SSH"
 
-#: src/helper.py:1717
+#: src/helper.py:1878
 msgid "Turn SSH off"
 msgstr "Etenn SSH"
 
-#: src/helper.py:1718
+#: src/helper.py:1879
 msgid "Change the SSH port"
 msgstr "Chanje pò SSH la"
 
-#: src/helper.py:1718
+#: src/helper.py:1879
 msgid "Allow / forbid password login"
 msgstr "Pèmèt / entèdi koneksyon ak modpas"
 
-#: src/helper.py:1719
+#: src/helper.py:1880
 msgid "Allow / forbid root login"
 msgstr "Pèmèt / entèdi koneksyon root"
 
-#: src/helper.py:1719
+#: src/helper.py:1880
 msgid "Add a public key (authorized_keys)"
 msgstr "Ajoute yon kle piblik (authorized_keys)"
 
-#: src/helper.py:1720
+#: src/helper.py:1881
 msgid "Create my own SSH key"
 msgstr "Kreye pwòp kle SSH mwen"
 
-#: src/helper.py:1720
+#: src/helper.py:1881
 msgid "Who is connected"
 msgstr "Ki moun ki konekte"
 
-#: src/helper.py:1721
+#: src/helper.py:1882
 msgid "Protect against attacks (fail2ban)"
 msgstr "Pwoteje kont atak (fail2ban)"
 
-#: src/helper.py:1723
+#: src/helper.py:1884
 msgid "The SSH server is not installed. Choose \"Turn SSH on\" first."
 msgstr "Sèvè SSH la pa enstale. Chwazi \"Limen SSH\" anvan."
 
-#: src/helper.py:1731
+#: src/helper.py:1892
 #, python-brace-format
 msgid ""
 "SSH is on. Connect with:\n"
@@ -1656,11 +1809,11 @@ msgstr ""
 "SSH limen. Konekte ak :\n"
 "{cmd}"
 
-#: src/helper.py:1733
+#: src/helper.py:1894
 msgid "SSH is off."
 msgstr "SSH etenn."
 
-#: src/helper.py:1736
+#: src/helper.py:1897
 #, python-brace-format
 msgid ""
 "SSH: {state}\n"
@@ -1675,104 +1828,123 @@ msgstr ""
 "Koneksyon root: {root}\n"
 "Koneksyon ak kle: {key}"
 
-#: src/helper.py:1742
+#: src/helper.py:1903
 msgid "New SSH port (1-65535):"
 msgstr "Nouvo pò SSH (1-65535):"
 
-#: src/helper.py:1748
+#: src/helper.py:1909
 #, python-brace-format
 msgid "SSH port is now {p}. Connect with: ssh -p {p} ..."
 msgstr "Pò SSH la se {p} kounye a. Konekte ak: ssh -p {p} ..."
 
-#: src/helper.py:1750
+#: src/helper.py:1911
 msgid "Password login:"
 msgstr "Koneksyon ak modpas:"
 
-#: src/helper.py:1750 src/helper.py:1757
+#: src/helper.py:1911 src/helper.py:1918
 msgid "Allow"
 msgstr "Pèmèt"
 
-#: src/helper.py:1750
+#: src/helper.py:1911
 msgid "Forbid (keys only)"
 msgstr "Entèdi (kle sèlman)"
 
-#: src/helper.py:1752
+#: src/helper.py:1913
 msgid ""
 "You have no key in ~/.ssh/authorized_keys. You could be locked out. Continue?"
 msgstr ""
 "Ou pa gen okenn kle nan ~/.ssh/authorized_keys. Ou ka pa ka antre ankò. "
 "Kontinye?"
 
-#: src/helper.py:1757
+#: src/helper.py:1918
 msgid "Root login:"
 msgstr "Koneksyon root:"
 
-#: src/helper.py:1757
+#: src/helper.py:1918
 msgid "Forbid"
 msgstr "Entèdi"
 
-#: src/helper.py:1757
+#: src/helper.py:1918
 msgid "With a key only"
 msgstr "Ak yon kle sèlman"
 
-#: src/helper.py:1761
+#: src/helper.py:1922
 msgid "Paste the public key (ssh-ed25519 ... or ssh-rsa ...):"
 msgstr "Kole kle piblik la (ssh-ed25519 ... oswa ssh-rsa ...):"
 
-#: src/helper.py:1765
+#: src/helper.py:1926
 msgid "This is not a valid public key."
 msgstr "Sa a se pa yon kle piblik ki bon."
 
-#: src/helper.py:1771
+#: src/helper.py:1932
 msgid "This key is already there."
 msgstr "Kle sa a la deja."
 
-#: src/helper.py:1776
+#: src/helper.py:1937
 msgid "Key added."
 msgstr "Kle a ajoute."
 
-#: src/helper.py:1782
+#: src/helper.py:1943
 msgid "Could not create the key."
 msgstr "Pa t ka kreye kle a."
 
-#: src/helper.py:1784
+#: src/helper.py:1945
 msgid "Your public key (give this one, never the other file):"
 msgstr "Kle piblik ou (bay sa a, pa janm bay lòt fichye a):"
 
-#: src/helper.py:1787
+#: src/helper.py:1948
 msgid "Nobody is connected by SSH."
 msgstr "Pèsonn pa konekte pa SSH."
 
-#: src/helper.py:1790
+#: src/helper.py:1951
 msgid ""
 "fail2ban blocks addresses that try wrong passwords too often. Install it?"
 msgstr "fail2ban bloke adrès ki eseye move modpas twòp fwa. Enstale l?"
 
-#: src/helper.py:1795
+#: src/helper.py:1956
 msgid "fail2ban is on."
 msgstr "fail2ban limen."
 
-#: src/helper.py:1801
+#: src/helper.py:1962
 msgid "Latest errors since boot:"
 msgstr "Dènye erè depi machin nan limen :"
 
-#: src/helper.py:1801
+#: src/helper.py:1962
 msgid "No errors."
 msgstr "Pa gen erè."
 
-#: src/helper.py:1806
+#: src/helper.py:1968
+msgid "Collecting information..."
+msgstr "M ap ranmase enfòmasyon..."
+
+#: src/helper.py:2012
+#, python-brace-format
+msgid ""
+"Report saved:\n"
+"{f}\n"
+"\n"
+"Send this file to the person helping you. It contains no password, but it "
+"shows your computer name, your local network and your installed hardware."
+msgstr ""
+"Rapò a anrejistre:\n"
+"{f}\n"
+"\n"
+"Voye fichye sa a bay moun k ap ede w la. Pa gen modpas ladan l, men li "
+"montre non òdinatè w, rezo lokal ou ak materyèl ki enstale yo."
+
+#: src/helper.py:2020
 msgid "Shut down now?"
 msgstr "Etenn machin nan kounye a ?"
 
-#: src/helper.py:1811
+#: src/helper.py:2025
 msgid "Restart now?"
 msgstr "Rekòmanse machin nan kounye a ?"
 
-#: src/helper.py:1825
+#: src/helper.py:2039
 msgid "Language: English."
 msgstr "Lang : Kreyòl ayisyen."
 
-#: src/helper.py:1833
+#: src/helper.py:2047
 #, python-brace-format
 msgid ""
 "helper {v}: a tool that makes everyday tasks easy on Debian.\n"
@@ -1781,7 +1953,7 @@ msgstr ""
 "helper {v} : zouti pou fè travay chak jou fasil sou Debian.\n"
 "Tape « helper » pou meni an, oswa :"
 
-#: src/helper.py:1841
+#: src/helper.py:2055
 msgid ""
 "You can also type freely: helper connect wifi, helper volume 50, helper "
 "firefox"
@@ -1789,21 +1961,21 @@ msgstr ""
 "Ou ka ekri fraz lib tou : helper konekte wifi, helper mete volim 50, helper "
 "firefox"
 
-#: src/helper.py:1847
+#: src/helper.py:2061
 #, python-brace-format
 msgid "Hello {user}! What do you want to do?"
 msgstr "Bonjou {user} ! Kisa ou vle fè ?"
 
-#: src/helper.py:1848
+#: src/helper.py:2062
 msgid "Quit"
 msgstr "Soti"
 
-#: src/helper.py:1941 src/fenet.py:550
+#: src/helper.py:2168 src/fenet.py:550
 #, python-brace-format
 msgid "I don't understand: \"{q}\""
 msgstr "M pa konprann : « {q} »"
 
-#: src/helper.py:1942
+#: src/helper.py:2169
 msgid "Type \"helper help\" to see what I can do."
 msgstr "Tape « helper ede » pou wè sa m konn fè."
 

@@ -290,6 +290,7 @@ LABELS = {
     "netcheck": N_('Find an Internet problem'),
     "wallpaper": N_('Change the wallpaper'),
     "volume": N_('Sound volume'),
+    "fixsound": N_('Repair the sound'),
     "brightness": N_('Screen brightness'),
     "screenshot": N_('Take a screenshot'),
     "sleep": N_('Sleep mode'),
@@ -297,6 +298,7 @@ LABELS = {
     "keyboard": N_('Keyboard layout'),
     "lock": N_('Lock the screen'),
     "update": N_('Update the system'),
+    "snapshot": N_('System snapshots (go back in time)'),
     "autoupdate": N_('Automatic updates'),
     "fixapt": N_('Repair apt (installs that are stuck)'),
     "install": N_('Install a program'),
@@ -325,6 +327,7 @@ LABELS = {
     "firewall": N_('Firewall'),
     "ssh": N_('SSH (remote access)'),
     "errors": N_('Show system errors'),
+    "report": N_('Report for a technician'),
     "poweroff": N_('Shut down'),
     "reboot": N_('Restart'),
     "language": N_('Lang / Langue / Language'),
@@ -743,6 +746,87 @@ def a_volume(args):
     ui.status(T('Volume: {v}%', v=v))
 
 
+def pa_list(kind):
+    """Opalè (sinks) oswa mikwo (sources): [(non, deskripsyon)]."""
+    try:
+        items = json.loads(out(["pactl", "-f", "json", "list", kind]) or "[]")
+    except ValueError:
+        return []
+    res = []
+    for it in items:
+        name = it.get("name", "")
+        if kind == "sources" and name.endswith(".monitor"):
+            continue
+        d = it.get("description") or ""
+        if not d or d == "(null)":
+            pr = it.get("properties", {})
+            d = pr.get("device.description") or pr.get("node.nick") or name
+        res.append((name, d))
+    return res
+
+
+@action("fixsound", "screen", ["reparesoun", "repareson", "fixsound"],
+        ["repare son", "reparer le son", "fix sound", "pa gen son", "son an pa mache", "son pa soti", "sound not working", "pas de son", "no sound", "son pa mache",
+         "le son ne marche pas", "mikwo", "micro", "microphone", "kas", "ecouteur", "headphones", "opale", "haut-parleur"])
+def a_fixsound(args):
+    if not has("pactl"):
+        if ui.yesno(T('Command "{cmd}" is not installed (package: {pkg}). Install it?', cmd="pactl", pkg="pulseaudio-utils")):
+            ok(["apt", "install", "-y", "pulseaudio-utils"], root=True, capture=False)
+        if not has("pactl"):
+            return
+    a = ui.menu(T('Sound:'), [("auto", T('Repair automatically')), ("out", T('Choose the speaker / headphones')),
+                              ("in", T('Choose the microphone')), ("test", T('Play a test sound'))])
+    if a == "auto":
+        ui.status(T('Restarting the sound system...'))
+        units = [u for u in ("pipewire", "pipewire-pulse", "wireplumber")
+                 if out(["systemctl", "--user", "is-enabled", u + ".service"]).strip() in ("enabled", "static", "alias")]
+        if units:
+            ok(["systemctl", "--user", "restart", *[u + ".service" for u in units]])
+        elif has("pulseaudio"):
+            ok(["pulseaudio", "-k"])
+        time.sleep(2)
+        sinks = pa_list("sinks")
+        real = [x for x in sinks if x[0] != "auto_null"]
+        if not real:
+            msg = T('No sound card found.')
+            if "sof" in out(["journalctl", "-k", "-b", "--no-pager", "-q", "-g", "sof|firmware"]).lower():
+                msg += "\n" + T('The sound card needs firmware: choose "Missing drivers and firmware" (package firmware-sof-signed).')
+            return ui.msg(msg)
+        ok(["pactl", "set-sink-mute", "@DEFAULT_SINK@", "0"])
+        ok(["pactl", "set-source-mute", "@DEFAULT_SOURCE@", "0"])
+        vol = re.search(r"(\d+)%", out(["pactl", "get-sink-volume", "@DEFAULT_SINK@"]))
+        if vol and int(vol.group(1)) < 20:
+            ok(["pactl", "set-sink-volume", "@DEFAULT_SINK@", "60%"])
+        cur = out(["pactl", "get-default-sink"]).strip()
+        name = next((d for n, d in sinks if n == cur), cur)
+        ui.msg(T('Sound restarted and unmuted.\nSound goes to: {d}\nIf you still hear nothing, choose "Choose the speaker / headphones".', d=name))
+    elif a in ("out", "in"):
+        kind = "sinks" if a == "out" else "sources"
+        items = [x for x in pa_list(kind) if x[0] != "auto_null"]
+        if not items:
+            return ui.msg(T('No sound card found.'))
+        cur = out(["pactl", "get-default-sink" if a == "out" else "get-default-source"]).strip()
+        n = ui.menu(T('Where should the sound go?') if a == "out" else T('Which microphone?'),
+                    [(nm, d + ("  ✔" if nm == cur else "")) for nm, d in items])
+        if n:
+            ok(["pactl", "set-default-sink" if a == "out" else "set-default-source", n])
+            ok(["pactl", "set-sink-mute" if a == "out" else "set-source-mute", n, "0"])
+            ui.msg(T('Done.'))
+    elif a == "test":
+        snd = next((f for f in ("/usr/share/sounds/freedesktop/stereo/complete.oga",
+                                "/usr/share/sounds/freedesktop/stereo/bell.oga",
+                                "/usr/share/sounds/alsa/Front_Center.wav") if os.path.exists(f)), "")
+        if snd and has("pw-play"):
+            run(["pw-play", snd])
+        elif snd and has("paplay"):
+            run(["paplay", snd])
+        elif has("speaker-test"):
+            run(["speaker-test", "-t", "wav", "-c", "2", "-l", "1"])
+        else:
+            return ui.msg(T('No test sound found.'))
+        ui.msg(T('Did you hear a sound? If not, choose "Choose the speaker / headphones".'))
+
+
 @action("brightness", "screen", ["limye", "luminosite", "brightness"],
         ["limye", "luminosite", "brightness", "klere", "eclairage"])
 def a_brightness(args):
@@ -885,6 +969,7 @@ def a_update(args):
     if n == 0:
         return ui.msg(T('Everything is already up to date.'))
     if ui.yesno(T('{n} packages can be upgraded. Do it now?', n=n)):
+        snap_before_update()
         ok(["apt", "full-upgrade", "-y"], root=True, capture=False) and ui.msg(T('Upgrade finished.'))
     if has("flatpak") and out(["flatpak", "list", "--app"]).strip():
         ok(["flatpak", "update", "-y"], capture=False)
@@ -909,6 +994,81 @@ def a_fixapt(args):
 
 
 AUTO_UPG = "/etc/apt/apt.conf.d/20auto-upgrades"
+
+
+def ts_list():
+    """Foto Timeshift yo: [(non, etikèt, kòmantè)], pi resan an dènye."""
+    res = []
+    for l in out(["timeshift", "--list", "--scripted"], root=True).splitlines():
+        m = re.match(r"\s*\d+\s+>\s+(\S+)\s+(\S*)\s*(.*)$", l)
+        if m:
+            res.append((m.group(1), m.group(2), m.group(3).strip()))
+    return res
+
+
+def ts_ready():
+    if not has("timeshift"):
+        if not ui.yesno(T('System snapshots need Timeshift. Install it?')):
+            return False
+        ok(["apt", "install", "-y", "timeshift"], root=True, capture=False)
+    return has("timeshift")
+
+
+def ts_create(comment):
+    btrfs = out(["findmnt", "-n", "-o", "FSTYPE", "/"]).strip() == "btrfs" and "subvol=/@" in out(["findmnt", "-n", "-o", "OPTIONS", "/"])
+    ui.status(T('Taking a snapshot of the system...'))
+    return ok(["timeshift", "--create", "--scripted", "--btrfs" if btrfs else "--rsync", "--comments", comment, "--tags", "O"],
+              root=True, capture=False)
+
+
+def snap_before_update():
+    """Rele pa a_update : foto otomatik anvan mizajou, kenbe 5 dènye yo."""
+    if not load_conf().get("snap_update") or not has("timeshift"):
+        return
+    ts_create("helper: " + T('before update'))
+    auto = sorted(x for x in ts_list() if x[2].startswith("helper: "))
+    for name, _, _ in auto[:-5]:
+        ok(["timeshift", "--delete", "--snapshot", name, "--scripted"], root=True)
+
+
+@action("snapshot", "apps", ["fotosistem", "snapshot", "instantane", "timeshift"],
+        ["foto sistem", "snapshot", "instantane", "timeshift", "retounen", "revenir en arriere", "go back", "restaurer le systeme",
+         "restore system", "mizajou kase", "mise a jour cassee"], term=True)
+def a_snapshot(args):
+    if not ts_ready():
+        return
+    c = load_conf()
+    a = ui.menu(T('System snapshots:'), [
+        ("new", T('Take a snapshot now')), ("list", T('Show snapshots')), ("restore", T('Go back to a snapshot')),
+        ("delete", T('Delete a snapshot')),
+        ("auto", T('Snapshot before each update: on') if c.get("snap_update") else T('Snapshot before each update: off'))])
+    if a == "new":
+        com = ui.ask(T('A short note for this snapshot:'), T('manual'))
+        if com is not None:
+            ui.msg(T('Snapshot taken.') if ts_create(com or "helper") else T("That didn't work."))
+        return
+    if a == "auto":
+        c["snap_update"] = not c.get("snap_update")
+        save_conf(c)
+        return ui.msg(T('Snapshot before each update: on') if c["snap_update"] else T('Snapshot before each update: off'))
+    snaps = ts_list()
+    if not snaps:
+        return ui.msg(T('No snapshot yet.'))
+    if a == "list":
+        return ui.msg("\n".join(f"{n}   {com}" for n, _, com in reversed(snaps)))
+    n = ui.menu(T('Which snapshot?'), [(n, f"{n}   {com}") for n, _, com in reversed(snaps)])
+    if not n:
+        return
+    if a == "delete":
+        ok(["timeshift", "--delete", "--snapshot", n, "--scripted"], root=True) and ui.msg(T('Snapshot deleted.'))
+    elif a == "restore":
+        if not ui.yesno(T('The system will go back to {n}. Your personal files (/home) are not touched. '
+                          'The computer must restart after. Continue?', n=n)):
+            return
+        if ok(["timeshift", "--restore", "--snapshot", n, "--scripted", "--yes", "--skip-grub"], root=True, capture=False):
+            ui.yesno(T('Done. Restart now?')) and run(["systemctl", "reboot"])
+        else:
+            ui.msg(T("That didn't work."))
 
 
 @action("autoupdate", "apps", ["mizajouotomatik", "majauto", "autoupdate"],
@@ -1713,7 +1873,8 @@ def ssh_has_keys():
 
 @action("ssh", "system", ["ssh"], ["ssh", "a distans", "a distance", "remote", "sshd", "fail2ban"])
 def a_ssh(args):
-    a = args[0] if args else ui.menu(T('SSH:'), [
+    valid = ("on", "off", "status", "port", "password", "root", "key", "mykey", "who", "fail2ban")
+    a = args[0] if args and args[0] in valid else ui.menu(T('SSH:'), [
         ("on", T('Turn SSH on')), ("off", T('Turn SSH off')), ("status", T('Show status')),
         ("port", T('Change the SSH port')), ("password", T('Allow / forbid password login')),
         ("root", T('Allow / forbid root login')), ("key", T('Add a public key (authorized_keys)')),
@@ -1801,6 +1962,59 @@ def a_errors(args):
     ui.msg(T('Latest errors since boot:') + "\n\n" + "\n".join(l[:150] for l in lines) if lines else T('No errors.'))
 
 
+@action("report", "system", ["rapo", "rapport", "report"],
+        ["rapo", "rapport", "report", "teknisyen", "technicien", "technician", "depanaj", "depannage", "support"])
+def a_report(args):
+    ui.status(T('Collecting information...'))
+    sections = [
+        ("helper", lambda: VERSION),
+        ("os-release", lambda: read("/etc/os-release")),
+        ("uname -a", lambda: out(["uname", "-a"])),
+        ("uptime", lambda: out(["uptime"])),
+        ("CPU", lambda: next((l.split(":", 1)[1].strip() for l in read("/proc/cpuinfo", "").splitlines() if l.startswith("model name")), "?")),
+        ("free -h", lambda: out(["free", "-h"])),
+        ("df -h", lambda: out(["df", "-h", "-x", "tmpfs", "-x", "devtmpfs", "-x", "squashfs", "-x", "efivarfs"])),
+        ("lsblk", lambda: out(["lsblk", "-o", "NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS,MODEL"])),
+        ("/proc/swaps", lambda: read("/proc/swaps")),
+        ("ip -br addr", lambda: out(["ip", "-br", "addr"])),
+        ("ip route", lambda: out(["ip", "route"])),
+        ("nmcli general / device", lambda: out(["nmcli", "general"]) + "\n" + out(["nmcli", "device"])),
+        ("DNS", lambda: out(["resolvectl", "dns"]) if has("resolvectl") else read("/etc/resolv.conf")),
+        ("ping 1.1.1.1", lambda: out(["ping", "-c", "3", "-W", "2", "1.1.1.1"])[-200:]),
+        ("apt sources", lambda: "\n".join(f"{f}:\n{read(f)}" for f in sorted(glob.glob("/etc/apt/sources.list")
+                                          + glob.glob("/etc/apt/sources.list.d/*")) if not f.endswith(".gpg"))),
+        ("dpkg --audit", lambda: out(["dpkg", "--audit"]) or "OK"),
+        ("apt-get check", lambda: (lambda r: (r.stdout or "") + (r.stderr or ""))(run(["apt-get", "check"]))),
+        ("systemctl --failed", lambda: out(["systemctl", "--failed", "--no-legend", "--plain"]) or "OK"),
+        ("journalctl -p 3 -b (50)", lambda: "\n".join(out(["journalctl", "-b", "-p", "3", "--no-pager", "-q"]).splitlines()[-50:])),
+        ("firmware", lambda: "\n".join(sorted(set(re.findall(r"(?:Direct firmware load for|failed to load firmware) \S+",
+                                                          out(["journalctl", "-k", "-b", "--no-pager", "-q"]))))) or "OK"),
+        ("lspci", lambda: out(["lspci"])),
+        ("lsusb", lambda: out(["lsusb"])),
+        ("aplay -l", lambda: out(["aplay", "-l"])),
+        ("pactl info", lambda: out(["pactl", "info"])),
+        ("sensors", lambda: out(["sensors"])),
+    ]
+    txt = "helper — " + T('Report for a technician') + " — " + time.strftime("%Y-%m-%d %H:%M") + "\n"
+    for title, fn in sections:
+        try:
+            body = fn() or ""
+        except Exception as e:
+            body = f"({e})"
+        txt += f"\n===== {title} =====\n{body.strip()}\n"
+    txt = re.sub(r"(://)[^/@\s]+@", r"\1***@", txt)  # kache user:modpas nan adrès yo
+    d = out(["xdg-user-dir", "DOCUMENTS"]).strip() or os.path.expanduser("~")
+    if not os.path.isdir(d):
+        d = os.path.expanduser("~")
+    f = os.path.join(d, "helper-rapo-" + time.strftime("%Y%m%d-%H%M") + ".txt")
+    with open(f, "w") as fh:
+        fh.write(txt)
+    ui.msg(T('Report saved:\n{f}\n\nSend this file to the person helping you. It contains no password, '
+             'but it shows your computer name, your local network and your installed hardware.', f=f))
+    if not sys.stdin.isatty():
+        launch(["xdg-open", f])
+
+
 @action("poweroff", "system", ["etenn", "eteindre", "poweroff", "shutdown"], ["etenn", "eteindre", "shutdown", "power off", "fermer l'ordinateur"])
 def a_poweroff(args):
     ui.yesno(T('Shut down now?')) and run(["systemctl", "poweroff"])
@@ -1876,9 +2090,22 @@ def guess(words):
     return best
 
 
+def phrase_match(words):
+    """Aksyon ki gen yon fraz plizyè mo ki parèt egzakteman nan sa moun nan ekri a (oswa None)."""
+    phrase = " " + norm(" ".join(words)) + " "
+    best, size = None, 0
+    for aid, a in ACTIONS.items():
+        for k in a["kw"]:
+            if " " in k.strip() and f" {norm(k)} " in phrase and len(k) > size:
+                best, size = aid, len(k)
+    return best
+
+
 def resolve(args):
     """Ki aksyon yon liy kòmand vle di (oswa None)."""
-    return find_command(args[0]) or guess(args) if args else None
+    if not args:
+        return None
+    return (len(args) > 1 and phrase_match(args)) or find_command(args[0]) or guess(args)
 
 
 def dispatch(args):

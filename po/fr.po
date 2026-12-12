@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: helper 0.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/GuyBastien/helper/issues\n"
-"POT-Creation-Date: 2026-12-12 14:39-0500\n"
+"POT-Creation-Date: 2026-12-12 14:48-0500\n"
 "PO-Revision-Date: 2026-12-11 00:00-0500\n"
 "Last-Translator: GuyBastien <guybastien@users.noreply.github.com>\n"
 "Language-Team: French\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: src/helper.py:119 src/helper.py:776 src/helper.py:1456
+#: src/helper.py:119 src/helper.py:773 src/helper.py:860 src/helper.py:1616
 #, python-brace-format
 msgid "Command \"{cmd}\" is not installed (package: {pkg}). Install it?"
 msgstr ""
@@ -115,360 +115,372 @@ msgid "Sound volume"
 msgstr "Volume du son"
 
 #: src/helper.py:293
+msgid "Repair the sound"
+msgstr "Réparer le son"
+
+#: src/helper.py:294
 msgid "Screen brightness"
 msgstr "Luminosité de l'écran"
 
-#: src/helper.py:294
+#: src/helper.py:295
 msgid "Take a screenshot"
 msgstr "Faire une capture d'écran"
 
-#: src/helper.py:295
+#: src/helper.py:296
 msgid "Sleep mode"
 msgstr "Mise en veille"
 
-#: src/helper.py:296
+#: src/helper.py:297
 msgid "Dark / light mode"
 msgstr "Mode sombre / clair"
 
-#: src/helper.py:297
+#: src/helper.py:298
 msgid "Keyboard layout"
 msgstr "Disposition du clavier"
 
-#: src/helper.py:298
+#: src/helper.py:299
 msgid "Lock the screen"
 msgstr "Verrouiller l'écran"
 
-#: src/helper.py:299
+#: src/helper.py:300
 msgid "Update the system"
 msgstr "Mettre le système à jour"
 
-#: src/helper.py:300
+#: src/helper.py:301
+msgid "System snapshots (go back in time)"
+msgstr "Instantanés du système (revenir en arrière)"
+
+#: src/helper.py:302
 msgid "Automatic updates"
 msgstr "Mises à jour automatiques"
 
-#: src/helper.py:301
+#: src/helper.py:303
 msgid "Repair apt (installs that are stuck)"
 msgstr "Réparer apt (installations bloquées)"
 
-#: src/helper.py:302
+#: src/helper.py:304
 msgid "Install a program"
 msgstr "Installer un programme"
 
-#: src/helper.py:303
+#: src/helper.py:305
 msgid "Remove a program"
 msgstr "Supprimer un programme"
 
-#: src/helper.py:304
+#: src/helper.py:306
 msgid "Search for a program"
 msgstr "Chercher un programme"
 
-#: src/helper.py:305
+#: src/helper.py:307
 msgid "Flatpak and Flathub"
 msgstr "Flatpak et Flathub"
 
-#: src/helper.py:306
+#: src/helper.py:308
 msgid "Open an app, a file or a website"
 msgstr "Ouvrir une application, un fichier ou un site"
 
-#: src/helper.py:307
+#: src/helper.py:309
 msgid "Close a frozen program"
 msgstr "Fermer un programme bloqué"
 
-#: src/helper.py:308
+#: src/helper.py:310
 msgid "Startup applications"
 msgstr "Applications au démarrage"
 
-#: src/helper.py:309
+#: src/helper.py:311
 msgid "USB drives (view / eject)"
 msgstr "Clé USB (voir / éjecter)"
 
-#: src/helper.py:310
+#: src/helper.py:312
 msgid "Biggest files"
 msgstr "Les plus gros fichiers"
 
-#: src/helper.py:311
+#: src/helper.py:313
 msgid "Disk health"
 msgstr "Santé des disques"
 
-#: src/helper.py:312
+#: src/helper.py:314
 msgid "Make a backup"
 msgstr "Faire une sauvegarde"
 
-#: src/helper.py:313
+#: src/helper.py:315
 msgid "Share a folder on the network"
 msgstr "Partager un dossier sur le réseau"
 
-#: src/helper.py:314
+#: src/helper.py:316
 msgid "Free disk space"
 msgstr "Libérer de l'espace disque"
 
-#: src/helper.py:315
+#: src/helper.py:317
 msgid "Computer information"
 msgstr "Informations sur l'ordinateur"
 
-#: src/helper.py:316 src/fenet.py:425
+#: src/helper.py:318 src/fenet.py:425
 msgid "Battery"
 msgstr "Batterie"
 
-#: src/helper.py:317
+#: src/helper.py:319
 msgid "Temperature"
 msgstr "Température"
 
-#: src/helper.py:318
+#: src/helper.py:320
 msgid "Memory and processor"
 msgstr "Mémoire et processeur"
 
-#: src/helper.py:319
+#: src/helper.py:321
 msgid "Swap and zram (more memory)"
 msgstr "Swap et zram (plus de mémoire)"
 
-#: src/helper.py:320
+#: src/helper.py:322
 msgid "Services"
 msgstr "Services"
 
-#: src/helper.py:321
+#: src/helper.py:323
 msgid "Printers"
 msgstr "Imprimantes"
 
-#: src/helper.py:322
+#: src/helper.py:324
 msgid "Missing drivers and firmware"
 msgstr "Pilotes et firmware manquants"
 
-#: src/helper.py:323
+#: src/helper.py:325
 msgid "Time and date"
 msgstr "Heure et date"
 
-#: src/helper.py:324
+#: src/helper.py:326
 msgid "Users and passwords"
 msgstr "Utilisateurs et mots de passe"
 
-#: src/helper.py:325
+#: src/helper.py:327
 msgid "Firewall"
 msgstr "Pare-feu"
 
-#: src/helper.py:326
+#: src/helper.py:328
 msgid "SSH (remote access)"
 msgstr "SSH (accès à distance)"
 
-#: src/helper.py:327
+#: src/helper.py:329
 msgid "Show system errors"
 msgstr "Voir les erreurs système"
 
-#: src/helper.py:328
+#: src/helper.py:330 src/helper.py:1998
+msgid "Report for a technician"
+msgstr "Rapport pour un technicien"
+
+#: src/helper.py:331
 msgid "Shut down"
 msgstr "Éteindre l'ordinateur"
 
-#: src/helper.py:329 src/helper.py:1545
+#: src/helper.py:332 src/helper.py:1705
 msgid "Restart"
 msgstr "Redémarrer l'ordinateur"
 
-#: src/helper.py:330
+#: src/helper.py:333
 msgid "Lang / Langue / Language"
 msgstr "Lang / Langue / Language"
 
-#: src/helper.py:349
+#: src/helper.py:352
 msgid "Scanning for wifi networks..."
 msgstr "Recherche des réseaux wifi..."
 
-#: src/helper.py:362
+#: src/helper.py:365
 msgid "No wifi found. Check that wifi is turned on."
 msgstr "Aucun wifi trouvé. Vérifiez que le wifi est activé."
 
-#: src/helper.py:364
+#: src/helper.py:367
 msgid "open"
 msgstr "ouvert"
 
-#: src/helper.py:366
+#: src/helper.py:369
 msgid "Hidden network (type the name)"
 msgstr "Réseau masqué (taper le nom)"
 
-#: src/helper.py:367
+#: src/helper.py:370
 msgid "Choose the wifi:"
 msgstr "Choisissez le wifi :"
 
-#: src/helper.py:371
+#: src/helper.py:374
 msgid "Wifi network name:"
 msgstr "Nom du réseau wifi :"
 
-#: src/helper.py:377
+#: src/helper.py:380
 #, python-brace-format
 msgid "Username for {ssid}:"
 msgstr "Nom d'utilisateur pour {ssid} :"
 
-#: src/helper.py:380
+#: src/helper.py:383
 #, python-brace-format
 msgid "Password for {user}:"
 msgstr "Mot de passe pour {user} :"
 
-#: src/helper.py:394
+#: src/helper.py:397
 #, python-brace-format
 msgid "Password for wifi {ssid}:"
 msgstr "Mot de passe du wifi {ssid} :"
 
-#: src/helper.py:399
+#: src/helper.py:402
 #, python-brace-format
 msgid "Connected to {ssid}."
 msgstr "Connecté à {ssid}."
 
-#: src/helper.py:401
+#: src/helper.py:404
 msgid "Connection failed:"
 msgstr "La connexion a échoué :"
 
-#: src/helper.py:413
+#: src/helper.py:416
 msgid "Devices:"
 msgstr "Interfaces :"
 
-#: src/helper.py:419 src/helper.py:595
+#: src/helper.py:422 src/helper.py:598
 #, python-brace-format
 msgid "Local IP: {ip}"
 msgstr "IP locale : {ip}"
 
-#: src/helper.py:420 src/fenet.py:490
+#: src/helper.py:423 src/fenet.py:490
 #, python-brace-format
 msgid "Gateway: {gw}"
 msgstr "Passerelle : {gw}"
 
-#: src/helper.py:421
+#: src/helper.py:424
 #, python-brace-format
 msgid "DNS: {dns}"
 msgstr "DNS : {dns}"
 
-#: src/helper.py:422
+#: src/helper.py:425
 msgid "Internet: yes, it works."
 msgstr "Internet : oui, ça marche."
 
-#: src/helper.py:422
+#: src/helper.py:425
 msgid "Internet: no connection."
 msgstr "Internet : non, pas de connexion."
 
-#: src/helper.py:431
+#: src/helper.py:434
 msgid "What do you want to do with the network?"
 msgstr "Que faire avec le réseau ?"
 
-#: src/helper.py:432
+#: src/helper.py:435
 msgid "Show network status"
 msgstr "Voir l'état du réseau"
 
-#: src/helper.py:432
+#: src/helper.py:435
 msgid "Set a static IP"
 msgstr "Mettre une IP fixe"
 
-#: src/helper.py:432
+#: src/helper.py:435
 msgid "Back to automatic IP (DHCP)"
 msgstr "Revenir en IP automatique (DHCP)"
 
-#: src/helper.py:433
+#: src/helper.py:436
 msgid "Change DNS"
 msgstr "Changer les DNS"
 
-#: src/helper.py:433
+#: src/helper.py:436
 msgid "Restart the network"
 msgstr "Redémarrer le réseau"
 
-#: src/helper.py:442
+#: src/helper.py:445
 msgid "Network restarted."
 msgstr "Réseau redémarré."
 
-#: src/helper.py:445
+#: src/helper.py:448
 msgid "No active connection."
 msgstr "Aucune connexion active."
 
-#: src/helper.py:447
+#: src/helper.py:450
 msgid "New IP address (e.g. 192.168.1.50/24):"
 msgstr "Nouvelle adresse IP (ex. 192.168.1.50/24) :"
 
-#: src/helper.py:452
+#: src/helper.py:455
 msgid "Gateway:"
 msgstr "Passerelle :"
 
-#: src/helper.py:453 src/helper.py:464
+#: src/helper.py:456 src/helper.py:467
 msgid "DNS (separated by spaces):"
 msgstr "DNS (séparés par des espaces) :"
 
-#: src/helper.py:458
+#: src/helper.py:461
 #, python-brace-format
 msgid "Static IP {ip} set on \"{con}\"."
 msgstr "IP fixe {ip} appliquée sur « {con} »."
 
-#: src/helper.py:462
+#: src/helper.py:465
 #, python-brace-format
 msgid "\"{con}\" is back to automatic IP."
 msgstr "« {con} » est revenu en IP automatique."
 
-#: src/helper.py:467
+#: src/helper.py:470
 #, python-brace-format
 msgid "DNS changed: {dns}"
 msgstr "DNS changés : {dns}"
 
-#: src/helper.py:474
+#: src/helper.py:477
 msgid "Bluetooth:"
 msgstr "Bluetooth :"
 
-#: src/helper.py:475
+#: src/helper.py:478
 msgid "Turn bluetooth on"
 msgstr "Activer le bluetooth"
 
-#: src/helper.py:475
+#: src/helper.py:478
 msgid "Turn bluetooth off"
 msgstr "Désactiver le bluetooth"
 
-#: src/helper.py:475
+#: src/helper.py:478
 msgid "Find and connect a device"
 msgstr "Chercher et connecter un appareil"
 
-#: src/helper.py:475
+#: src/helper.py:478
 msgid "Disconnect devices"
 msgstr "Déconnecter les appareils"
 
-#: src/helper.py:478
+#: src/helper.py:481
 msgid "Bluetooth is on."
 msgstr "Bluetooth activé."
 
-#: src/helper.py:480
+#: src/helper.py:483
 msgid "Bluetooth is off."
 msgstr "Bluetooth désactivé."
 
-#: src/helper.py:484
+#: src/helper.py:487
 msgid "Scanning for devices for 10 seconds..."
 msgstr "Recherche d'appareils pendant 10 secondes..."
 
-#: src/helper.py:492
+#: src/helper.py:495
 msgid "No device found."
 msgstr "Aucun appareil trouvé."
 
-#: src/helper.py:493
+#: src/helper.py:496
 msgid "Choose the device:"
 msgstr "Choisissez l'appareil :"
 
-#: src/helper.py:498
+#: src/helper.py:501
 msgid "Device connected."
 msgstr "Appareil connecté."
 
-#: src/helper.py:498
+#: src/helper.py:501
 msgid "Failed. Put the device in pairing mode."
 msgstr "Échec. Mettez l'appareil en mode appairage."
 
-#: src/helper.py:501
+#: src/helper.py:504
 msgid "Devices disconnected."
 msgstr "Appareils déconnectés."
 
-#: src/helper.py:511
+#: src/helper.py:514
 msgid "Hotspot stopped."
 msgstr "Partage arrêté."
 
-#: src/helper.py:512
+#: src/helper.py:515
 msgid "Name of the wifi to create:"
 msgstr "Nom du wifi à créer :"
 
-#: src/helper.py:515
+#: src/helper.py:518
 msgid "Password (at least 8 characters):"
 msgstr "Mot de passe (8 caractères minimum) :"
 
-#: src/helper.py:519
+#: src/helper.py:522
 msgid "Password too short."
 msgstr "Mot de passe trop court."
 
-#: src/helper.py:521
+#: src/helper.py:524
 #, python-brace-format
 msgid ""
 "Hotspot is on. Wifi: {name}\n"
@@ -477,24 +489,24 @@ msgstr ""
 "Partage activé. Wifi : {name}\n"
 "Pour l'arrêter : helper partage arreter"
 
-#: src/helper.py:523
+#: src/helper.py:526
 msgid "Could not start the hotspot. Some wifi cards can't do it."
 msgstr ""
 "Impossible d'activer le partage. Certaines cartes wifi ne le permettent pas."
 
-#: src/helper.py:534
+#: src/helper.py:537
 msgid "No saved wifi."
 msgstr "Aucun wifi enregistré."
 
-#: src/helper.py:535
+#: src/helper.py:538
 msgid "Which wifi?"
 msgstr "Pour quel wifi ?"
 
-#: src/helper.py:539 src/helper.py:594
+#: src/helper.py:542 src/helper.py:597
 msgid "not found"
 msgstr "introuvable"
 
-#: src/helper.py:539
+#: src/helper.py:542
 #, python-brace-format
 msgid ""
 "Wifi: {ssid}\n"
@@ -503,94 +515,94 @@ msgstr ""
 "Wifi : {ssid}\n"
 "Mot de passe : {pw}"
 
-#: src/helper.py:553
+#: src/helper.py:556
 msgid "VPN:"
 msgstr "VPN :"
 
-#: src/helper.py:553
+#: src/helper.py:556
 msgid "Add a VPN from a file (.conf / .ovpn)"
 msgstr "Ajouter un VPN depuis un fichier (.conf / .ovpn)"
 
-#: src/helper.py:553
+#: src/helper.py:556
 msgid "Connect a VPN"
 msgstr "Connecter un VPN"
 
-#: src/helper.py:554
+#: src/helper.py:557
 msgid "Disconnect a VPN"
 msgstr "Déconnecter un VPN"
 
-#: src/helper.py:554
+#: src/helper.py:557
 msgid "Delete a VPN"
 msgstr "Supprimer un VPN"
 
-#: src/helper.py:556
+#: src/helper.py:559
 msgid "Path of the VPN file (.conf for WireGuard, .ovpn for OpenVPN):"
 msgstr "Chemin du fichier VPN (.conf pour WireGuard, .ovpn pour OpenVPN) :"
 
-#: src/helper.py:562 src/helper.py:693 src/helper.py:1239 src/helper.py:1246
-#: src/helper.py:1336
+#: src/helper.py:565 src/helper.py:696 src/helper.py:1399 src/helper.py:1406
+#: src/helper.py:1496
 #, python-brace-format
 msgid "This file or folder does not exist: {f}"
 msgstr "Ce fichier ou dossier n'existe pas : {f}"
 
-#: src/helper.py:565
+#: src/helper.py:568
 msgid "The OpenVPN plugin is missing (network-manager-openvpn). Install it?"
 msgstr "Le module OpenVPN manque (network-manager-openvpn). L'installer ?"
 
-#: src/helper.py:569
+#: src/helper.py:572
 msgid "VPN added. Choose \"Connect a VPN\" to use it."
 msgstr "VPN ajouté. Choisissez « Connecter un VPN » pour l'utiliser."
 
-#: src/helper.py:569 src/helper.py:585 src/helper.py:711 src/helper.py:778
-#: src/helper.py:839 src/helper.py:873 src/helper.py:883 src/helper.py:1025
-#: src/helper.py:1036 src/helper.py:1131 src/helper.py:1253 src/helper.py:1386
-#: src/helper.py:1516 src/helper.py:1552 src/helper.py:1587 src/helper.py:1622
-#: src/fenet.py:531
+#: src/helper.py:572 src/helper.py:588 src/helper.py:714 src/helper.py:862
+#: src/helper.py:923 src/helper.py:957 src/helper.py:967 src/helper.py:1048
+#: src/helper.py:1071 src/helper.py:1185 src/helper.py:1196 src/helper.py:1291
+#: src/helper.py:1413 src/helper.py:1546 src/helper.py:1676 src/helper.py:1712
+#: src/helper.py:1747 src/helper.py:1782 src/fenet.py:531
 msgid "That didn't work."
 msgstr "Ça n'a pas marché."
 
-#: src/helper.py:575
+#: src/helper.py:578
 msgid "No VPN here."
 msgstr "Aucun VPN ici."
 
-#: src/helper.py:576
+#: src/helper.py:579
 msgid "Which VPN?"
 msgstr "Quel VPN ?"
 
-#: src/helper.py:582
+#: src/helper.py:585
 #, python-brace-format
 msgid "VPN {name} is connected."
 msgstr "Le VPN {name} est connecté."
 
-#: src/helper.py:582
+#: src/helper.py:585
 #, python-brace-format
 msgid "VPN {name} is disconnected."
 msgstr "Le VPN {name} est déconnecté."
 
-#: src/helper.py:583
+#: src/helper.py:586
 #, python-brace-format
 msgid "VPN {name} is deleted."
 msgstr "Le VPN {name} est supprimé."
 
-#: src/helper.py:595
+#: src/helper.py:598
 #, python-brace-format
 msgid "Public IP: {ip}"
 msgstr "IP publique : {ip}"
 
-#: src/helper.py:602
+#: src/helper.py:605
 msgid "Checking the connection..."
 msgstr "Vérification de la connexion..."
 
-#: src/helper.py:617
+#: src/helper.py:620
 #, python-brace-format
 msgid "Connected to a network: {name}"
 msgstr "Connecté à un réseau : {name}"
 
-#: src/helper.py:617
+#: src/helper.py:620
 msgid "Not connected to any network"
 msgstr "Connecté à aucun réseau"
 
-#: src/helper.py:618
+#: src/helper.py:621
 msgid ""
 "The computer is not connected to any wifi or cable. Connect to a network "
 "first."
@@ -598,16 +610,16 @@ msgstr ""
 "L'ordinateur n'est connecté à aucun wifi ni câble. Connectez-vous d'abord à "
 "un réseau."
 
-#: src/helper.py:620
+#: src/helper.py:623
 #, python-brace-format
 msgid "Router address: {ip}"
 msgstr "Adresse du routeur : {ip}"
 
-#: src/helper.py:620
+#: src/helper.py:623
 msgid "No router found"
 msgstr "Aucun routeur trouvé"
 
-#: src/helper.py:621
+#: src/helper.py:624
 msgid ""
 "The network gives no router address (DHCP). Disconnect and reconnect, or "
 "restart the router."
@@ -615,29 +627,29 @@ msgstr ""
 "Le réseau ne donne pas d'adresse de routeur (DHCP). Déconnectez-vous et "
 "reconnectez-vous, ou redémarrez le routeur."
 
-#: src/helper.py:625
+#: src/helper.py:628
 #, no-python-format, python-brace-format
 msgid "Router answers ({loss}% lost, {ms} ms)"
 msgstr "Le routeur répond ({loss} % perdus, {ms} ms)"
 
-#: src/helper.py:625
+#: src/helper.py:628
 msgid "Router does not answer"
 msgstr "Le routeur ne répond pas"
 
-#: src/helper.py:626
+#: src/helper.py:629
 msgid "The router does not answer. Move closer to it, or restart it."
 msgstr "Le routeur ne répond pas. Rapprochez-vous-en, ou redémarrez-le."
 
-#: src/helper.py:630
+#: src/helper.py:633
 #, no-python-format, python-brace-format
 msgid "Internet answers ({loss}% lost, {ms} ms)"
 msgstr "Internet répond ({loss} % perdus, {ms} ms)"
 
-#: src/helper.py:630
+#: src/helper.py:633
 msgid "Internet does not answer"
 msgstr "Internet ne répond pas"
 
-#: src/helper.py:631
+#: src/helper.py:634
 msgid ""
 "The router works but has no Internet. The problem is with the router or the "
 "provider (check credit / subscription)."
@@ -645,25 +657,25 @@ msgstr ""
 "Le routeur fonctionne mais n'a pas Internet. Le problème vient du routeur ou "
 "du fournisseur (vérifiez le crédit / l'abonnement)."
 
-#: src/helper.py:633
+#: src/helper.py:636
 msgid "Internet works but loses many packets: the connection is unstable."
 msgstr ""
 "Internet fonctionne mais perd beaucoup de paquets : la connexion est "
 "instable."
 
-#: src/helper.py:635
+#: src/helper.py:638
 msgid "Internet works but is very slow to answer."
 msgstr "Internet fonctionne mais met très longtemps à répondre."
 
-#: src/helper.py:643
+#: src/helper.py:646
 msgid "Names resolve (DNS)"
 msgstr "Les noms sont résolus (DNS)"
 
-#: src/helper.py:643
+#: src/helper.py:646
 msgid "Names do not resolve (DNS)"
 msgstr "Les noms ne sont pas résolus (DNS)"
 
-#: src/helper.py:644
+#: src/helper.py:647
 msgid ""
 "Internet works but DNS does not. Choose \"Configure the network\" and put "
 "DNS 1.1.1.1 8.8.8.8."
@@ -671,15 +683,15 @@ msgstr ""
 "Internet fonctionne mais pas le DNS. Choisissez « Configurer le réseau » et "
 "mettez les DNS 1.1.1.1 8.8.8.8."
 
-#: src/helper.py:651
+#: src/helper.py:654
 msgid "Websites open"
 msgstr "Les sites s'ouvrent"
 
-#: src/helper.py:651
+#: src/helper.py:654
 msgid "Websites do not open"
 msgstr "Les sites ne s'ouvrent pas"
 
-#: src/helper.py:652
+#: src/helper.py:655
 msgid ""
 "Websites do not open. There may be a proxy, a captive portal (login page), "
 "or a wrong date and time."
@@ -687,19 +699,19 @@ msgstr ""
 "Les sites ne s'ouvrent pas. Il y a peut-être un proxy, un portail captif "
 "(page de connexion), ou une mauvaise date et heure."
 
-#: src/helper.py:653
+#: src/helper.py:656
 msgid "Everything works. Internet is OK."
 msgstr "Tout fonctionne. Internet est OK."
 
-#: src/helper.py:659
+#: src/helper.py:662
 msgid "Testing speed (25 MB)..."
 msgstr "Test de vitesse en cours (25 Mo)..."
 
-#: src/helper.py:666
+#: src/helper.py:669
 msgid "The test failed. Check your Internet."
 msgstr "Le test a échoué. Vérifiez Internet."
 
-#: src/helper.py:668
+#: src/helper.py:671
 #, python-brace-format
 msgid ""
 "Download speed: {mbps} Mbit/s\n"
@@ -708,42 +720,113 @@ msgstr ""
 "Débit descendant : {mbps} Mbit/s\n"
 "Ping : {ping} ms"
 
-#: src/helper.py:680
+#: src/helper.py:683
 msgid "Image path (e.g. ~/Pictures/bg.jpg):"
 msgstr "Chemin de l'image (ex. ~/Images/fond.jpg) :"
 
-#: src/helper.py:711
+#: src/helper.py:714
 msgid "Wallpaper changed."
 msgstr "Fond d'écran changé."
 
-#: src/helper.py:720
+#: src/helper.py:723
 #, python-brace-format
 msgid "Enter a number between {lo} and {hi}."
 msgstr "Entrez un nombre entre {lo} et {hi}."
 
-#: src/helper.py:734
+#: src/helper.py:737
 msgid "Volume (0 to 100):"
 msgstr "Volume (0 à 100) :"
 
-#: src/helper.py:743
+#: src/helper.py:746
 #, python-brace-format
 msgid "Volume: {v}%"
 msgstr "Volume : {v} %"
 
-#: src/helper.py:749
+#: src/helper.py:777
+msgid "Sound:"
+msgstr "Son :"
+
+#: src/helper.py:777
+msgid "Repair automatically"
+msgstr "Réparer automatiquement"
+
+#: src/helper.py:777
+msgid "Choose the speaker / headphones"
+msgstr "Choisir le haut-parleur / le casque"
+
+#: src/helper.py:778
+msgid "Choose the microphone"
+msgstr "Choisir le micro"
+
+#: src/helper.py:778
+msgid "Play a test sound"
+msgstr "Jouer un son de test"
+
+#: src/helper.py:780
+msgid "Restarting the sound system..."
+msgstr "Redémarrage du système de son..."
+
+#: src/helper.py:791 src/helper.py:807
+msgid "No sound card found."
+msgstr "Aucune carte son trouvée."
+
+#: src/helper.py:793
+msgid ""
+"The sound card needs firmware: choose \"Missing drivers and firmware\" "
+"(package firmware-sof-signed)."
+msgstr ""
+"La carte son a besoin d'un firmware : choisissez « Pilotes et firmware "
+"manquants » (paquet firmware-sof-signed)."
+
+#: src/helper.py:802
+#, python-brace-format
+msgid ""
+"Sound restarted and unmuted.\n"
+"Sound goes to: {d}\n"
+"If you still hear nothing, choose \"Choose the speaker / headphones\"."
+msgstr ""
+"Le son a redémarré et n'est plus coupé.\n"
+"Le son sort par : {d}\n"
+"Si vous n'entendez toujours rien, choisissez « Choisir le haut-parleur / le "
+"casque »."
+
+#: src/helper.py:809
+msgid "Where should the sound go?"
+msgstr "Où doit sortir le son ?"
+
+#: src/helper.py:809
+msgid "Which microphone?"
+msgstr "Quel micro ?"
+
+#: src/helper.py:814 src/helper.py:1278 src/helper.py:1916 src/helper.py:1920
+msgid "Done."
+msgstr "Terminé."
+
+#: src/helper.py:826
+msgid "No test sound found."
+msgstr "Aucun son de test trouvé."
+
+#: src/helper.py:827
+msgid ""
+"Did you hear a sound? If not, choose \"Choose the speaker / headphones\"."
+msgstr ""
+"Avez-vous entendu un son ? Sinon, choisissez « Choisir le haut-parleur / le "
+"casque »."
+
+#: src/helper.py:833
 msgid "Brightness (5 to 100):"
 msgstr "Luminosité (5 à 100) :"
 
-#: src/helper.py:757
+#: src/helper.py:841
 msgid "No brightness control found."
 msgstr "Contrôle de luminosité introuvable."
 
-#: src/helper.py:760
+#: src/helper.py:844
 #, python-brace-format
 msgid "Brightness: {v}%"
 msgstr "Luminosité : {v} %"
 
-#: src/helper.py:778
+#: src/helper.py:862
 #, python-brace-format
 msgid ""
 "Screenshot saved:\n"
@@ -752,71 +835,71 @@ msgstr ""
 "Capture enregistrée :\n"
 "{f}"
 
-#: src/helper.py:786
+#: src/helper.py:870
 msgid "Sleep after how many idle minutes? (0 = never)"
 msgstr "Mise en veille après combien de minutes d'inactivité ? (0 = jamais)"
 
-#: src/helper.py:811 src/helper.py:838
+#: src/helper.py:895 src/helper.py:922
 #, python-brace-format
 msgid "This desktop ({de}) is not supported yet."
 msgstr "Ce bureau ({de}) n'est pas encore pris en charge."
 
-#: src/helper.py:812
+#: src/helper.py:896
 msgid "Sleep disabled."
 msgstr "Mise en veille désactivée."
 
-#: src/helper.py:812
+#: src/helper.py:896
 #, python-brace-format
 msgid "The computer will sleep after {m} idle minutes."
 msgstr "Mise en veille après {m} minutes d'inactivité."
 
-#: src/helper.py:820
+#: src/helper.py:904
 msgid "Which mode?"
 msgstr "Quel mode ?"
 
-#: src/helper.py:820
+#: src/helper.py:904
 msgid "Dark"
 msgstr "Sombre"
 
-#: src/helper.py:820
+#: src/helper.py:904
 msgid "Light"
 msgstr "Clair"
 
-#: src/helper.py:839
+#: src/helper.py:923
 msgid "Theme changed."
 msgstr "Thème changé."
 
-#: src/helper.py:847
+#: src/helper.py:931
 msgid "Which keyboard?"
 msgstr "Quel clavier ?"
 
-#: src/helper.py:850
+#: src/helper.py:934
 msgid "Other (type the code)"
 msgstr "Autre (taper le code)"
 
-#: src/helper.py:852
+#: src/helper.py:936
 msgid "Keyboard code (e.g. de, it, pt):"
 msgstr "Code du clavier (ex. de, it, pt) :"
 
-#: src/helper.py:866
+#: src/helper.py:950
 #, python-brace-format
 msgid "Keyboard: {lay}"
 msgstr "Clavier : {lay}"
 
-#: src/helper.py:886
+#: src/helper.py:970
 msgid "Everything is already up to date."
 msgstr "Tout est déjà à jour."
 
-#: src/helper.py:887
+#: src/helper.py:971
 #, python-brace-format
 msgid "{n} packages can be upgraded. Do it now?"
 msgstr "{n} paquets peuvent être mis à jour. Le faire maintenant ?"
 
-#: src/helper.py:888
+#: src/helper.py:973
 msgid "Upgrade finished."
 msgstr "Mise à jour terminée."
 
-#: src/helper.py:899
+#: src/helper.py:984
 msgid ""
 "Another program is installing right now. Wait for it to finish, then try "
 "again:"
@@ -824,84 +907,161 @@ msgstr ""
 "Un autre programme est en train d'installer. Attendez qu'il finisse, puis "
 "réessayez :"
 
-#: src/helper.py:901
+#: src/helper.py:986
 msgid "Finish interrupted installs"
 msgstr "Terminer les installations interrompues"
 
-#: src/helper.py:902
+#: src/helper.py:987
 msgid "Repair missing dependencies"
 msgstr "Réparer les dépendances manquantes"
 
-#: src/helper.py:903
+#: src/helper.py:988
 msgid "Reload the package lists"
 msgstr "Recharger les listes de paquets"
 
-#: src/helper.py:904
+#: src/helper.py:989
 msgid "Check everything"
 msgstr "Tout vérifier"
 
-#: src/helper.py:908
+#: src/helper.py:993
 msgid "apt is repaired."
 msgstr "apt est réparé."
 
-#: src/helper.py:908
+#: src/helper.py:993
 msgid "These steps still have errors (read the messages above):"
 msgstr "Ces étapes ont encore des erreurs (lisez les messages ci-dessus) :"
 
-#: src/helper.py:918 src/helper.py:925
+#: src/helper.py:1011
+msgid "System snapshots need Timeshift. Install it?"
+msgstr "Les instantanés du système ont besoin de Timeshift. L'installer ?"
+
+#: src/helper.py:1019
+msgid "Taking a snapshot of the system..."
+msgstr "Prise d'un instantané du système..."
+
+#: src/helper.py:1028
+msgid "before update"
+msgstr "avant mise à jour"
+
+#: src/helper.py:1041
+msgid "System snapshots:"
+msgstr "Instantanés du système :"
+
+#: src/helper.py:1042
+msgid "Take a snapshot now"
+msgstr "Prendre un instantané maintenant"
+
+#: src/helper.py:1042
+msgid "Show snapshots"
+msgstr "Afficher les instantanés"
+
+#: src/helper.py:1042
+msgid "Go back to a snapshot"
+msgstr "Revenir à un instantané"
+
+#: src/helper.py:1043
+msgid "Delete a snapshot"
+msgstr "Supprimer un instantané"
+
+#: src/helper.py:1044 src/helper.py:1053
+msgid "Snapshot before each update: on"
+msgstr "Instantané avant chaque mise à jour : activé"
+
+#: src/helper.py:1044 src/helper.py:1053
+msgid "Snapshot before each update: off"
+msgstr "Instantané avant chaque mise à jour : désactivé"
+
+#: src/helper.py:1046
+msgid "A short note for this snapshot:"
+msgstr "Une courte note pour cet instantané :"
+
+#: src/helper.py:1046
+msgid "manual"
+msgstr "manuel"
+
+#: src/helper.py:1048
+msgid "Snapshot taken."
+msgstr "Instantané pris."
+
+#: src/helper.py:1056
+msgid "No snapshot yet."
+msgstr "Aucun instantané pour l'instant."
+
+#: src/helper.py:1059
+msgid "Which snapshot?"
+msgstr "Quel instantané ?"
+
+#: src/helper.py:1063
+msgid "Snapshot deleted."
+msgstr "Instantané supprimé."
+
+#: src/helper.py:1065
+#, python-brace-format
+msgid ""
+"The system will go back to {n}. Your personal files (/home) are not touched. "
+"The computer must restart after. Continue?"
+msgstr ""
+"Le système va revenir à {n}. Vos fichiers personnels (/home) ne sont pas "
+"touchés. L'ordinateur devra redémarrer ensuite. Continuer ?"
+
+#: src/helper.py:1069
+msgid "Done. Restart now?"
+msgstr "C'est fait. Redémarrer maintenant ?"
+
+#: src/helper.py:1078 src/helper.py:1085
 msgid "Automatic updates are on."
 msgstr "Les mises à jour automatiques sont activées."
 
-#: src/helper.py:918 src/helper.py:928
+#: src/helper.py:1078 src/helper.py:1088
 msgid "Automatic updates are off."
 msgstr "Les mises à jour automatiques sont désactivées."
 
-#: src/helper.py:919
+#: src/helper.py:1079
 msgid "Turn on (security updates every day)"
 msgstr "Activer (mises à jour de sécurité chaque jour)"
 
-#: src/helper.py:919
+#: src/helper.py:1079
 msgid "Turn off"
 msgstr "Désactiver"
 
-#: src/helper.py:934
+#: src/helper.py:1094
 msgid "Which program do you want to install?"
 msgstr "Quel programme installer ?"
 
-#: src/helper.py:943
+#: src/helper.py:1103
 #, python-brace-format
 msgid "\"{p}\" is not in apt, searching Flatpak..."
 msgstr "« {p} » absent d'apt, recherche dans Flatpak..."
 
-#: src/helper.py:947
+#: src/helper.py:1107
 #, python-brace-format
 msgid "Flatpak results for \"{p}\":"
 msgstr "Résultats Flatpak pour « {p} » :"
 
-#: src/helper.py:953
+#: src/helper.py:1113
 #, python-brace-format
 msgid "\"{p}\" doesn't exist as is. Maybe one of these:"
 msgstr "« {p} » n'existe pas tel quel. Peut-être l'un de ceux-ci :"
 
-#: src/helper.py:957 src/helper.py:974
+#: src/helper.py:1117 src/helper.py:1134
 #, python-brace-format
 msgid "Program \"{p}\" not found."
 msgstr "Programme « {p} » introuvable."
 
-#: src/helper.py:963
+#: src/helper.py:1123
 msgid "Which program do you want to remove?"
 msgstr "Quel programme supprimer ?"
 
-#: src/helper.py:964
+#: src/helper.py:1124
 #, python-brace-format
 msgid "Really remove: {p}?"
 msgstr "Voulez-vous vraiment supprimer : {p} ?"
 
-#: src/helper.py:971
+#: src/helper.py:1131
 msgid "What are you looking for?"
 msgstr "Que cherchez-vous ?"
 
-#: src/helper.py:1034
+#: src/helper.py:1194
 msgid ""
 "Flathub is ready. Use \"Install a program\" to find apps. Log out and back "
 "in to see them in the menu."
@@ -910,163 +1070,159 @@ msgstr ""
 "applications. Déconnectez-vous puis reconnectez-vous pour les voir dans le "
 "menu."
 
-#: src/helper.py:1044 src/helper.py:1106
+#: src/helper.py:1204 src/helper.py:1266
 msgid "Which app, file or website? (e.g. firefox, calculator)"
 msgstr "Quelle application, fichier ou site ? (ex. firefox, calculatrice)"
 
-#: src/helper.py:1059 src/helper.py:1109
+#: src/helper.py:1219 src/helper.py:1269
 #, python-brace-format
 msgid "No app \"{q}\" found."
 msgstr "Aucune application « {q} » trouvée."
 
-#: src/helper.py:1069
+#: src/helper.py:1229
 msgid "Several apps found:"
 msgstr "Plusieurs applications trouvées :"
 
-#: src/helper.py:1073
+#: src/helper.py:1233
 #, python-brace-format
 msgid "Opening {app}..."
 msgstr "Ouverture de {app}..."
 
-#: src/helper.py:1082 src/helper.py:1092
+#: src/helper.py:1242 src/helper.py:1252
 #, python-brace-format
 msgid "\"{p}\" closed."
 msgstr "« {p} » fermé."
 
-#: src/helper.py:1082
+#: src/helper.py:1242
 #, python-brace-format
 msgid "\"{p}\" was not running."
 msgstr "« {p} » ne tournait pas."
 
-#: src/helper.py:1087
+#: src/helper.py:1247
 msgid "Which program to close? (biggest memory users first)"
 msgstr "Quel programme fermer ? (les plus gourmands d'abord)"
 
-#: src/helper.py:1102
+#: src/helper.py:1262
 msgid "Startup applications:"
 msgstr "Applications au démarrage :"
 
-#: src/helper.py:1102
+#: src/helper.py:1262
 msgid "Add an app"
 msgstr "Ajouter une application"
 
-#: src/helper.py:1102 src/helper.py:1115
+#: src/helper.py:1262 src/helper.py:1275
 msgid "Remove an app"
 msgstr "Retirer une application"
 
-#: src/helper.py:1102
+#: src/helper.py:1262
 msgid "Show the list"
 msgstr "Voir la liste"
 
-#: src/helper.py:1111
+#: src/helper.py:1271
 #, python-brace-format
 msgid "{app} will start at login."
 msgstr "{app} se lancera au démarrage."
 
-#: src/helper.py:1114 src/helper.py:1120
+#: src/helper.py:1274 src/helper.py:1280
 msgid "The list is empty."
 msgstr "La liste est vide."
 
-#: src/helper.py:1118 src/helper.py:1755 src/helper.py:1759
-msgid "Done."
-msgstr "Terminé."
-
-#: src/helper.py:1135
+#: src/helper.py:1295
 msgid "No USB drive or external disk."
 msgstr "Aucune clé USB ni disque externe."
 
-#: src/helper.py:1139
+#: src/helper.py:1299
 msgid "not mounted"
 msgstr "non monté"
 
-#: src/helper.py:1142
+#: src/helper.py:1302
 msgid "Choose the disk to eject:"
 msgstr "Choisissez le disque à éjecter :"
 
-#: src/helper.py:1148
+#: src/helper.py:1308
 #, python-brace-format
 msgid "Can't unmount {p}. Close open files on it."
 msgstr "Impossible de démonter {p}. Fermez les fichiers ouverts."
 
-#: src/helper.py:1150
+#: src/helper.py:1310
 msgid "You can remove the disk now."
 msgstr "Vous pouvez retirer le disque."
 
-#: src/helper.py:1157
+#: src/helper.py:1317
 #, python-brace-format
 msgid "Searching in {d}..."
 msgstr "Recherche dans {d}..."
 
-#: src/helper.py:1170
+#: src/helper.py:1330
 #, python-brace-format
 msgid "20 biggest files in {d}:"
 msgstr "Les 20 plus gros fichiers de {d} :"
 
-#: src/helper.py:1184
+#: src/helper.py:1344
 msgid "No disk found."
 msgstr "Aucun disque trouvé."
 
-#: src/helper.py:1185
+#: src/helper.py:1345
 msgid "Reading disk health..."
 msgstr "Lecture de la santé des disques..."
 
-#: src/helper.py:1193
+#: src/helper.py:1353
 msgid "cannot read health (USB box or unsupported disk)"
 msgstr "santé illisible (boîtier USB ou disque non pris en charge)"
 
-#: src/helper.py:1201
+#: src/helper.py:1361
 #, python-brace-format
 msgid "{h} hours of use"
 msgstr "{h} heures d'utilisation"
 
-#: src/helper.py:1206
+#: src/helper.py:1366
 msgid "too hot"
 msgstr "trop chaud"
 
-#: src/helper.py:1210
+#: src/helper.py:1370
 #, python-brace-format
 msgid "{p}% worn"
 msgstr "{p} % d'usure"
 
-#: src/helper.py:1212
+#: src/helper.py:1372
 msgid "almost worn out"
 msgstr "presque usé"
 
-#: src/helper.py:1214
+#: src/helper.py:1374
 #, python-brace-format
 msgid "{n} read errors"
 msgstr "{n} erreurs de lecture"
 
-#: src/helper.py:1218
+#: src/helper.py:1378
 #, python-brace-format
 msgid "{n} bad sectors ({attr})"
 msgstr "{n} secteurs défectueux ({attr})"
 
-#: src/helper.py:1222
+#: src/helper.py:1382
 msgid "FAILING: copy your files elsewhere now!"
 msgstr "EN PANNE : copiez vos fichiers ailleurs maintenant !"
 
-#: src/helper.py:1224
+#: src/helper.py:1384
 msgid "Watch it, make backups"
 msgstr "À surveiller, faites des sauvegardes"
 
-#: src/helper.py:1226
+#: src/helper.py:1386
 msgid "Good"
 msgstr "Bon"
 
-#: src/helper.py:1234
+#: src/helper.py:1394
 msgid "Which folder to back up?"
 msgstr "Quel dossier sauvegarder ?"
 
-#: src/helper.py:1241
+#: src/helper.py:1401
 msgid "Where to put the backup? (e.g. a USB drive)"
 msgstr "Où mettre la sauvegarde ? (ex. une clé USB)"
 
-#: src/helper.py:1248
+#: src/helper.py:1408
 msgid "Backing up..."
 msgstr "Sauvegarde en cours..."
 
-#: src/helper.py:1251
+#: src/helper.py:1411
 #, python-brace-format
 msgid ""
 "Backup finished:\n"
@@ -1075,11 +1231,11 @@ msgstr ""
 "Sauvegarde terminée :\n"
 "{f} ({size})"
 
-#: src/helper.py:1282 src/helper.py:1306 src/helper.py:1497 src/helper.py:1683
+#: src/helper.py:1442 src/helper.py:1466 src/helper.py:1657 src/helper.py:1843
 msgid "Managed by helper"
 msgstr "Géré par helper"
 
-#: src/helper.py:1289
+#: src/helper.py:1449
 #, python-brace-format
 msgid ""
 "Invalid Samba setting, nothing was changed:\n"
@@ -1088,11 +1244,11 @@ msgstr ""
 "Réglage Samba invalide, rien n'a été changé :\n"
 "{err}"
 
-#: src/helper.py:1299
+#: src/helper.py:1459
 msgid "To share folders, Samba must be installed. Install it?"
 msgstr "Pour partager des dossiers, Samba doit être installé. L'installer ?"
 
-#: src/helper.py:1315
+#: src/helper.py:1475
 #, python-brace-format
 msgid ""
 "On Windows, type in the address bar: {win}\n"
@@ -1101,174 +1257,174 @@ msgstr ""
 "Sous Windows, tapez dans la barre d'adresse : {win}\n"
 "Sous Linux, Mac ou Android : {smb}"
 
-#: src/helper.py:1323
+#: src/helper.py:1483
 msgid "Share a folder:"
 msgstr "Partager un dossier :"
 
-#: src/helper.py:1324
+#: src/helper.py:1484
 msgid "Share a folder"
 msgstr "Partager un dossier"
 
-#: src/helper.py:1324
+#: src/helper.py:1484
 msgid "Stop sharing a folder"
 msgstr "Arrêter de partager un dossier"
 
-#: src/helper.py:1325
+#: src/helper.py:1485
 msgid "Shared folders"
 msgstr "Dossiers partagés"
 
-#: src/helper.py:1325
+#: src/helper.py:1485
 msgid "Set the password for shared folders"
 msgstr "Définir le mot de passe des dossiers partagés"
 
-#: src/helper.py:1331
+#: src/helper.py:1491
 msgid "Which folder to share?"
 msgstr "Quel dossier partager ?"
 
-#: src/helper.py:1338
+#: src/helper.py:1498
 msgid "Name seen on the network:"
 msgstr "Nom visible sur le réseau :"
 
-#: src/helper.py:1342
+#: src/helper.py:1502
 msgid "Who can open it?"
 msgstr "Qui peut l'ouvrir ?"
 
-#: src/helper.py:1342
+#: src/helper.py:1502
 msgid "Everyone on the network (no password)"
 msgstr "Tout le monde sur le réseau (sans mot de passe)"
 
-#: src/helper.py:1343
+#: src/helper.py:1503
 msgid "Only with my password"
 msgstr "Seulement avec mon mot de passe"
 
-#: src/helper.py:1344
+#: src/helper.py:1504
 msgid "What can they do?"
 msgstr "Que peuvent-ils faire ?"
 
-#: src/helper.py:1344
+#: src/helper.py:1504
 msgid "Read only"
 msgstr "Lecture seule"
 
-#: src/helper.py:1344
+#: src/helper.py:1504
 msgid "Read and write"
 msgstr "Lecture et écriture"
 
-#: src/helper.py:1356
+#: src/helper.py:1516
 #, python-brace-format
 msgid "Folder {d} is shared as \"{name}\"."
 msgstr "Le dossier {d} est partagé sous le nom « {name} »."
 
-#: src/helper.py:1359
+#: src/helper.py:1519
 msgid "First choose \"Set the password for shared folders\"."
 msgstr "Choisissez d'abord « Définir le mot de passe des dossiers partagés »."
 
-#: src/helper.py:1361
+#: src/helper.py:1521
 #, python-brace-format
 msgid "User: {u}"
 msgstr "Utilisateur : {u}"
 
-#: src/helper.py:1365 src/helper.py:1372
+#: src/helper.py:1525 src/helper.py:1532
 msgid "No folder is shared."
 msgstr "Aucun dossier n'est partagé."
 
-#: src/helper.py:1366
+#: src/helper.py:1526
 msgid "Stop sharing which folder?"
 msgstr "Arrêter de partager quel dossier ?"
 
-#: src/helper.py:1369
+#: src/helper.py:1529
 #, python-brace-format
 msgid "\"{name}\" is no longer shared."
 msgstr "« {name} » n'est plus partagé."
 
-#: src/helper.py:1376
+#: src/helper.py:1536
 msgid "no password"
 msgstr "sans mot de passe"
 
-#: src/helper.py:1376
+#: src/helper.py:1536
 msgid "with password"
 msgstr "avec mot de passe"
 
-#: src/helper.py:1377
+#: src/helper.py:1537
 msgid "read only"
 msgstr "lecture seule"
 
-#: src/helper.py:1377
+#: src/helper.py:1537
 msgid "read and write"
 msgstr "lecture et écriture"
 
-#: src/helper.py:1380
+#: src/helper.py:1540
 #, python-brace-format
 msgid "New password for shared folders (user {u}):"
 msgstr "Nouveau mot de passe des dossiers partagés (utilisateur {u}) :"
 
-#: src/helper.py:1383
+#: src/helper.py:1543
 msgid "Type it again:"
 msgstr "Retapez-le :"
 
-#: src/helper.py:1384
+#: src/helper.py:1544
 msgid "The two passwords are not the same."
 msgstr "Les deux mots de passe ne sont pas identiques."
 
-#: src/helper.py:1386
+#: src/helper.py:1546
 #, python-brace-format
 msgid "Password saved. User: {u}"
 msgstr "Mot de passe enregistré. Utilisateur : {u}"
 
-#: src/helper.py:1399
+#: src/helper.py:1559
 #, python-brace-format
 msgid "Cleanup done. Space freed: {mb} MB."
 msgstr "Nettoyage terminé. Espace libéré : {mb} Mo."
 
-#: src/helper.py:1422
+#: src/helper.py:1582
 #, python-brace-format
 msgid "Computer: {v}"
 msgstr "Ordinateur : {v}"
 
-#: src/helper.py:1423
+#: src/helper.py:1583
 #, python-brace-format
 msgid "System: {v}"
 msgstr "Système : {v}"
 
-#: src/helper.py:1424
+#: src/helper.py:1584
 #, python-brace-format
 msgid "Kernel: {v}"
 msgstr "Noyau : {v}"
 
-#: src/helper.py:1425
+#: src/helper.py:1585
 #, python-brace-format
 msgid "Desktop: {v}"
 msgstr "Bureau : {v}"
 
-#: src/helper.py:1426
+#: src/helper.py:1586
 #, python-brace-format
 msgid "CPU: {v}"
 msgstr "Processeur : {v}"
 
-#: src/helper.py:1427
+#: src/helper.py:1587
 #, python-brace-format
 msgid "Memory: {used} GiB used of {tot} GiB"
 msgstr "Mémoire : {used} Gio utilisés sur {tot} Gio"
 
-#: src/helper.py:1428
+#: src/helper.py:1588
 #, python-brace-format
 msgid "Disk: {used} GB used of {tot} GB ({free} GB free)"
 msgstr "Disque : {used} Go utilisés sur {tot} Go ({free} Go libres)"
 
-#: src/helper.py:1429
+#: src/helper.py:1589
 #, python-brace-format
 msgid "Battery: {v}"
 msgstr "Batterie : {v}"
 
-#: src/helper.py:1430 src/fenet.py:504
+#: src/helper.py:1590 src/fenet.py:504
 #, python-brace-format
 msgid "Up for: {h} h {m} min"
 msgstr "Allumé depuis : {h} h {m} min"
 
-#: src/helper.py:1438
+#: src/helper.py:1598
 msgid "This computer has no battery."
 msgstr "Pas de batterie sur cet ordinateur."
 
-#: src/helper.py:1443
+#: src/helper.py:1603
 #, python-brace-format
 msgid ""
 "Charge: {pct}%\n"
@@ -1279,206 +1435,206 @@ msgstr ""
 "État : {st}\n"
 "Santé de la batterie : {health}"
 
-#: src/helper.py:1471
+#: src/helper.py:1631
 #, no-python-format, python-brace-format
 msgid "Memory: {used} MB used of {tot} MB ({p}%)"
 msgstr "Mémoire : {used} Mo utilisés sur {tot} Mo ({p} %)"
 
-#: src/helper.py:1472
+#: src/helper.py:1632
 #, python-brace-format
 msgid "Swap: {used} MB used of {tot} MB"
 msgstr "Swap : {used} Mo utilisés sur {tot} Mo"
 
-#: src/helper.py:1473
+#: src/helper.py:1633
 #, python-brace-format
 msgid "Processor load: {l} (for {n} cores)"
 msgstr "Charge du processeur : {l} (pour {n} cœurs)"
 
-#: src/helper.py:1474
+#: src/helper.py:1634
 msgid "Using the most memory:"
 msgstr "Ce qui utilise le plus de mémoire :"
 
-#: src/helper.py:1474
+#: src/helper.py:1634
 msgid "Using the most processor:"
 msgstr "Ce qui utilise le plus le processeur :"
 
-#: src/helper.py:1482
+#: src/helper.py:1642
 msgid ""
 "Memory is almost full. Close programs, or turn on zram in \"Swap and zram\"."
 msgstr ""
 "La mémoire est presque pleine. Fermez des programmes, ou activez zram dans "
 "« Swap et zram »."
 
-#: src/helper.py:1491
+#: src/helper.py:1651
 msgid "Swap now:"
 msgstr "Swap actuel :"
 
-#: src/helper.py:1491
+#: src/helper.py:1651
 msgid "none"
 msgstr "aucun"
 
-#: src/helper.py:1492
+#: src/helper.py:1652
 msgid "Turn on zram (compressed memory, recommended)"
 msgstr "Activer zram (mémoire compressée, recommandé)"
 
-#: src/helper.py:1492
+#: src/helper.py:1652
 msgid "Turn off zram"
 msgstr "Désactiver zram"
 
-#: src/helper.py:1493
+#: src/helper.py:1653
 msgid "Create a swap file"
 msgstr "Créer un fichier swap"
 
-#: src/helper.py:1493
+#: src/helper.py:1653
 msgid "Remove the swap file"
 msgstr "Supprimer le fichier swap"
 
-#: src/helper.py:1499
+#: src/helper.py:1659
 msgid "zram is on."
 msgstr "zram est activé."
 
-#: src/helper.py:1501
+#: src/helper.py:1661
 msgid "zram is off."
 msgstr "zram est désactivé."
 
-#: src/helper.py:1504
+#: src/helper.py:1664
 #, python-brace-format
 msgid "There is already a swap file: {f}"
 msgstr "Il y a déjà un fichier swap : {f}"
 
-#: src/helper.py:1505
+#: src/helper.py:1665
 msgid "Size of the swap file in GB:"
 msgstr "Taille du fichier swap en Go :"
 
-#: src/helper.py:1508
+#: src/helper.py:1668
 msgid "Creating the swap file..."
 msgstr "Création du fichier swap..."
 
-#: src/helper.py:1519
+#: src/helper.py:1679
 #, python-brace-format
 msgid "Swap file of {g} GB is on."
 msgstr "Le fichier swap de {g} Go est activé."
 
-#: src/helper.py:1522
+#: src/helper.py:1682
 msgid "There is no /swapfile."
 msgstr "Il n'y a pas de /swapfile."
 
-#: src/helper.py:1522
+#: src/helper.py:1682
 #, python-brace-format
 msgid "Other swap files were not made by helper: {f}"
 msgstr "Les autres fichiers swap n'ont pas été créés par helper : {f}"
 
-#: src/helper.py:1525
+#: src/helper.py:1685
 msgid "Swap file removed."
 msgstr "Fichier swap supprimé."
 
-#: src/helper.py:1533
+#: src/helper.py:1693
 msgid "Type a service name..."
 msgstr "Taper le nom d'un service..."
 
-#: src/helper.py:1534
+#: src/helper.py:1694
 msgid "Running services (choose one):"
 msgstr "Services en marche (choisissez-en un) :"
 
-#: src/helper.py:1536
+#: src/helper.py:1696
 msgid "Service name (e.g. apache2, mariadb):"
 msgstr "Nom du service (ex. apache2, mariadb) :"
 
-#: src/helper.py:1541
+#: src/helper.py:1701
 #, python-brace-format
 msgid "Service {s} not found."
 msgstr "Service {s} introuvable."
 
-#: src/helper.py:1544 src/helper.py:1551
+#: src/helper.py:1704 src/helper.py:1711
 #, python-brace-format
 msgid "{s}: {state}, at startup: {boot}"
 msgstr "{s} : {state}, au démarrage : {boot}"
 
-#: src/helper.py:1545
+#: src/helper.py:1705
 msgid "Start"
 msgstr "Démarrer"
 
-#: src/helper.py:1545
+#: src/helper.py:1705
 msgid "Stop"
 msgstr "Arrêter"
 
-#: src/helper.py:1546
+#: src/helper.py:1706
 msgid "Start at boot"
 msgstr "Démarrer au démarrage"
 
-#: src/helper.py:1546
+#: src/helper.py:1706
 msgid "Do not start at boot"
 msgstr "Ne pas démarrer au démarrage"
 
-#: src/helper.py:1546
+#: src/helper.py:1706
 msgid "Show its log"
 msgstr "Afficher son journal"
 
-#: src/helper.py:1548
+#: src/helper.py:1708
 msgid "Nothing."
 msgstr "Rien."
 
-#: src/helper.py:1559
+#: src/helper.py:1719
 msgid "The printing system (CUPS) is not installed. Install it?"
 msgstr "Le système d'impression (CUPS) n'est pas installé. L'installer ?"
 
-#: src/helper.py:1563
+#: src/helper.py:1723
 msgid "Printers:"
 msgstr "Imprimantes :"
 
-#: src/helper.py:1563
+#: src/helper.py:1723
 msgid "Show printers"
 msgstr "Afficher les imprimantes"
 
-#: src/helper.py:1563
+#: src/helper.py:1723
 msgid "Add a printer"
 msgstr "Ajouter une imprimante"
 
-#: src/helper.py:1564
+#: src/helper.py:1724
 msgid "Print a test page"
 msgstr "Imprimer une page de test"
 
-#: src/helper.py:1564
+#: src/helper.py:1724
 msgid "Cancel waiting prints"
 msgstr "Annuler les impressions en attente"
 
-#: src/helper.py:1567 src/helper.py:1582
+#: src/helper.py:1727 src/helper.py:1742
 msgid "No printer."
 msgstr "Aucune imprimante."
 
-#: src/helper.py:1574
+#: src/helper.py:1734
 msgid "Install the printer settings tool?"
 msgstr "Installer l'outil de réglage des imprimantes ?"
 
-#: src/helper.py:1579
+#: src/helper.py:1739
 msgid ""
 "Plug in or turn on the printer: most recent printers are added automatically."
 msgstr ""
 "Branchez ou allumez l'imprimante : la plupart des imprimantes récentes sont "
 "ajoutées automatiquement."
 
-#: src/helper.py:1583
+#: src/helper.py:1743
 msgid "Which printer?"
 msgstr "Quelle imprimante ?"
 
-#: src/helper.py:1587
+#: src/helper.py:1747
 #, python-brace-format
 msgid "Test page sent to {p}."
 msgstr "Page de test envoyée à {p}."
 
-#: src/helper.py:1589
+#: src/helper.py:1749
 msgid "Waiting prints canceled."
 msgstr "Impressions en attente annulées."
 
-#: src/helper.py:1597
+#: src/helper.py:1757
 msgid "Missing firmware:"
 msgstr "Firmware manquant :"
 
-#: src/helper.py:1597
+#: src/helper.py:1757
 msgid "No missing firmware in the system log."
 msgstr "Aucun firmware manquant dans le journal système."
 
-#: src/helper.py:1600
+#: src/helper.py:1760
 msgid ""
 "NVIDIA card found without the NVIDIA driver (package nvidia-driver, needs "
 "the \"non-free\" section)."
@@ -1486,124 +1642,124 @@ msgstr ""
 "Carte NVIDIA trouvée sans le pilote NVIDIA (paquet nvidia-driver, nécessite "
 "la section « non-free »)."
 
-#: src/helper.py:1603
+#: src/helper.py:1763
 msgid "Search and install the missing firmware now?"
 msgstr "Chercher et installer le firmware manquant maintenant ?"
 
-#: src/helper.py:1607
+#: src/helper.py:1767
 msgid "Done. Restart the computer to use the new firmware."
 msgstr "C'est fait. Redémarrez l'ordinateur pour utiliser le nouveau firmware."
 
-#: src/helper.py:1614
+#: src/helper.py:1774
 #, python-brace-format
 msgid "Now: {now} ({tz})"
 msgstr "Maintenant : {now} ({tz})"
 
-#: src/helper.py:1615
+#: src/helper.py:1775
 msgid "Use Haiti time"
 msgstr "Mettre l'heure d'Haïti"
 
-#: src/helper.py:1615
+#: src/helper.py:1775
 msgid "Choose another time zone"
 msgstr "Choisir un autre fuseau"
 
-#: src/helper.py:1615
+#: src/helper.py:1775
 msgid "Automatic time from Internet"
 msgstr "Heure automatique par Internet"
 
-#: src/helper.py:1618 src/helper.py:1622
+#: src/helper.py:1778 src/helper.py:1782
 #, python-brace-format
 msgid "Time zone: {tz}"
 msgstr "Fuseau horaire : {tz}"
 
-#: src/helper.py:1620
+#: src/helper.py:1780
 msgid "Time zone (e.g. America/New_York):"
 msgstr "Fuseau (ex. Europe/Paris) :"
 
-#: src/helper.py:1624
+#: src/helper.py:1784
 msgid "Time now updates automatically."
 msgstr "L'heure se met à jour automatiquement."
 
-#: src/helper.py:1630
+#: src/helper.py:1790
 msgid "Users:"
 msgstr "Utilisateurs :"
 
-#: src/helper.py:1630
+#: src/helper.py:1790
 msgid "Change my password"
 msgstr "Changer mon mot de passe"
 
-#: src/helper.py:1630
+#: src/helper.py:1790
 msgid "Create a user"
 msgstr "Créer un utilisateur"
 
-#: src/helper.py:1631
+#: src/helper.py:1791
 msgid "Give admin rights"
 msgstr "Donner les droits administrateur"
 
-#: src/helper.py:1631
+#: src/helper.py:1791
 msgid "List users"
 msgstr "Voir les utilisateurs"
 
-#: src/helper.py:1635
+#: src/helper.py:1795
 msgid "New user name (lowercase, no spaces):"
 msgstr "Nom du nouvel utilisateur (minuscules, sans espace) :"
 
-#: src/helper.py:1639
+#: src/helper.py:1799
 msgid "Invalid name."
 msgstr "Nom invalide."
 
-#: src/helper.py:1641
+#: src/helper.py:1801
 msgid "User name:"
 msgstr "Nom de l'utilisateur :"
 
-#: src/helper.py:1642
+#: src/helper.py:1802
 #, python-brace-format
 msgid "Give {u} admin rights?"
 msgstr "Donner les droits administrateur à {u} ?"
 
-#: src/helper.py:1643
+#: src/helper.py:1803
 #, python-brace-format
 msgid "{u} is now an administrator."
 msgstr "{u} est maintenant administrateur."
 
-#: src/helper.py:1653
+#: src/helper.py:1813
 msgid "Firewall:"
 msgstr "Pare-feu :"
 
-#: src/helper.py:1653
+#: src/helper.py:1813
 msgid "Turn firewall on"
 msgstr "Activer le pare-feu"
 
-#: src/helper.py:1653
+#: src/helper.py:1813
 msgid "Turn firewall off"
 msgstr "Désactiver le pare-feu"
 
-#: src/helper.py:1653
+#: src/helper.py:1813
 msgid "Open a port"
 msgstr "Ouvrir un port"
 
-#: src/helper.py:1653 src/helper.py:1717
+#: src/helper.py:1813 src/helper.py:1878
 msgid "Show status"
 msgstr "Voir l'état"
 
-#: src/helper.py:1655
+#: src/helper.py:1815
 msgid "Firewall is on."
 msgstr "Pare-feu activé."
 
-#: src/helper.py:1657
+#: src/helper.py:1817
 msgid "Firewall is off."
 msgstr "Pare-feu désactivé."
 
-#: src/helper.py:1659
+#: src/helper.py:1819
 msgid "Which port? (e.g. 22, 80, 8080/tcp)"
 msgstr "Quel port ? (ex. 22, 80, 8080/tcp)"
 
-#: src/helper.py:1661
+#: src/helper.py:1821
 #, python-brace-format
 msgid "Port {p} opened."
 msgstr "Port {p} ouvert."
 
-#: src/helper.py:1694
+#: src/helper.py:1854
 #, python-brace-format
 msgid ""
 "Invalid SSH setting, nothing was changed:\n"
@@ -1612,51 +1768,51 @@ msgstr ""
 "Réglage SSH invalide, rien n'a été changé :\n"
 "{err}"
 
-#: src/helper.py:1716
+#: src/helper.py:1877
 msgid "SSH:"
 msgstr "SSH :"
 
-#: src/helper.py:1717
+#: src/helper.py:1878
 msgid "Turn SSH on"
 msgstr "Activer SSH"
 
-#: src/helper.py:1717
+#: src/helper.py:1878
 msgid "Turn SSH off"
 msgstr "Désactiver SSH"
 
-#: src/helper.py:1718
+#: src/helper.py:1879
 msgid "Change the SSH port"
 msgstr "Changer le port SSH"
 
-#: src/helper.py:1718
+#: src/helper.py:1879
 msgid "Allow / forbid password login"
 msgstr "Autoriser / interdire la connexion par mot de passe"
 
-#: src/helper.py:1719
+#: src/helper.py:1880
 msgid "Allow / forbid root login"
 msgstr "Autoriser / interdire la connexion root"
 
-#: src/helper.py:1719
+#: src/helper.py:1880
 msgid "Add a public key (authorized_keys)"
 msgstr "Ajouter une clé publique (authorized_keys)"
 
-#: src/helper.py:1720
+#: src/helper.py:1881
 msgid "Create my own SSH key"
 msgstr "Créer ma propre clé SSH"
 
-#: src/helper.py:1720
+#: src/helper.py:1881
 msgid "Who is connected"
 msgstr "Qui est connecté"
 
-#: src/helper.py:1721
+#: src/helper.py:1882
 msgid "Protect against attacks (fail2ban)"
 msgstr "Protéger contre les attaques (fail2ban)"
 
-#: src/helper.py:1723
+#: src/helper.py:1884
 msgid "The SSH server is not installed. Choose \"Turn SSH on\" first."
 msgstr "Le serveur SSH n'est pas installé. Choisissez d'abord « Activer SSH »."
 
-#: src/helper.py:1731
+#: src/helper.py:1892
 #, python-brace-format
 msgid ""
 "SSH is on. Connect with:\n"
@@ -1665,11 +1821,11 @@ msgstr ""
 "SSH activé. Connexion avec :\n"
 "{cmd}"
 
-#: src/helper.py:1733
+#: src/helper.py:1894
 msgid "SSH is off."
 msgstr "SSH désactivé."
 
-#: src/helper.py:1736
+#: src/helper.py:1897
 #, python-brace-format
 msgid ""
 "SSH: {state}\n"
@@ -1684,106 +1840,126 @@ msgstr ""
 "Connexion root : {root}\n"
 "Connexion par clé : {key}"
 
-#: src/helper.py:1742
+#: src/helper.py:1903
 msgid "New SSH port (1-65535):"
 msgstr "Nouveau port SSH (1-65535) :"
 
-#: src/helper.py:1748
+#: src/helper.py:1909
 #, python-brace-format
 msgid "SSH port is now {p}. Connect with: ssh -p {p} ..."
 msgstr "Le port SSH est maintenant {p}. Connectez-vous avec : ssh -p {p} ..."
 
-#: src/helper.py:1750
+#: src/helper.py:1911
 msgid "Password login:"
 msgstr "Connexion par mot de passe :"
 
-#: src/helper.py:1750 src/helper.py:1757
+#: src/helper.py:1911 src/helper.py:1918
 msgid "Allow"
 msgstr "Autoriser"
 
-#: src/helper.py:1750
+#: src/helper.py:1911
 msgid "Forbid (keys only)"
 msgstr "Interdire (clés seulement)"
 
-#: src/helper.py:1752
+#: src/helper.py:1913
 msgid ""
 "You have no key in ~/.ssh/authorized_keys. You could be locked out. Continue?"
 msgstr ""
 "Vous n'avez aucune clé dans ~/.ssh/authorized_keys. Vous pourriez être "
 "bloqué dehors. Continuer ?"
 
-#: src/helper.py:1757
+#: src/helper.py:1918
 msgid "Root login:"
 msgstr "Connexion root :"
 
-#: src/helper.py:1757
+#: src/helper.py:1918
 msgid "Forbid"
 msgstr "Interdire"
 
-#: src/helper.py:1757
+#: src/helper.py:1918
 msgid "With a key only"
 msgstr "Avec une clé seulement"
 
-#: src/helper.py:1761
+#: src/helper.py:1922
 msgid "Paste the public key (ssh-ed25519 ... or ssh-rsa ...):"
 msgstr "Collez la clé publique (ssh-ed25519 ... ou ssh-rsa ...) :"
 
-#: src/helper.py:1765
+#: src/helper.py:1926
 msgid "This is not a valid public key."
 msgstr "Ce n'est pas une clé publique valide."
 
-#: src/helper.py:1771
+#: src/helper.py:1932
 msgid "This key is already there."
 msgstr "Cette clé est déjà là."
 
-#: src/helper.py:1776
+#: src/helper.py:1937
 msgid "Key added."
 msgstr "Clé ajoutée."
 
-#: src/helper.py:1782
+#: src/helper.py:1943
 msgid "Could not create the key."
 msgstr "Impossible de créer la clé."
 
-#: src/helper.py:1784
+#: src/helper.py:1945
 msgid "Your public key (give this one, never the other file):"
 msgstr "Votre clé publique (donnez celle-ci, jamais l'autre fichier) :"
 
-#: src/helper.py:1787
+#: src/helper.py:1948
 msgid "Nobody is connected by SSH."
 msgstr "Personne n'est connecté par SSH."
 
-#: src/helper.py:1790
+#: src/helper.py:1951
 msgid ""
 "fail2ban blocks addresses that try wrong passwords too often. Install it?"
 msgstr ""
 "fail2ban bloque les adresses qui essaient trop souvent de mauvais mots de "
 "passe. L'installer ?"
 
-#: src/helper.py:1795
+#: src/helper.py:1956
 msgid "fail2ban is on."
 msgstr "fail2ban est activé."
 
-#: src/helper.py:1801
+#: src/helper.py:1962
 msgid "Latest errors since boot:"
 msgstr "Dernières erreurs depuis le démarrage :"
 
-#: src/helper.py:1801
+#: src/helper.py:1962
 msgid "No errors."
 msgstr "Aucune erreur."
 
-#: src/helper.py:1806
+#: src/helper.py:1968
+msgid "Collecting information..."
+msgstr "Collecte des informations..."
+
+#: src/helper.py:2012
+#, python-brace-format
+msgid ""
+"Report saved:\n"
+"{f}\n"
+"\n"
+"Send this file to the person helping you. It contains no password, but it "
+"shows your computer name, your local network and your installed hardware."
+msgstr ""
+"Rapport enregistré :\n"
+"{f}\n"
+"\n"
+"Envoyez ce fichier à la personne qui vous aide. Il ne contient aucun mot de "
+"passe, mais il montre le nom de votre ordinateur, votre réseau local et "
+"votre matériel."
+
+#: src/helper.py:2020
 msgid "Shut down now?"
 msgstr "Éteindre l'ordinateur maintenant ?"
 
-#: src/helper.py:1811
+#: src/helper.py:2025
 msgid "Restart now?"
 msgstr "Redémarrer maintenant ?"
 
-#: src/helper.py:1825
+#: src/helper.py:2039
 msgid "Language: English."
 msgstr "Langue : Français."
 
-#: src/helper.py:1833
+#: src/helper.py:2047
 #, python-brace-format
 msgid ""
 "helper {v}: a tool that makes everyday tasks easy on Debian.\n"
@@ -1792,7 +1968,7 @@ msgstr ""
 "helper {v} : outil pour simplifier les tâches de tous les jours sur Debian.\n"
 "Tapez « helper » pour le menu, ou :"
 
-#: src/helper.py:1841
+#: src/helper.py:2055
 msgid ""
 "You can also type freely: helper connect wifi, helper volume 50, helper "
 "firefox"
@@ -1800,21 +1976,21 @@ msgstr ""
 "Vous pouvez aussi écrire librement : helper connecter wifi, helper volume "
 "50, helper firefox"
 
-#: src/helper.py:1847
+#: src/helper.py:2061
 #, python-brace-format
 msgid "Hello {user}! What do you want to do?"
 msgstr "Bonjour {user} ! Que voulez-vous faire ?"
 
-#: src/helper.py:1848
+#: src/helper.py:2062
 msgid "Quit"
 msgstr "Quitter"
 
-#: src/helper.py:1941 src/fenet.py:550
+#: src/helper.py:2168 src/fenet.py:550
 #, python-brace-format
 msgid "I don't understand: \"{q}\""
 msgstr "Je ne comprends pas : « {q} »"
 
-#: src/helper.py:1942
+#: src/helper.py:2169
 msgid "Type \"helper help\" to see what I can do."
 msgstr "Tapez « helper aide » pour voir ce que je sais faire."
 
